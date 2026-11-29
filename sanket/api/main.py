@@ -22,6 +22,7 @@ os.environ.setdefault("MPLCONFIGDIR", str(Path(tempfile.gettempdir()) / "sanket_
 Path(os.environ["MPLCONFIGDIR"]).mkdir(parents=True, exist_ok=True)
 
 import networkx as nx
+import numpy as np
 import yaml
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
@@ -41,11 +42,14 @@ from demo.utils import (
 )
 from sanket.generator.augment import augment
 from sanket.generator.renderer import render_scene
-from sanket.generator.scene_builder import build_scene
-from sanket.graph.solver import build_graph
+from sanket.generator.scene_builder import RejectScene, build_scene, sample_knobs
+from sanket.graph.solver import AmbiguousRoute, build_graph, gold_answer
 from sanket.questions.templates import make_task
 from sanket.schema import Knobs, Task
+from sanket.verify.fidelity import fidelity_ok
+from sanket.verify.independent import independent_answer
 from sanket.verify.receipt import build_receipt
+from sanket.verify.visibility import visibility_ok
 
 logger = logging.getLogger(__name__)
 
@@ -109,6 +113,12 @@ class GenerateRequest(BaseModel):
     perspective_deg: float = 10.0
     clutter: int = 4
     blur: float = 0.5
+    noise: float = 0.005
+    lighting: float = 0.1
+    occlusion: float = 0.05
+    jpeg_quality: int = 95
+    template: str = ""
+    scripts: list[str] = ["en", "hi"]
 
 
 class AskRequest(BaseModel):
@@ -201,12 +211,12 @@ def _resolve_task_image_url(task: Task) -> str:
     """Map local file path to accessible static URL."""
     p_str = str(task.image_path).replace("\\", "/")
     filename = Path(p_str).name
-    if "sample_tasks/images/" in p_str or (sample_img_dir / filename).exists():
-        return f"/static/sample_images/{filename}"
-    elif "real_photos/images/" in p_str or "images/R" in p_str:
-        return f"/static/real_images/{filename}"
-    elif "generated/images/" in p_str or (GENERATED_IMAGES_DIR / filename).exists():
+    if "generated" in p_str or (GENERATED_IMAGES_DIR / filename).exists():
         return f"/static/generated_images/{filename}"
+    if "sample_tasks" in p_str or (sample_img_dir / filename).exists():
+        return f"/static/sample_images/{filename}"
+    if "real_photos" in p_str or "images/R" in p_str or (real_photos_dir / filename).exists():
+        return f"/static/real_images/{filename}"
     return f"/static/sample_images/{filename}"
 
 
@@ -299,66 +309,103 @@ def generate_new_task(req: GenerateRequest) -> dict[str, Any]:
     venue = venues[req.venue_id]
     task_id = f"gen_{req.qtype.lower()}_{req.seed}"
 
-    knobs = Knobs(
-        n_entries=req.n_entries,
-        perspective_deg=req.perspective_deg,
-        clutter=req.clutter,
-        blur=req.blur,
+    # Set up deterministic RNG from requested seed
+    rng = np.random.default_rng(req.seed)
+
+    # Base sampled knobs or explicit request knobs
+    base_knobs = sample_knobs(rng, req.qtype)
+    knobs = base_knobs.model_copy(
+        update={
+            "n_entries": req.n_entries,
+            "perspective_deg": req.perspective_deg,
+            "clutter": req.clutter,
+            "blur": req.blur,
+            "noise": req.noise,
+            "lighting": req.lighting,
+            "occlusion": req.occlusion,
+            "jpeg_quality": req.jpeg_quality,
+            "template": req.template if req.template else base_knobs.template,
+            "scripts": req.scripts if req.scripts else base_knobs.scripts,
+        }
     )
 
-    try:
-        scene = build_scene(venue, req.qtype, req.seed, knobs)
-    except (ValueError, RuntimeError) as exc:
-        raise HTTPException(status_code=500, detail=f"Scene builder error: {exc}")
+    # Deterministic scene building (with retry on rare topological rejections)
+    sb = None
+    last_exc = None
+    for attempt in range(10):
+        try:
+            attempt_rng = np.random.default_rng(req.seed + attempt * 1000)
+            sb = build_scene(venue, req.qtype, attempt_rng, knobs)
+            break
+        except (RejectScene, AmbiguousRoute, ValueError) as exc:
+            last_exc = exc
 
-    # Render DOM
-    try:
-        raw_image, bounding_boxes = render_scene(scene)
-    except (RuntimeError, OSError, ValueError) as exc:
-        raise HTTPException(status_code=500, detail=f"Renderer error: {exc}")
+    if sb is None:
+        raise HTTPException(
+            status_code=500,
+            detail=f"Unable to generate valid scene for venue '{req.venue_id}' and question '{req.qtype}': {last_exc}",
+        )
 
-    # Augment
-    aug_image = augment(raw_image, knobs, seed=req.seed)
-
-    # Save files
-    img_path = GENERATED_IMAGES_DIR / f"{task_id}.png"
+    # Output file paths
+    raw_png = GENERATED_IMAGES_DIR / f"{task_id}_raw.png"
+    final_png = GENERATED_IMAGES_DIR / f"{task_id}.png"
     scene_path = GENERATED_SCENES_DIR / f"{task_id}.json"
-    aug_image.save(img_path, format="PNG")
-    scene_path.write_text(scene.model_dump_json(indent=2), encoding="utf-8")
 
-    # Make task and verification receipt
+    # Render DOM via Playwright Chromium
+    try:
+        geo = render_scene(sb.scene, venue, raw_png)
+    except Exception as exc:
+        raw_png.unlink(missing_ok=True)
+        raise HTTPException(status_code=500, detail=f"Playwright rendering failed: {exc}")
+
+    # Check rendering fidelity
+    fid_ok, fid_reason = fidelity_ok(sb.scene, geo)
+
+    # Augment image with visual perturbations
+    try:
+        trans_geo = augment(
+            raw_png, geo, sb.scene.knobs, np.random.default_rng(req.seed), final_png
+        )
+    except Exception as exc:
+        raw_png.unlink(missing_ok=True)
+        final_png.unlink(missing_ok=True)
+        raise HTTPException(status_code=500, detail=f"Image augmentation failed: {exc}")
+    finally:
+        raw_png.unlink(missing_ok=True)
+
+    # Save scene JSON
+    scene_path.write_text(sb.scene.model_dump_json(indent=2), encoding="utf-8")
+
+    # Construct Task
     task = make_task(
-        task_id=task_id,
-        scene=scene,
-        image_path=str(img_path.relative_to(REPO_ROOT)),
-        scene_path=str(scene_path.relative_to(REPO_ROOT)),
+        sb=sb,
         venue=venue,
+        rng=np.random.default_rng(req.seed),
+        task_id=task_id,
+        seed=req.seed,
+        image_path=str(final_png.relative_to(REPO_ROOT)),
+        scene_path=str(scene_path.relative_to(REPO_ROOT)),
     )
 
-    # Dual-path verification receipt
-    from sanket.verify.fidelity import fidelity_ok
-    from sanket.verify.independent import verify_independent
-    from sanket.verify.visibility import visibility_ok
-
-    ind_ans = verify_independent(scene, task.target_dest_id, task.qtype, task.turn_cw)
-    fid = fidelity_ok(scene, bounding_boxes)
-    vis, ratio = visibility_ok(scene, task.target_dest_id, knobs)
+    # Solver gold answer vs independent answer & visibility check
+    solver_ans = task.gold
+    indep_ans = independent_answer(sb.scene, task)
+    vis_ok, vis_ratio = visibility_ok(sb.scene, task, trans_geo)
 
     receipt = build_receipt(
-        solver_answer=task.gold,
-        independent_answer=ind_ans,
-        fidelity_ok=fid,
-        visibility_ok=vis,
-        evidence_visible_ratio=ratio,
-        blind_correct_rate=0.0,
-        blind_rejected=False,
+        task=task,
+        scene=sb.scene,
+        solver_answer=solver_ans,
+        independent_answer=indep_ans,
+        fidelity=(fid_ok, fid_reason),
+        visibility=(vis_ok, vis_ratio),
     )
     task.receipt = receipt
 
     live_tasks[task_id] = task
 
     task_dict = _task_to_dict(task)
-    task_dict["scene"] = scene.model_dump()
+    task_dict["scene"] = sb.scene.model_dump()
     return task_dict
 
 
