@@ -47,9 +47,9 @@ from demo.utils import (
 from sanket.generator.augment import augment
 from sanket.generator.renderer import render_scene
 from sanket.generator.scene_builder import RejectScene, build_scene, sample_knobs
-from sanket.graph.solver import AmbiguousRoute, build_graph, gold_answer
+from sanket.graph.solver import AmbiguousRoute, build_graph
 from sanket.questions.templates import make_task
-from sanket.schema import Knobs, Task
+from sanket.schema import Task
 from sanket.verify.fidelity import fidelity_ok
 from sanket.verify.independent import independent_answer
 from sanket.verify.receipt import build_receipt
@@ -358,7 +358,7 @@ def generate_new_task(req: GenerateRequest) -> dict[str, Any]:
     # Render DOM via Playwright Chromium
     try:
         geo = render_scene(sb.scene, venue, raw_png)
-    except Exception as exc:
+    except (RuntimeError, OSError, ValueError) as exc:
         raw_png.unlink(missing_ok=True)
         raise HTTPException(status_code=500, detail=f"Playwright rendering failed: {exc}")
 
@@ -370,7 +370,7 @@ def generate_new_task(req: GenerateRequest) -> dict[str, Any]:
         trans_geo = augment(
             raw_png, geo, sb.scene.knobs, np.random.default_rng(req.seed), final_png
         )
-    except Exception as exc:
+    except (RuntimeError, OSError, ValueError) as exc:
         raw_png.unlink(missing_ok=True)
         final_png.unlink(missing_ok=True)
         raise HTTPException(status_code=500, detail=f"Image augmentation failed: {exc}")
