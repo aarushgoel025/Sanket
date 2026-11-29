@@ -1,0 +1,7 @@
+[
+  "tests/test_bearing_type.py::test_bearing_param_type_valid_aliases",
+  "tests/test_bearing_type.py::test_bearing_param_type_valid_degrees",
+  "tests/test_bearing_type.py::test_bearing_param_type_invalid_degree",
+  "tests/test_bearing_type.py::test_bearing_param_type_invalid_alias",
+  "tests/test_bearing_type.py::test_bearing_param_type_in_cli_command"
+]

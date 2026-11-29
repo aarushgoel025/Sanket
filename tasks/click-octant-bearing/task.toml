@@ -1,0 +1,37 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "sanket/click-octant-bearing"
+version = "1.0.0"
+description = "Add directional Octant Bearing parameter type (BEARING) to Click CLI"
+keywords = ["cli", "click", "navigation", "bearing", "octant", "wayfinding"]
+
+[[task.authors]]
+name = "Sanket Team"
+email = "team@sanket.dev"
+
+[metadata]
+target_repo = "pallets/click"
+repository = "https://github.com/pallets/click"
+base_commit = "2d3a933f04a9803cd58a7f72ad47826d13cf9f3d"
+
+[verifier]
+timeout_sec = 600.0
+environment_mode = "separate"
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 600.0
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 600.0
+os = "linux"
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

@@ -1,0 +1,5 @@
+[
+  "tests/test_basic.py::test_basic_functionality",
+  "tests/test_types.py::test_choice",
+  "tests/test_arguments.py::test_nargs_star"
+]

@@ -1,0 +1,75 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index 102c914..37f81b1 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -37,6 +37,8 @@ from .types import UUID
+ from .types import BOOL
+ from .types import FLOAT
+ from .types import INT
++from .types import BEARING
++from .types import BearingParamType
+ from .types import STRING
+ from .types import UNPROCESSED
+ from .utils import echo
+@@ -75,6 +77,8 @@ __all__ = [
+     "Choice",
+     "DateTime",
+     "File",
++    "BEARING",
++    "BearingParamType",
+     "FloatRange",
+     "Group",
+     "IntRange",
+diff --git a/src/click/types.py b/src/click/types.py
+index a539097..0f8f8b5 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1071,3 +1071,44 @@ UUID = UUIDParameterType()
+ 
+ 
+ STRING = StringParamType()
++
++
++class BearingParamType(ParamType):
++    name = "bearing"
++
++    _ALIASES = {
++        "ahead": 0,
++        "ahead_right": 45,
++        "ahead-right": 45,
++        "right": 90,
++        "back_right": 135,
++        "back-right": 135,
++        "back": 180,
++        "back_left": 225,
++        "back-left": 225,
++        "left": 270,
++        "ahead_left": 315,
++        "ahead-left": 315,
++    }
++
++    _VALID_DEGREES = {0, 45, 90, 135, 180, 225, 270, 315}
++
++    def convert(self, value, param, ctx):
++        if isinstance(value, int) and value in self._VALID_DEGREES:
++            return value
++
++        if isinstance(value, str):
++            clean = value.strip().lower()
++            if clean in self._ALIASES:
++                return self._ALIASES[clean]
++            try:
++                num = int(clean)
++                if num in self._VALID_DEGREES:
++                    return num
++            except ValueError:
++                pass
++
++        self.fail(
++            f"{value!r} is not a valid bearing. Choose from 0, 45, 90, 135, 180, 225, 270, 315 or: AHEAD, AHEAD_RIGHT, RIGHT, BACK_RIGHT, BACK, BACK_LEFT, LEFT, AHEAD_LEFT.",
++            param,
++            ctx,
++        )
++
++
++BEARING = BearingParamType()
