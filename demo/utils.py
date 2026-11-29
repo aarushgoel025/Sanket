@@ -415,14 +415,12 @@ def query_model(
             task_id=task.task_id,
             mode=mode,
             prompt_version=prompt_version,
-            raw_text=raw_resp.text,
-            latency_s=raw_resp.latency_s,
-            meta=raw_resp.meta,
+            response=raw_resp,
         )
         parsed = parse_answer(raw_resp.text) or "PARSING_FAILED"
         is_correct = parsed == task.gold
         return parsed, is_correct, raw_resp.latency_s, raw_resp.text, "live_query"
-    except (ValueError, RuntimeError, OSError) as exc:
+    except (ValueError, RuntimeError, OSError, TypeError) as exc:
         return "QUERY_FAILED", False, 0.0, f"Evaluation query encountered error: {exc}", "error"
 
 
