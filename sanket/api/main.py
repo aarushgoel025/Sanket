@@ -21,6 +21,10 @@ from typing import Any
 os.environ.setdefault("MPLCONFIGDIR", str(Path(tempfile.gettempdir()) / "sanket_mpl"))
 Path(os.environ["MPLCONFIGDIR"]).mkdir(parents=True, exist_ok=True)
 
+import matplotlib
+
+matplotlib.use("Agg")
+
 import networkx as nx
 import numpy as np
 import yaml

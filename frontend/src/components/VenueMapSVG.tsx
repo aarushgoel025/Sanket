@@ -25,6 +25,15 @@ export const VenueMapSVG: React.FC<VenueMapSVGProps> = ({
   const [loading, setLoading] = useState(!venueCache[safeVenueId]);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [viewMode, setViewMode] = useState<"svg" | "mpl">("svg");
+  const [mplLoading, setMplLoading] = useState(false);
+  const [mplError, setMplError] = useState(false);
+
+  useEffect(() => {
+    if (viewMode === "mpl") {
+      setMplLoading(true);
+      setMplError(false);
+    }
+  }, [taskId, viewMode]);
 
   const fetchGraph = (vId: string) => {
     if (venueCache[vId]) {
@@ -169,12 +178,51 @@ export const VenueMapSVG: React.FC<VenueMapSVGProps> = ({
       </div>
 
       {viewMode === "mpl" && taskId ? (
-        <div className="p-3 flex justify-center bg-white">
-          <img
-            src={`/api/tasks/${taskId}/route-plot`}
-            alt="Venue Route Plot"
-            className="max-h-80 rounded border border-slate-200 object-contain"
-          />
+        <div className="p-3 flex flex-col items-center justify-center min-h-[260px] bg-white">
+          {mplLoading && !mplError && (
+            <div className="flex items-center space-x-2 text-xs text-slate-500 animate-pulse py-8">
+              <RefreshCw className="w-4 h-4 animate-spin text-emerald-700" />
+              <span>Rendering Matplotlib graph topology...</span>
+            </div>
+          )}
+          {mplError ? (
+            <div className="flex flex-col items-center justify-center p-6 text-center">
+              <AlertCircle className="w-6 h-6 text-amber-600 mb-2" />
+              <p className="text-xs text-slate-700 font-semibold mb-1">Unable to Load Matplotlib Route Plot</p>
+              <div className="flex space-x-2 mt-2">
+                <button
+                  onClick={() => {
+                    setMplError(false);
+                    setMplLoading(true);
+                  }}
+                  className="text-xs px-2.5 py-1 rounded bg-emerald-900 text-white font-medium hover:bg-emerald-800 transition-colors flex items-center space-x-1"
+                >
+                  <RefreshCw className="w-3 h-3" />
+                  <span>Retry</span>
+                </button>
+                <button
+                  onClick={() => setViewMode("svg")}
+                  className="text-xs px-2.5 py-1 rounded bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors"
+                >
+                  Switch to Interactive SVG
+                </button>
+              </div>
+            </div>
+          ) : (
+            <img
+              key={`mpl-${taskId}`}
+              src={`/api/tasks/${taskId}/route-plot`}
+              alt="Venue Route Plot"
+              onLoad={() => setMplLoading(false)}
+              onError={() => {
+                setMplLoading(false);
+                setMplError(true);
+              }}
+              className={`max-h-80 rounded border border-slate-200 object-contain ${
+                mplLoading ? "hidden" : "block"
+              }`}
+            />
+          )}
         </div>
       ) : (
         <div className="relative p-2 bg-slate-50/40">
