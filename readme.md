@@ -1,5 +1,11 @@
 # Sanket: Visual Task Factory for Wayfinding Benchmark
 
+> [!IMPORTANT]
+> **Innodata AI Hackathon Official Submission Package**  
+> Complete evaluation artifacts, deliverables matrix, and execution guides are documented in **[`SUBMISSION.md`](SUBMISSION.md)**:
+> - **Track 1 (Automated Task Generation & Harbor Packaging):** Pinned containerized Harbor v0.25.x task package for `pallets/click` @ `2d3a933f04a9803cd58a7f72ad47826d13cf9f3d` under [`tasks/click-octant-bearing/`](tasks/click-octant-bearing/) (passes `harbor lint` with 0 findings).
+> - **Track 2 (Visual Problem & Multimodal Model Evaluation):** Ground truth by construction, 6 question categories, 285 passing unit tests, verification receipts, and live interactive demo on `http://localhost:8501`.
+
 **A verified multimodal benchmark factory for wayfinding and directional signage.**  
 *(Sanket / संकेत is the Hindi word for "sign", "signal", or "indicator".)*
 
