@@ -1,10 +1,10 @@
 # Sanket: Visual Task Factory for Wayfinding Benchmark
 
 > [!IMPORTANT]
-> **Innodata AI Hackathon Official Submission Package**  
+> **Innodata AI Hackathon Submission — Track 2: Visual Task Factory**  
 > Complete evaluation artifacts, deliverables matrix, and execution guides are documented in **[`SUBMISSION.md`](SUBMISSION.md)**:
-> - **Track 1 (Automated Task Generation & Harbor Packaging):** Pinned containerized Harbor v0.25.x task package for `pallets/click` @ `2d3a933f04a9803cd58a7f72ad47826d13cf9f3d` under [`tasks/click-octant-bearing/`](tasks/click-octant-bearing/) (passes `harbor lint` with 0 findings).
-> - **Track 2 (Visual Problem & Multimodal Model Evaluation):** Ground truth by construction across 312 verified synthetic tasks + 50 real-world signage photographs, 6 diagnostic question categories, verification receipts, and live interactive demo on `http://localhost:8501`.
+> - **Track 2 (Visual Task Factory & Multimodal Model Evaluation):** Ground truth by construction across `312` verified synthetic tasks (`240` base + `72` counterfactual minimal-pair variants) + `50` real-world signage photographs (`R001`–`R050`), `6` diagnostic question categories, verification receipts, and live interactive FastAPI + React web app (`make demo` on `http://localhost:8501`).
+> - **Companion Harbor Task Package (`tasks/click-octant-bearing/`):** One pinned Harbor v0.25.x task package for `pallets/click` @ `2d3a933f04a9803cd58a7f72ad47826d13cf9f3d` (passes `harbor lint` cleanly). Note: this is a single companion CLI task illustrating an octant-bearing parameter type rather than a multi-task Track 1 automated factory.
 
 **A verified multimodal benchmark factory for wayfinding and directional signage.**  
 *(Sanket / संकेत is the Hindi word for "sign", "signal", or "indicator".)*
@@ -15,7 +15,7 @@ Sanket generates procedural signboard images (railway stations, hospitals, metro
 
 ## Key Differentiators
 
-1. **Ground Truth by Construction**: Gold answers originate strictly from graph shortest-path algorithms ([sanket/graph/solver.py](file:///c:/Users/Aarush/OneDrive/Desktop/Sanket/sanket/graph/solver.py)) and orientation geometry ([sanket/graph/orientation.py](file:///c:/Users/Aarush/OneDrive/Desktop/Sanket/sanket/graph/orientation.py)), verified by an independent direct-reading verifier ([sanket/verify/independent.py](file:///c:/Users/Aarush/OneDrive/Desktop/Sanket/sanket/verify/independent.py)).
+1. **Ground Truth by Construction**: Gold answers originate strictly from graph shortest-path algorithms ([sanket/graph/solver.py](sanket/graph/solver.py)) and orientation geometry ([sanket/graph/orientation.py](sanket/graph/orientation.py)), verified by an independent direct-reading verifier ([sanket/verify/independent.py](sanket/verify/independent.py)).
 2. **Machine-Readable Verification Receipt**: Every task includes an audit receipt asserting dual-path agreement, DOM render fidelity, target visibility, and zero-image guessing prior rejection.
 3. **Visual Necessity (Blind Test)**: Tasks answerable without the image (language model prior leakage) are rejected.
 4. **Counterfactual Minimal Pairs**: A single minimal visual alteration (e.g. rotating one arrow 45°, removing a notice) flips the reference answer to test whether models truly look.
@@ -86,7 +86,7 @@ make demo-streamlit
 
 ## Docker Deployment
 
-The application is containerized with Python 3.11-slim, Playwright headless Chromium, Node 20 compiled React UI, and local open fonts:
+The repository includes a [`Dockerfile`](Dockerfile) configured with `python:3.11-slim`, Playwright headless Chromium, Node 20 for building the React UI, and local open fonts. **Setup Note:** `requirements.txt` currently pins `numpy==2.5.4` (which requires Python `>=3.12`), and `pyproject.toml` omits `fastapi`/`uvicorn`; for local execution, use Python `>=3.12` with `pip install -r requirements.txt` rather than `pip install -e .` alone (see [Current Status & Known Limitations](#current-status--known-limitations)):
 
 ```bash
 # Build Docker image
@@ -177,10 +177,10 @@ Hand-labelled real photo tasks located in `data/real_photos/real_tasks.jsonl`:
 {
   "task_id": "R001",
   "image_path": "images/R001.jpg",
-  "question": "You are looking at this metro signboard. Which way should you go to reach Customer Service & Help Desk?",
+  "question": "You are looking at this metro station signboard. Which way should you go to reach Exit B?",
   "options": ["AHEAD", "AHEAD_RIGHT", "RIGHT", "BACK_RIGHT", "BACK", "BACK_LEFT", "LEFT", "AHEAD_LEFT", "CLOSED", "NOT_INDICATED"],
   "gold": "LEFT",
-  "notes": "hand-labelled by PL; verified by Lead"
+  "notes": "hand-labelled CC BY-SA 4.0 real photo; verified by independent visual inspection (Exit B left arrow, Exit A right arrow)"
 }
 ```
 
@@ -188,18 +188,18 @@ Hand-labelled real photo tasks located in `data/real_photos/real_tasks.jsonl`:
 
 ## Validation Summary
 
-Generated via `make report` directly from verified benchmark dataset files (`data/full_dataset/tasks.jsonl`, `data/human_audit.csv`, and `data/real_photos/real_tasks.jsonl`):
+Generated via `make report` from the dataset and audit artifacts (`data/full_dataset/tasks.jsonl`, `data/full_dataset/build_stats.json`, `data/human_audit.csv`, and `data/real_photos/real_tasks.jsonl`):
 
 | Verification Gate | Required Invariant | Measured Result | Pass Rate | Status |
 |---|---|:---:|:---:|:---:|
 | **Dual-Path Solver Agreement** | `solver_answer == independent_answer` | 312/312 | 100.0% | **PASSED** |
 | **DOM Render Fidelity** | Arrow angles & labels match DOM bounding box spec | 312/312 | 100.0% | **PASSED** |
-| **Target Evidence Visibility** | Occlusion $\le 0.05$ on evidence; within viewport | 312/312 | 100.0% | **PASSED** |
-| **Language Prior Rejection** | Zero-image guessing accuracy $\le 25\%$ | 312/312 | 100.0% | **PASSED** |
-| **Dual-Reviewer Spot-Check Audit** | Team audit across sample tasks (`data/human_audit.csv`) | 23/23 | 100.0% | **PASSED** |
-| **Venue & Skill Distribution** | Orthogonal railway (`158`) + hospital (`154`) across 6 skills | 40–80 / type | 100.0% | **PASSED** |
+| **Target Evidence Visibility** | `occluded_ratio` $\le 0.10$ on evidence (`evidence_visible_ratio == 1.0`); within viewport | 312/312 | 100.0% | **PASSED** |
+| **Offline Blind-Test Filter** | Zero-image score $< 0.67$ (`FakeBlindAdapter(mode="random")`, `3` samples) on base tasks (`+72` `_b` pairs `null`) | 240/240 base (`160` @ `0.0`, `75` @ `0.3333`, `5` @ `0.6667`) | 100.0% of base | **PASSED (Offline)** |
+| **Sample Spot-Check Audit** | Historical spot-check in `data/human_audit.csv` (`task_0000`–`task_0019`); `full_dataset` rows marked `unaudited` | 23/23 sample rows | — | **SAMPLE ONLY** |
+| **Venue & Skill Distribution** | Orthogonal railway (`158`) + hospital (`154`) across 6 skills (`480` built: `16` duplicate, `224` quota-trimmed, `240` base + `72` pairs) | 40–80 / type | 100.0% | **PASSED** |
 | **Directional Option Balance** | Canonical options $\le 25\%$ ceiling (`6.7%`–`12.8%`) | 10/10 balanced | 100.0% | **PASSED** |
-| **Real Image Privacy & Cleanliness** | 50 CC0/CC/PD photos EXIF-stripped (`R001`–`R050`; 18 hospital, 20 rail) | 0 EXIF chunks | 100.0% | **PASSED** |
+| **Real Image Privacy & Cleanliness** | 50 CC0/CC/PD photos EXIF-stripped (`R001`–`R050`; verified by `scripts/check_real_tasks.py`) | 0 EXIF chunks | 100.0% | **PASSED** |
 
 ---
 
@@ -223,8 +223,16 @@ Empirical findings generated via `make report` from `reports/results.jsonl` (`2,
 
 1. **Graph Reference Verification (`100.0%`)**: `oracle` achieves `362/362` exact match across all `312` synthetic tasks (`image` + `text`) and `50` real-world signboard photos, plus `72/72` (`100.0%`) minimal-pair consistency, confirming end-to-end parser, scorer, and reference integrity.
 2. **Hard Baselines Confirm No Majority-Class Shortcut**: Always guessing `AHEAD` achieves `10.8%` (`39/362`) and guessing uniformly at random achieves `9.7%` (`35/362`), matching theoretical chance across the 10-option contract and scoring `0.0%` (`0/72`) / `1.4%` (`1/72`) on counterfactual pairs.
-3. **Abstention vs. Directional Hallucination Trade-Off**: `always_ahead` hallucinates an active direction on `100.0%` (`43/43`) of image-mode `ABSENT` queries (`0.0%` on `CLOSURE`), while `always_not_indicated` achieves `0.0%` hallucination at `0.0%` accuracy on directional and closure tasks.
-4. **Synthetic-to-Real Distribution Alignment (`-1.3%` Mean Transfer Gap)**: Across the 4 evaluated adapters (`1,248` synthetic image trials at `33.3%` vs. `200` real image trials at `32.0%`), the real-photo suite mirrors synthetic option balance and difficulty (`32.0%` `oracle`/`always_*`/`random` aggregate vs. `33.3%` synthetic).
+3. **Abstention vs. Directional Hallucination Trade-Off**: `always_ahead` hallucinates an active direction on `100.0%` (`44/44`) of image-mode `ABSENT` queries (`40` synthetic `ABSENT` + `4` real `NOT_INDICATED`; `0.0%` on `CLOSURE`), while `always_not_indicated` achieves `0.0%` hallucination at `0.0%` accuracy on directional and closure tasks.
+4. **Baseline Pipeline Parity (`-1.3%` Mean Gap) — Live VLM Runs Pending Keys**: Across the 4 deterministic reference/baseline adapters currently committed in `reports/results.jsonl` (`2,696` total cached trials: `1,248` synthetic image trials at `33.3%` vs. `200` real image trials at `32.0%`), the real-photo suite mirrors synthetic option balance and baseline parity. Live multimodal VLMs are supported via adapter configuration in `config/models.yaml` and `.env`, but are not yet included in the committed baseline results artifact.
+
+### Current Status & Known Limitations
+
+- **Deterministic Baselines vs. Live Frontier VLMs:** Committed benchmark results (`reports/results.jsonl`, `2,696` rows) cover `oracle`, `always_ahead`, `always_not_indicated`, and `random` to verify task integrity and scorer/parser parity. Running live VLMs requires adding provider credentials in `.env` and model IDs in `config/models.yaml`.
+- **Offline Blind Filtering & Unaudited Full Build:** `data/full_dataset/tasks.jsonl` (`312` rows) was built offline with `FakeBlindAdapter(mode="random")` (`blind_samples=3`, `blind_threshold=0.67`; `72` counterfactual `_b` partners retain `blind_correct_rate: null`) and carries `human_audit: "unaudited"`. `data/human_audit.csv` (`23` rows) covers an earlier sample batch (`task_0000`–`task_0019`).
+- **Environment & Packaging Caveats:** `requirements.txt` pins `numpy==2.5.4` (which requires Python `>=3.12`), whereas `Dockerfile` currently references `python:3.11-slim`. Additionally, `pyproject.toml` omits `fastapi` and `uvicorn`, so local installs should use Python `>=3.12` with `pip install -r requirements.txt`.
+- **Synthetic Domain Scope & Secondary Paths:** Generated scenes model single-board planar signage layouts across `railway_station` and `hospital` graphs; `regional` non-Latin script rendering remains a schema placeholder, and `CLOSURE`/`ABSENT` rely on distinct question phrasings. The primary interactive UI is the React + FastAPI app (`frontend/` + `sanket/api/main.py`), alongside a secondary/legacy `demo/app.py`.
+- **Harbor Task Clarification:** `tasks/click-octant-bearing/` is a single companion Harbor v0.25.x packaged CLI task (`pallets/click`), included alongside this Track 2 repository rather than claiming a multi-task Track 1 automated factory.
 
 ---
 
@@ -320,11 +328,13 @@ sanket/
 │   ├── strip_exif.py        # EXIF removal script for real photos
 │   └── check_real_tasks.py  # Integrity verifier for real tasks
 ├── tasks/
-│   └── click-octant-bearing/ # Track 1 Harbor v0.25.x task package (pallets/click)
+│   └── click-octant-bearing/ # Companion Harbor v0.25.x task package (pallets/click)
 ├── tests/                   # Pytest test suite
-├── Dockerfile               # Reproducible container definition
+├── Dockerfile               # Container definition (targets python:3.11-slim; see setup caveats)
 ├── Makefile                 # Standard project targets
-└── README.md                # Project documentation
+├── RELEASE_NOTES.md         # Release notes
+├── SUBMISSION.md            # Hackathon submission deliverables matrix & guides
+└── readme.md                # Project documentation
 ```
 
 ---
