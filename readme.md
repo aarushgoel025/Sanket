@@ -4,7 +4,7 @@
 > **Innodata AI Hackathon Official Submission Package**  
 > Complete evaluation artifacts, deliverables matrix, and execution guides are documented in **[`SUBMISSION.md`](SUBMISSION.md)**:
 > - **Track 1 (Automated Task Generation & Harbor Packaging):** Pinned containerized Harbor v0.25.x task package for `pallets/click` @ `2d3a933f04a9803cd58a7f72ad47826d13cf9f3d` under [`tasks/click-octant-bearing/`](tasks/click-octant-bearing/) (passes `harbor lint` with 0 findings).
-> - **Track 2 (Visual Problem & Multimodal Model Evaluation):** Ground truth by construction across 312 verified synthetic tasks + 20 real-world signage photographs, 6 diagnostic question categories, 290 passing unit tests, verification receipts, and live interactive demo on `http://localhost:8501`.
+> - **Track 2 (Visual Problem & Multimodal Model Evaluation):** Ground truth by construction across 312 verified synthetic tasks + 50 real-world signage photographs, 6 diagnostic question categories, verification receipts, and live interactive demo on `http://localhost:8501`.
 
 **A verified multimodal benchmark factory for wayfinding and directional signage.**  
 *(Sanket / संकेत is the Hindi word for "sign", "signal", or "indicator".)*
@@ -199,13 +199,13 @@ Generated via `make report` directly from verified benchmark dataset files (`dat
 | **Dual-Reviewer Spot-Check Audit** | Team audit across sample tasks (`data/human_audit.csv`) | 23/23 | 100.0% | **PASSED** |
 | **Venue & Skill Distribution** | Orthogonal railway (`158`) + hospital (`154`) across 6 skills | 40–80 / type | 100.0% | **PASSED** |
 | **Directional Option Balance** | Canonical options $\le 25\%$ ceiling (`6.7%`–`12.8%`) | 10/10 balanced | 100.0% | **PASSED** |
-| **Real Image Privacy & Cleanliness** | 20 CC0/CC photos EXIF-stripped (`R001`–`R020`) | 0 EXIF chunks | 100.0% | **PASSED** |
+| **Real Image Privacy & Cleanliness** | 50 CC0/CC/PD photos EXIF-stripped (`R001`–`R050`; 18 hospital, 20 rail) | 0 EXIF chunks | 100.0% | **PASSED** |
 
 ---
 
 ## Findings Summary
 
-Empirical findings generated via `make report` from `reports/results.jsonl` (`2,576` total trials across `312` synthetic tasks × `image`/`text` + `20` real photos × `image`):
+Empirical findings generated via `make report` from `reports/results.jsonl` (`2,696` total trials across `312` synthetic tasks × `image`/`text` + `50` real photos × `image`):
 
 > [!NOTE]
 > The committed results cover the 4 deterministic reference/baseline adapters (`oracle`, `random`, `always_ahead`, `always_not_indicated`). To benchmark live external VLMs (`gemini_flash`, `or_vision`, `qwen_vl`), configure `model_id` in `config/models.yaml`, place API credentials in `.env` (see `.env.example`), and run `make eval && make eval-real && make report`.
@@ -214,17 +214,17 @@ Empirical findings generated via `make report` from `reports/results.jsonl` (`2,
 
 | Model / Adapter | Image Mode Accuracy | 95% Wilson CI | Text Mode Accuracy | 95% Wilson CI | ABSENT Hallucination (Image) |
 |---|:---:|:---:|:---:|:---:|:---:|
-| **Oracle** (Ground-Truth Reference) | **100.0%** (332/332) | [98.9%, 100.0%] | **100.0%** (312/312) | [98.8%, 100.0%] | **0.0%** (0/43) |
-| **Always NOT_INDICATED** | **13.0%** (43/332) | [9.8%, 17.0%] | **12.8%** (40/312) | [9.6%, 17.0%] | **0.0%** (0/43) |
-| **Random Baseline** | **10.2%** (34/332) | [7.4%, 14.0%] | **10.6%** (33/312) | [7.6%, 14.5%] | **72.1%** (31/43) |
-| **Always AHEAD** | **9.9%** (33/332) | [7.2%, 13.6%] | **9.6%** (30/312) | [6.8%, 13.4%] | **100.0%** (43/43) |
+| **Oracle** (Ground-Truth Reference) | **100.0%** (362/362) | [99.0%, 100.0%] | **100.0%** (312/312) | [98.8%, 100.0%] | **0.0%** (0/44) |
+| **Always NOT_INDICATED** | **12.2%** (44/362) | [9.2%, 15.9%] | **12.8%** (40/312) | [9.6%, 17.0%] | **0.0%** (0/44) |
+| **Always AHEAD** | **10.8%** (39/362) | [8.0%, 14.4%] | **9.6%** (30/312) | [6.8%, 13.4%] | **100.0%** (44/44) |
+| **Random Baseline** | **9.7%** (35/362) | [7.0%, 13.2%] | **10.6%** (33/312) | [7.6%, 14.5%] | **72.7%** (32/44) |
 
 ### Key Takeaways From Verified Runs
 
-1. **Graph Reference Verification (`100.0%`)**: `oracle` achieves `332/332` exact match across all `312` synthetic tasks (`image` + `text`) and `20` real-world signboard photos, plus `72/72` (`100.0%`) minimal-pair consistency, confirming end-to-end parser, scorer, and reference integrity.
-2. **Hard Baselines Confirm No Majority-Class Shortcut**: Always guessing `AHEAD` achieves `9.9%` (`33/332`) and guessing uniformly at random achieves `10.2%` (`34/332`), matching theoretical chance across the 10-option contract and scoring `0.0%` (`0/72`) / `1.4%` (`1/72`) on counterfactual pairs.
+1. **Graph Reference Verification (`100.0%`)**: `oracle` achieves `362/362` exact match across all `312` synthetic tasks (`image` + `text`) and `50` real-world signboard photos, plus `72/72` (`100.0%`) minimal-pair consistency, confirming end-to-end parser, scorer, and reference integrity.
+2. **Hard Baselines Confirm No Majority-Class Shortcut**: Always guessing `AHEAD` achieves `10.8%` (`39/362`) and guessing uniformly at random achieves `9.7%` (`35/362`), matching theoretical chance across the 10-option contract and scoring `0.0%` (`0/72`) / `1.4%` (`1/72`) on counterfactual pairs.
 3. **Abstention vs. Directional Hallucination Trade-Off**: `always_ahead` hallucinates an active direction on `100.0%` (`43/43`) of image-mode `ABSENT` queries (`0.0%` on `CLOSURE`), while `always_not_indicated` achieves `0.0%` hallucination at `0.0%` accuracy on directional and closure tasks.
-4. **Synthetic-to-Real Distribution Alignment (`-0.8%` Mean Transfer Gap)**: Across the 4 evaluated adapters (`1,248` synthetic image trials at `33.3%` vs. `80` real image trials at `32.5%`), the real-photo suite mirrors synthetic option balance and difficulty (`32.5%` `oracle`/`always_*`/`random` aggregate vs. `33.3%` synthetic).
+4. **Synthetic-to-Real Distribution Alignment (`-1.3%` Mean Transfer Gap)**: Across the 4 evaluated adapters (`1,248` synthetic image trials at `33.3%` vs. `200` real image trials at `32.0%`), the real-photo suite mirrors synthetic option balance and difficulty (`32.0%` `oracle`/`always_*`/`random` aggregate vs. `33.3%` synthetic).
 
 ---
 

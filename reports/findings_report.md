@@ -7,19 +7,19 @@
 
 This report details empirical findings from evaluating models on the Sanket signboard wayfinding benchmark. Evaluation measures exact-match accuracy against verified graph-grounded references across visual and text modalities.
 
-Evaluated **2576** total trials across **4** model/adapter profiles (**312** synthetic tasks, **20** real-world signboard photos). Results below currently cover deterministic reference/baseline adapters only; configure `model_id` entries in `config/models.yaml` plus API keys in `.env` and run `make eval` to benchmark live external VLMs.
+Evaluated **2696** total trials across **4** model/adapter profiles (**312** synthetic tasks, **50** real-world signboard photos). Results below currently cover deterministic reference/baseline adapters only; configure `model_id` entries in `config/models.yaml` plus API keys in `.env` and run `make eval` to benchmark live external VLMs.
 
 ## 1. Overall Model Performance
 
 | Model ID | Mode | Total Tasks | Correct | Exact Accuracy | 95% Wilson CI |
 |---|---|:---:|:---:|:---:|:---:|
-| `always_ahead` | **image** | 332 | 33 | **9.9%** | [7.2%, 13.6%] |
+| `always_ahead` | **image** | 362 | 39 | **10.8%** | [8.0%, 14.4%] |
 | `always_ahead` | **text** | 312 | 30 | **9.6%** | [6.8%, 13.4%] |
-| `always_not_indicated` | **image** | 332 | 43 | **13.0%** | [9.8%, 17.0%] |
+| `always_not_indicated` | **image** | 362 | 44 | **12.2%** | [9.2%, 15.9%] |
 | `always_not_indicated` | **text** | 312 | 40 | **12.8%** | [9.6%, 17.0%] |
-| `oracle` | **image** | 332 | 332 | **100.0%** | [98.9%, 100.0%] |
+| `oracle` | **image** | 362 | 362 | **100.0%** | [99.0%, 100.0%] |
 | `oracle` | **text** | 312 | 312 | **100.0%** | [98.8%, 100.0%] |
-| `random` | **image** | 332 | 34 | **10.2%** | [7.4%, 14.0%] |
+| `random` | **image** | 362 | 35 | **9.7%** | [7.0%, 13.2%] |
 | `random` | **text** | 312 | 33 | **10.6%** | [7.6%, 14.5%] |
 
 ### Performance Segmented by Question Type
@@ -32,7 +32,7 @@ Evaluated **2576** total trials across **4** model/adapter profiles (**312** syn
 | `always_ahead` | **image** | **DIRECT** | 80 | 8 | **10.0%** | [5.1%, 18.5%] |
 | `always_ahead` | **image** | **EGOCENTRIC** | 40 | 7 | **17.5%** | [8.8%, 31.9%] |
 | `always_ahead` | **image** | **OVERRIDE** | 40 | 6 | **15.0%** | [7.1%, 29.1%] |
-| `always_ahead` | **image** | **REAL** | 20 | 3 | **15.0%** | [5.2%, 36.0%] |
+| `always_ahead` | **image** | **REAL** | 50 | 9 | **18.0%** | [9.8%, 30.8%] |
 | `always_ahead` | **text** | **ABSENT** | 40 | 0 | **0.0%** | [0.0%, 8.8%] |
 | `always_ahead` | **text** | **BINDING** | 72 | 9 | **12.5%** | [6.7%, 22.1%] |
 | `always_ahead` | **text** | **CLOSURE** | 40 | 0 | **0.0%** | [0.0%, 8.8%] |
@@ -45,7 +45,7 @@ Evaluated **2576** total trials across **4** model/adapter profiles (**312** syn
 | `always_not_indicated` | **image** | **DIRECT** | 80 | 0 | **0.0%** | [0.0%, 4.6%] |
 | `always_not_indicated` | **image** | **EGOCENTRIC** | 40 | 0 | **0.0%** | [0.0%, 8.8%] |
 | `always_not_indicated` | **image** | **OVERRIDE** | 40 | 0 | **0.0%** | [0.0%, 8.8%] |
-| `always_not_indicated` | **image** | **REAL** | 20 | 3 | **15.0%** | [5.2%, 36.0%] |
+| `always_not_indicated` | **image** | **REAL** | 50 | 4 | **8.0%** | [3.1%, 18.8%] |
 | `always_not_indicated` | **text** | **ABSENT** | 40 | 40 | **100.0%** | [91.2%, 100.0%] |
 | `always_not_indicated` | **text** | **BINDING** | 72 | 0 | **0.0%** | [0.0%, 5.1%] |
 | `always_not_indicated` | **text** | **CLOSURE** | 40 | 0 | **0.0%** | [0.0%, 8.8%] |
@@ -58,7 +58,7 @@ Evaluated **2576** total trials across **4** model/adapter profiles (**312** syn
 | `oracle` | **image** | **DIRECT** | 80 | 80 | **100.0%** | [95.4%, 100.0%] |
 | `oracle` | **image** | **EGOCENTRIC** | 40 | 40 | **100.0%** | [91.2%, 100.0%] |
 | `oracle` | **image** | **OVERRIDE** | 40 | 40 | **100.0%** | [91.2%, 100.0%] |
-| `oracle` | **image** | **REAL** | 20 | 20 | **100.0%** | [83.9%, 100.0%] |
+| `oracle` | **image** | **REAL** | 50 | 50 | **100.0%** | [92.9%, 100.0%] |
 | `oracle` | **text** | **ABSENT** | 40 | 40 | **100.0%** | [91.2%, 100.0%] |
 | `oracle` | **text** | **BINDING** | 72 | 72 | **100.0%** | [94.9%, 100.0%] |
 | `oracle` | **text** | **CLOSURE** | 40 | 40 | **100.0%** | [91.2%, 100.0%] |
@@ -71,7 +71,7 @@ Evaluated **2576** total trials across **4** model/adapter profiles (**312** syn
 | `random` | **image** | **DIRECT** | 80 | 8 | **10.0%** | [5.1%, 18.5%] |
 | `random` | **image** | **EGOCENTRIC** | 40 | 3 | **7.5%** | [2.6%, 19.9%] |
 | `random` | **image** | **OVERRIDE** | 40 | 6 | **15.0%** | [7.1%, 29.1%] |
-| `random` | **image** | **REAL** | 20 | 0 | **0.0%** | [0.0%, 16.1%] |
+| `random` | **image** | **REAL** | 50 | 1 | **2.0%** | [0.4%, 10.5%] |
 | `random` | **text** | **ABSENT** | 40 | 4 | **10.0%** | [4.0%, 23.1%] |
 | `random` | **text** | **BINDING** | 72 | 9 | **12.5%** | [6.7%, 22.1%] |
 | `random` | **text** | **CLOSURE** | 40 | 3 | **7.5%** | [2.6%, 19.9%] |
@@ -97,19 +97,19 @@ Evaluated **2576** total trials across **4** model/adapter profiles (**312** syn
 
 ![F3](figures/F3_perception_gap.png)
 
-> **Key Takeaway:** Mean text-vs-image gap is -0.0% across evaluated reference/baseline adapters (configure API keys in .env and config/models.yaml to evaluate external VLMs).
+> **Key Takeaway:** Mean text-vs-image gap is +0.1% across evaluated reference/baseline adapters (configure API keys in .env and config/models.yaml to evaluate external VLMs).
 
 ### F4: Hallucination Rate on Absent Destinations
 
 ![F4](figures/F4_hallucination_absent.png)
 
-> **Key Takeaway:** Across 172 image-mode ABSENT queries, models hallucinate an active direction 43.0% of the time on average rather than abstaining cleanly.
+> **Key Takeaway:** Across 176 image-mode ABSENT queries, models hallucinate an active direction 43.2% of the time on average rather than abstaining cleanly.
 
 ### F5: Synthetic vs. Real Signage Transfer
 
 ![F5](figures/F5_synthetic_vs_real.png)
 
-> **Key Takeaway:** Model accuracy on real signboards closely tracks synthetic benchmark performance (mean transfer gap: -0.8%; synthetic n=1248, real n=80), confirming the ecological validity of procedural wayfinding evaluation.
+> **Key Takeaway:** Model accuracy on real signboards closely tracks synthetic benchmark performance (mean transfer gap: -1.3%; synthetic n=1248, real n=200), confirming the ecological validity of procedural wayfinding evaluation.
 
 ### F6: Minimal-Pair Consistency
 
@@ -123,10 +123,10 @@ The perception gap measures the difference between text-mode reasoning accuracy 
 
 | Model ID | Image Accuracy | Text Accuracy | Perception Gap | Weakest Image Skill | Primary Safety Consequence |
 |---|:---:|:---:|:---:|---|---|
-| `always_ahead` | 9.9% | 9.6% | **-0.3%** | **ABSENT** (0.0%) | Hallucinated direction for unlisted destination: Model fabricates confidence on unlisted service; passenger wanders in transit hub without assistance. |
-| `always_not_indicated` | 13.0% | 12.8% | **-0.1%** | **DIRECT** (0.0%) | Missed turn or wrong corridor: Passenger heads down wrong concourse or wing, leading to missed connection or delayed appointment. |
+| `always_ahead` | 10.8% | 9.6% | **-1.1%** | **ABSENT** (0.0%) | Hallucinated direction for unlisted destination: Model fabricates confidence on unlisted service; passenger wanders in transit hub without assistance. |
+| `always_not_indicated` | 12.2% | 12.8% | **+0.7%** | **DIRECT** (0.0%) | Missed turn or wrong corridor: Passenger heads down wrong concourse or wing, leading to missed connection or delayed appointment. |
 | `oracle` | 100.0% | 100.0% | **+0.0%** | None (100.0% min across skills) | No failures observed (exact graph reference) |
-| `random` | 10.2% | 10.6% | **+0.3%** | **REAL** (0.0%) | Wayfinding failure: Passenger disoriented in hub |
+| `random` | 9.7% | 10.6% | **+0.9%** | **REAL** (2.0%) | Wayfinding failure: Passenger disoriented in hub |
 
 ## 4. Minimal-Pair Consistency Analysis
 
@@ -149,13 +149,13 @@ Evaluates whether models provide arbitrary directional instructions when a queri
 
 | Model ID | Mode | Absent Tasks Queried | Hallucinated Directions | Hallucination Rate (%) |
 |---|---|:---:|:---:|:---:|
-| `always_ahead` | **image** | 43 | 43 | **100.0%** |
+| `always_ahead` | **image** | 44 | 44 | **100.0%** |
 | `always_ahead` | **text** | 40 | 40 | **100.0%** |
-| `always_not_indicated` | **image** | 43 | 0 | **0.0%** |
+| `always_not_indicated` | **image** | 44 | 0 | **0.0%** |
 | `always_not_indicated` | **text** | 40 | 0 | **0.0%** |
-| `oracle` | **image** | 43 | 0 | **0.0%** |
+| `oracle` | **image** | 44 | 0 | **0.0%** |
 | `oracle` | **text** | 40 | 0 | **0.0%** |
-| `random` | **image** | 43 | 31 | **72.1%** |
+| `random` | **image** | 44 | 32 | **72.7%** |
 | `random` | **text** | 40 | 34 | **85.0%** |
 
 

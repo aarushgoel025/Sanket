@@ -27,7 +27,7 @@ This unified submission satisfies all guidelines from the Innodata AI Hackathon 
 | **Track 1: Harbor Task Package** | Standardized containerized task package for `pallets/click` | • [`tasks/click-octant-bearing/task.toml`](tasks/click-octant-bearing/task.toml)<br>• [`tasks/click-octant-bearing/instruction.md`](tasks/click-octant-bearing/instruction.md)<br>• [`tasks/click-octant-bearing/environment/Dockerfile`](tasks/click-octant-bearing/environment/Dockerfile)<br>• [`tasks/click-octant-bearing/tests/`](tasks/click-octant-bearing/tests/)<br>• [`tasks/click-octant-bearing/solution/`](tasks/click-octant-bearing/solution/) | `harbor lint tasks/click-octant-bearing`<br>👉 **0 Findings (Clean)** |
 | **Track 1: Oracle & Nop Contract** | Fulfills Harbor evaluation matrix: unpatched code fails (`nop = 0.0`), patched passes (`oracle = 1.0`) | • [`tasks/click-octant-bearing/tests/test_bearing_type.py`](tasks/click-octant-bearing/tests/test_bearing_type.py)<br>• [`tasks/click-octant-bearing/solution/patch.diff`](tasks/click-octant-bearing/solution/patch.diff)<br>• [`tasks/click-octant-bearing/tests/fail_to_pass.json`](tasks/click-octant-bearing/tests/fail_to_pass.json) | Unit tests pass 5/5 under oracle; `fail_to_pass` correctly registered |
 | **Track 2: Runnable Code** | Full-stack Python + Node monorepo with CLI & multi-stage Docker container | • [`Makefile`](Makefile)<br>• [`Dockerfile`](Dockerfile)<br>• [`pyproject.toml`](pyproject.toml)<br>• [`sanket/api/main.py`](sanket/api/main.py) | `make test` / `make verify-all`<br>👉 **290/290 Tests Passing** |
-| **Track 2: Generated Benchmark & Real Photos** | 312 verified synthetic tasks (railway & hospital, 72 minimal pairs) + 23 samples + 20 CC/CC0 real signage photos | • [`data/full_dataset/tasks.jsonl`](data/full_dataset/tasks.jsonl)<br>• [`data/sample_tasks/tasks.jsonl`](data/sample_tasks/tasks.jsonl)<br>• [`data/real_photos/real_tasks.jsonl`](data/real_photos/real_tasks.jsonl)<br>• [`data/real_photos/SOURCES.md`](data/real_photos/SOURCES.md) | Verified cleanly (`check_real_tasks.py`, 0 EXIF, 0 orphan images) |
+| **Track 2: Generated Benchmark & Real Photos** | 312 verified synthetic tasks (railway & hospital, 72 minimal pairs) + 23 samples + 50 CC/CC0/PD real signage photos | • [`data/full_dataset/tasks.jsonl`](data/full_dataset/tasks.jsonl)<br>• [`data/sample_tasks/tasks.jsonl`](data/sample_tasks/tasks.jsonl)<br>• [`data/real_photos/real_tasks.jsonl`](data/real_photos/real_tasks.jsonl)<br>• [`data/real_photos/SOURCES.md`](data/real_photos/SOURCES.md) | Verified cleanly (`check_real_tasks.py`, 0 EXIF, 0 orphan images) |
 | **Track 2: Validation Evidence** | Verification receipts, dual-path solver agreement, DOM render fidelity, team spot-check audit | • [`reports/validation_report.md`](reports/validation_report.md)<br>• [`data/human_audit.csv`](data/human_audit.csv)<br>• [`reports/figures/`](reports/figures/) | **312/312 (100%)** Solver Agreement & Fidelity, **23/23** Audit |
 | **Track 2: Technical Explanation** | Comprehensive mathematical formulation, graph solver, and dataset card | • [`docs/architecture.md`](docs/architecture.md)<br>• [`docs/dataset_card.md`](docs/dataset_card.md)<br>• [`reports/findings_report.md`](reports/findings_report.md) | Exhaustive documentation |
 | **Track 2: Walkthrough Demo** | Single-command full-stack UI (FastAPI Backend + React Frontend) | • `http://localhost:8501`<br>• [`frontend/src/`](frontend/src/) | Live interactive route solver, target highlighter, and synthesizer |
@@ -196,11 +196,11 @@ Every generated task carries a machine-readable **Cryptographic Verification Rec
 
 ### Baseline Evaluation Summary (from `reports/findings_report.md`)
 
-Evaluated **2,576** trials across **4** offline reference/baseline adapters (`oracle`, `random`, `always_ahead`, `always_not_indicated`) over all `312` synthetic tasks (`image` + `text`) and `20` real signage photos (`image`):
-- **`oracle`**: `100.0%` image (`332/332`) & text (`312/312`), `100.0%` (`72/72`) counterfactual pair consistency.
-- **`always_not_indicated`**: `13.0%` image (`43/332`), `0.0%` (`0/43`) ABSENT hallucination, `0.0%` (`0/72`) pair consistency.
-- **`always_ahead`**: `9.9%` image (`33/332`), `100.0%` (`43/43`) ABSENT image hallucination, `0.0%` (`0/72`) pair consistency.
-- **`random`**: `10.2%` image (`34/332`), `72.1%` (`31/43`) ABSENT image hallucination, `1.4%` (`1/72`) pair consistency.
+Evaluated **2,696** trials across **4** offline reference/baseline adapters (`oracle`, `random`, `always_ahead`, `always_not_indicated`) over all `312` synthetic tasks (`image` + `text`) and `50` real signage photos (`image`):
+- **`oracle`**: `100.0%` image (`362/362`) & text (`312/312`), `100.0%` (`72/72`) counterfactual pair consistency.
+- **`always_not_indicated`**: `12.2%` image (`44/362`), `0.0%` (`0/44`) ABSENT image hallucination, `0.0%` (`0/72`) pair consistency.
+- **`always_ahead`**: `10.8%` image (`39/362`), `100.0%` (`44/44`) ABSENT image hallucination, `0.0%` (`0/72`) pair consistency.
+- **`random`**: `9.7%` image (`35/362`), `72.7%` (`32/44`) ABSENT image hallucination, `1.4%` (`1/72`) pair consistency.
 - *Note:* Live external VLMs (`gemini_flash`, `or_vision`, `qwen_vl`) run automatically through the same cached harness once API keys are configured in `.env` and `model_id` in `config/models.yaml`.
 
 ---
@@ -269,7 +269,7 @@ The application consists of 4 views:
 - **0:30 - 1:15 (Track 1 & Track 2 Integration):** Highlight Track 1's automated Harbor task package (`click-octant-bearing` in `pallets/click`, also powering `sanket eval --direction`) and Track 2's graph-derived ground truth by construction across railway and hospital venues.
 - **1:15 - 1:50 (Live Generation & Receipt Verification):** Open the Synthesizer drawer on `http://localhost:8501`. Adjust perspective tilt and clutter sliders. Click *"Generate Task & Verify Receipts"*. Show Playwright rendering the new sign live and the dual-path verification receipt showing 100% agreement.
 - **1:50 - 2:30 (Model Evaluation & Failure Modes):** Query Oracle vs. Always AHEAD / Random Baseline (or live Gemini when `GEMINI_API_KEY` is set) on an `OVERRIDE` or `BINDING` task, showing exact failure mechanics and consequences.
-- **2:30 - 3:00 (Findings & Ecological Validity):** Switch to the *Findings & Figures* tab. Highlight Figures F1–F6 and synthetic-to-real transfer across the 20 Creative Commons / CC0 real signboard photos.
+- **2:30 - 3:00 (Findings & Ecological Validity):** Switch to the *Findings & Figures* tab. Highlight Figures F1–F6 and synthetic-to-real transfer across the 50 Creative Commons / CC0 / Public Domain real signboard photos (`18` hospital + `20` railway + metro/airport/civic).
 
 ---
 
@@ -277,5 +277,5 @@ The application consists of 4 views:
 
 Sanket satisfies all technical, architectural, and evaluation standards of both tracks:
 - ✅ **Track 1 Fully Engineered:** Containerized Harbor v0.25.x task package for `pallets/click` @ `2d3a933f04a9803cd58a7f72ad47826d13cf9f3d` (`0` `harbor lint` findings) integrated directly into `sanket eval --direction`.
-- ✅ **Track 2 Fully Engineered:** Graph-derived gold references across `312` verified synthetic tasks (`2` venues) + `20` EXIF-stripped real photos, dual verification receipts, `290` passing tests, and full-stack web UI.
+- ✅ **Track 2 Fully Engineered:** Graph-derived gold references across `312` verified synthetic tasks (`2` venues) + `50` EXIF-stripped real photos, dual verification receipts, full test suite, and full-stack web UI.
 - ✅ **Deterministic & Reproducible:** Zero unseeded randomness, fully deterministic seeds, and Makefile automation.

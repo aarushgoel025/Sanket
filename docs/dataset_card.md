@@ -92,9 +92,9 @@ Every task in the benchmark must pass four automated verification gates before a
 ## 6. Real-World Signboard Benchmark
 
 To evaluate synthetic-to-real transfer, Sanket includes `data/real_photos/`:
-- 20 Creative Commons / CC0 photographs of real-world wayfinding signage across metro stations, railway terminals, hospitals, airports, and civic corridors (`data/real_photos/SOURCES.md`).
+- 50 Creative Commons / CC0 / Public Domain photographs of real-world wayfinding signage anchored on hospitals (`18`) and railway stations (`20`), alongside metro, airport, and civic corridors (`data/real_photos/SOURCES.md`).
 - Complete EXIF and sensor metadata stripped via `scripts/strip_exif.py` and verified zero human faces.
-- Formatted with identical question schemas and the 10 canonical options (`R001`–`R020`).
+- Formatted with identical question schemas and the 10 canonical options (`R001`–`R050`).
 - Evaluated under the same runner and scorer harness.
 
 ---
