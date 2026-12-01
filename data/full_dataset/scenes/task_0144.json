@@ -1,0 +1,100 @@
+{
+  "scene_id": "scene_railway_station_j_fob_direct_64498",
+  "venue_id": "railway_station",
+  "junction_id": "j_fob",
+  "heading": 45,
+  "entries": [
+    {
+      "dest_id": "d_toilets",
+      "label": {
+        "en": "Toilets",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 135,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_ticket",
+      "label": {
+        "en": "Ticket Counter",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 135,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_p5",
+      "label": {
+        "en": "Platform 5",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 45,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_p2",
+      "label": {
+        "en": "Platform 2",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 270,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "distractors": [
+    {
+      "id": "distractor_1",
+      "kind": "number",
+      "content": "Bay 07",
+      "position": [
+        0.2,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_2",
+      "kind": "number",
+      "content": "Helpline: 139",
+      "position": [
+        0.44,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_3",
+      "kind": "text",
+      "content": "Beware of pickpockets",
+      "position": [
+        0.56,
+        0.04
+      ]
+    }
+  ],
+  "knobs": {
+    "n_entries": 4,
+    "scripts": [
+      "en"
+    ],
+    "perspective_deg": 24.54,
+    "blur": 0.53,
+    "noise": 0.0214,
+    "lighting": 0.37,
+    "clutter": 3,
+    "occlusion": 0.029,
+    "jpeg_quality": 83,
+    "template": "board_list"
+  },
+  "closed_edges": []
+}

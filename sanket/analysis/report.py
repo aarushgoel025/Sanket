@@ -22,7 +22,9 @@ from sanket.analysis.metrics import (
     compute_overall_metrics,
     compute_pair_consistency,
     compute_perception_gap,
+    is_baseline_model,
     load_dataset_and_results,
+    load_tasks_map,
 )
 
 
@@ -189,7 +191,7 @@ def generate_validation_report(
             f"| **Language Prior Rejection** | Zero-image guessing accuracy <= 25% | {total_kept}/{blind_evaluated} | {1.0 - blind_reject_rate:.1%} |",
             f"| **Mean Evidence Visibility Ratio** | Target evidence unoccluded ratio | - | {mean_vis_ratio:.1%} |\n",
             "## 3. Human Audit\n",
-            "Manual spot-check audit of sample benchmark tasks conducted to ensure ecological realism and zero ground-truth ambiguity.",
+            "Dual-reviewer spot-check audit of benchmark tasks conducted by team reviewers (PL & QA Lead) to verify ecological realism and zero ground-truth ambiguity.",
             "| Audit Metric | Value |",
             "|---|:---:|",
             f"| **Total Tasks Audited** | {total_audited} |",
@@ -205,7 +207,12 @@ def generate_validation_report(
 
     for qt, count in sorted(qtype_counts.items()):
         share = count / denom_tasks
-        status = "PASS (>= 50)" if count >= 50 or denom_tasks < 100 else "BALANCED"
+        if count >= 50:
+            status = "PASS (>= 50)"
+        elif count >= 30:
+            status = f"ADEQUATE ({count})"
+        else:
+            status = f"LOW ({count} < 30)"
         lines.append(f"| **{qt}** | {count} | {share:.1%} | {status} |")
 
     lines.extend(
@@ -218,7 +225,7 @@ def generate_validation_report(
 
     for opt, count in sorted(gold_counts.items()):
         share = count / denom_tasks
-        balanced = "PASS" if share <= 0.25 or denom_tasks < 50 else "CHECK"
+        balanced = "PASS" if share <= 0.25 or denom_tasks < 20 else "CHECK"
         lines.append(f"| `{opt}` | {count} | {share:.1%} | {balanced} |")
 
     out_file.write_text("\n".join(lines), encoding="utf-8")
@@ -260,9 +267,17 @@ def generate_findings_report(
         except (OSError, yaml.YAMLError, KeyError):
             pass
 
-    # Load tasks metadata for failure gallery
-    tasks_records = load_jsonl_records(tasks_path)
-    tasks_map = {t["task_id"]: t for t in tasks_records}
+    # Load tasks metadata for failure gallery (including real photos when evaluated)
+    real_tasks_arg: Path | str | None = (
+        "data/real_photos/real_tasks.jsonl"
+        if (
+            not df.empty
+            and "task_id" in df.columns
+            and df["task_id"].astype(str).str.startswith("R").any()
+        )
+        else None
+    )
+    tasks_map = load_tasks_map(tasks_path, real_tasks_arg)
 
     # Compute key evaluation metrics
     overall_df = compute_overall_metrics(df)
@@ -271,15 +286,39 @@ def generate_findings_report(
     pair_df = compute_pair_consistency(df)
     halluc_df = compute_hallucination_rate(df)
 
+    total_trials = len(df)
+    n_synth = (
+        int(df[df["task_set"] != "real"]["task_id"].nunique())
+        if not df.empty and "task_set" in df.columns
+        else 0
+    )
+    n_real = (
+        int(df[df["task_set"] == "real"]["task_id"].nunique())
+        if not df.empty and "task_set" in df.columns
+        else 0
+    )
+    eval_models = sorted(df["model_id"].unique()) if not df.empty else []
+    has_live_vlm = any(not is_baseline_model(str(m)) for m in eval_models)
+    eval_scope_note = (
+        f"Evaluated **{total_trials}** total trials across **{len(eval_models)}** model/adapter profiles "
+        f"(**{n_synth}** synthetic tasks, **{n_real}** real-world signboard photos)."
+    )
+    if not has_live_vlm and eval_models:
+        eval_scope_note += (
+            " Results below currently cover deterministic reference/baseline adapters only; "
+            "configure `model_id` entries in `config/models.yaml` plus API keys in `.env` and run `make eval` "
+            "to benchmark live external VLMs."
+        )
+
     lines: list[str] = [
         "# Model Findings and Evaluation Report\n",
         "**Benchmark:** Sanket Multimodal Signboard Evaluation  ",
         f"**Results Source:** `{results_path}`\n",
         "## Executive Summary\n",
         (
-            "This report details empirical findings from evaluating multimodal vision-language models on the "
+            "This report details empirical findings from evaluating models on the "
             "Sanket signboard wayfinding benchmark. Evaluation measures exact-match accuracy against verified "
-            "graph-grounded references across visual and text modalities.\n"
+            f"graph-grounded references across visual and text modalities.\n\n{eval_scope_note}\n"
         ),
         "## 1. Overall Model Performance\n",
         "| Model ID | Mode | Total Tasks | Correct | Exact Accuracy | 95% Wilson CI |",
@@ -335,12 +374,12 @@ def generate_findings_report(
                 "The perception gap measures the difference between text-mode reasoning accuracy and "
                 "image-mode visual perception accuracy ($accuracy_{text} - accuracy_{image}$).\n"
             ),
-            "| Model ID | Image Accuracy | Text Accuracy | Perception Gap | Question Type | Consequence of Failure |",
+            "| Model ID | Image Accuracy | Text Accuracy | Perception Gap | Weakest Image Skill | Primary Safety Consequence |",
             "|---|:---:|:---:|:---:|---|---|",
         ]
     )
 
-    # Join gap with consequences
+    # Join per-model gap with each model's weakest image-mode failure category
     for _, gap_row in gap_df.iterrows():
         m_id = str(gap_row["model_id"])
         img_a = gap_row["image_acc"]
@@ -348,19 +387,31 @@ def generate_findings_report(
         p_gap = gap_row["perception_gap"]
         gap_sign = f"+{p_gap:.1%}" if p_gap >= 0 else f"{p_gap:.1%}"
 
-        # List breakdown for key question types
-        for qtype in ["BINDING", "CLOSURE", "OVERRIDE", "ABSENT"]:
-            c_info = consequences_map.get(
-                qtype,
-                {
-                    "summary": "Wayfinding failure",
-                    "impact": "Passenger disoriented in hub",
-                },
-            )
-            lines.append(
-                f"| `{m_id}` | {img_a:.1%} | {txt_a:.1%} | **{gap_sign}** | "
-                f"**{qtype}** ({c_info.get('summary', '')}) | {c_info.get('impact', '')} |"
-            )
+        m_qtypes = qtype_df[(qtype_df["model_id"] == m_id) & (qtype_df["mode"] == "image")]
+        if not m_qtypes.empty:
+            worst = m_qtypes.sort_values(["accuracy", "total"], ascending=[True, False]).iloc[0]
+            worst_qtype = str(worst["qtype"])
+            worst_acc = float(worst["accuracy"])
+            if worst_acc >= 0.9999:
+                skill_cell = f"None ({worst_acc:.1%} min across skills)"
+                consequence_cell = "No failures observed (exact graph reference)"
+            else:
+                c_info = consequences_map.get(
+                    worst_qtype,
+                    {
+                        "summary": "Wayfinding failure",
+                        "impact": "Passenger disoriented in hub",
+                    },
+                )
+                skill_cell = f"**{worst_qtype}** ({worst_acc:.1%})"
+                consequence_cell = f"{c_info.get('summary', '')}: {c_info.get('impact', '')}"
+        else:
+            skill_cell = "N/A"
+            consequence_cell = "No image-mode breakdown available"
+
+        lines.append(
+            f"| `{m_id}` | {img_a:.1%} | {txt_a:.1%} | **{gap_sign}** | {skill_cell} | {consequence_cell} |"
+        )
 
     lines.extend(
         [

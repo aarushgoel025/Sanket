@@ -1,0 +1,149 @@
+{
+  "scene_id": "scene_railway_station_j_fob_binding_86679",
+  "venue_id": "railway_station",
+  "junction_id": "j_fob",
+  "heading": 45,
+  "entries": [
+    {
+      "dest_id": "d_p3",
+      "label": {
+        "en": "Platform 3",
+        "hi": "प्लेटफ़ॉर्म 3",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 315,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_p1",
+      "label": {
+        "en": "Platform 1",
+        "hi": "प्लेटफ़ॉर्म 1",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 225,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_p6",
+      "label": {
+        "en": "Platform 6",
+        "hi": "प्लेटफ़ॉर्म 6",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 45,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_p5",
+      "label": {
+        "en": "Platform 5",
+        "hi": "प्लेटफ़ॉर्म 5",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 45,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_toilets",
+      "label": {
+        "en": "Toilets",
+        "hi": "शौचालय",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 135,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_lift",
+      "label": {
+        "en": "Lift",
+        "hi": "लिफ्ट",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 135,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_p2",
+      "label": {
+        "en": "Platform 2",
+        "hi": "प्लेटफ़ॉर्म 2",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 270,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_p4",
+      "label": {
+        "en": "Platform 4",
+        "hi": "प्लेटफ़ॉर्म 4",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 0,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "distractors": [
+    {
+      "id": "distractor_1",
+      "kind": "text",
+      "content": "Luggage inspection mandatory",
+      "position": [
+        0.22,
+        0.92
+      ]
+    },
+    {
+      "id": "distractor_2",
+      "kind": "ad",
+      "content": "City Health Checkup - 20% Off",
+      "position": [
+        0.94,
+        0.92
+      ]
+    },
+    {
+      "id": "distractor_3",
+      "kind": "number",
+      "content": "Sign ID: #402",
+      "position": [
+        0.35,
+        0.92
+      ]
+    }
+  ],
+  "knobs": {
+    "n_entries": 8,
+    "scripts": [
+      "en",
+      "hi"
+    ],
+    "perspective_deg": 17.63,
+    "blur": 1.45,
+    "noise": 0.0469,
+    "lighting": 0.1,
+    "clutter": 3,
+    "occlusion": 0.091,
+    "jpeg_quality": 68,
+    "template": "board_gantry"
+  },
+  "closed_edges": []
+}

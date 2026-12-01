@@ -1,0 +1,119 @@
+{
+  "scene_id": "scene_hospital_j_corridor_east_override_28484",
+  "venue_id": "hospital",
+  "junction_id": "j_corridor_east",
+  "heading": 45,
+  "entries": [
+    {
+      "dest_id": "d_canteen",
+      "label": {
+        "en": "Canteen",
+        "hi": "कैंटीन",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 45,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_lift",
+      "label": {
+        "en": "Lift",
+        "hi": "लिफ्ट",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 0,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_pharmacy",
+      "label": {
+        "en": "Pharmacy",
+        "hi": "दवाखाना",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 225,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_opd",
+      "label": {
+        "en": "OPD",
+        "hi": "बाह्य रोगी विभाग",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 225,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_opd",
+      "label": {
+        "en": "OPD",
+        "hi": "बाह्य रोगी विभाग",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 270,
+      "status": "open",
+      "source": "temporary_notice"
+    }
+  ],
+  "distractors": [
+    {
+      "id": "distractor_1",
+      "kind": "text",
+      "content": "Silence zone",
+      "position": [
+        0.8,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_2",
+      "kind": "text",
+      "content": "Beware of pickpockets",
+      "position": [
+        0.2,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_3",
+      "kind": "text",
+      "content": "Beware of pickpockets",
+      "position": [
+        0.32,
+        0.04
+      ]
+    }
+  ],
+  "knobs": {
+    "n_entries": 4,
+    "scripts": [
+      "en",
+      "hi",
+      "regional"
+    ],
+    "perspective_deg": 0.63,
+    "blur": 1.49,
+    "noise": 0.0372,
+    "lighting": 0.27,
+    "clutter": 3,
+    "occlusion": 0.099,
+    "jpeg_quality": 71,
+    "template": "board_list"
+  },
+  "closed_edges": [
+    [
+      "j_atrium",
+      "j_corridor_west"
+    ]
+  ]
+}

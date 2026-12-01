@@ -1,0 +1,58 @@
+{
+  "scene_id": "scene_railway_station_j_platform_end_egocentric_77772",
+  "venue_id": "railway_station",
+  "junction_id": "j_platform_end",
+  "heading": 135,
+  "entries": [
+    {
+      "dest_id": "d_p3",
+      "label": {
+        "en": "Platform 3",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 135,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_exit",
+      "label": {
+        "en": "Main Exit",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 45,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "distractors": [
+    {
+      "id": "distractor_1",
+      "kind": "number",
+      "content": "Terminal 2",
+      "position": [
+        0.08,
+        0.04
+      ]
+    }
+  ],
+  "knobs": {
+    "n_entries": 2,
+    "scripts": [
+      "en"
+    ],
+    "perspective_deg": 7.27,
+    "blur": 1.37,
+    "noise": 0.0554,
+    "lighting": 0.36,
+    "clutter": 1,
+    "occlusion": 0.116,
+    "jpeg_quality": 93,
+    "template": "board_list"
+  },
+  "closed_edges": []
+}

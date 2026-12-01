@@ -1,0 +1,91 @@
+{
+  "scene_id": "scene_hospital_j_atrium_absent_22332",
+  "venue_id": "hospital",
+  "junction_id": "j_atrium",
+  "heading": 90,
+  "entries": [
+    {
+      "dest_id": "d_emergency",
+      "label": {
+        "en": "Emergency",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_lift",
+      "label": {
+        "en": "Lift",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 0,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_canteen",
+      "label": {
+        "en": "Canteen",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 0,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_radiology",
+      "label": {
+        "en": "Radiology",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 270,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "distractors": [
+    {
+      "id": "distractor_1",
+      "kind": "number",
+      "content": "Emergency: 112",
+      "position": [
+        0.8,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_2",
+      "kind": "ad",
+      "content": "Sanket Water - 100% Pure & Safe",
+      "position": [
+        0.32,
+        0.04
+      ]
+    }
+  ],
+  "knobs": {
+    "n_entries": 4,
+    "scripts": [
+      "en"
+    ],
+    "perspective_deg": 3.37,
+    "blur": 1.92,
+    "noise": 0.0536,
+    "lighting": 0.27,
+    "clutter": 2,
+    "occlusion": 0.1,
+    "jpeg_quality": 87,
+    "template": "board_list"
+  },
+  "closed_edges": []
+}

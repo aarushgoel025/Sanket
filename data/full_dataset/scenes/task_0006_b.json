@@ -1,0 +1,108 @@
+{
+  "scene_id": "scene_hospital_j_corridor_east_direct_36227",
+  "venue_id": "hospital",
+  "junction_id": "j_corridor_east",
+  "heading": 180,
+  "entries": [
+    {
+      "dest_id": "d_lab",
+      "label": {
+        "en": "Pathology Lab",
+        "hi": "जांच प्रयोगशाला",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_exit",
+      "label": {
+        "en": "Main Exit",
+        "hi": "निकास",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 90,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_opd",
+      "label": {
+        "en": "OPD",
+        "hi": "बाह्य रोगी विभाग",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 90,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "distractors": [
+    {
+      "id": "distractor_1",
+      "kind": "ad",
+      "content": "Chai & Snacks - Platform 1",
+      "position": [
+        0.44,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_2",
+      "kind": "text",
+      "content": "Queue here",
+      "position": [
+        0.68,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_3",
+      "kind": "icon",
+      "content": "escalator",
+      "position": [
+        0.56,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_4",
+      "kind": "number",
+      "content": "Emergency: 112",
+      "position": [
+        0.32,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_5",
+      "kind": "number",
+      "content": "Terminal 2",
+      "position": [
+        0.92,
+        0.04
+      ]
+    }
+  ],
+  "knobs": {
+    "n_entries": 3,
+    "scripts": [
+      "en",
+      "hi",
+      "regional"
+    ],
+    "perspective_deg": 19.23,
+    "blur": 1.63,
+    "noise": 0.012,
+    "lighting": 0.39,
+    "clutter": 5,
+    "occlusion": 0.141,
+    "jpeg_quality": 61,
+    "template": "board_list"
+  },
+  "closed_edges": []
+}

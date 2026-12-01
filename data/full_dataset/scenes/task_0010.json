@@ -1,0 +1,148 @@
+{
+  "scene_id": "scene_hospital_j_corridor_west_egocentric_18646",
+  "venue_id": "hospital",
+  "junction_id": "j_corridor_west",
+  "heading": 90,
+  "entries": [
+    {
+      "dest_id": "d_canteen",
+      "label": {
+        "en": "Canteen",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 0,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_lift",
+      "label": {
+        "en": "Lift",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 0,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_emergency",
+      "label": {
+        "en": "Emergency",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_lab",
+      "label": {
+        "en": "Pathology Lab",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 315,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_exit",
+      "label": {
+        "en": "Main Exit",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 0,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_radiology",
+      "label": {
+        "en": "Radiology",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 315,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_pharmacy",
+      "label": {
+        "en": "Pharmacy",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 0,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_opd",
+      "label": {
+        "en": "OPD",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 225,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "distractors": [
+    {
+      "id": "distractor_1",
+      "kind": "text",
+      "content": "Queue here",
+      "position": [
+        0.84,
+        0.92
+      ]
+    },
+    {
+      "id": "distractor_2",
+      "kind": "text",
+      "content": "Authorized personnel only",
+      "position": [
+        0.6,
+        0.92
+      ]
+    },
+    {
+      "id": "distractor_3",
+      "kind": "text",
+      "content": "Mind the gap",
+      "position": [
+        0.72,
+        0.92
+      ]
+    }
+  ],
+  "knobs": {
+    "n_entries": 8,
+    "scripts": [
+      "en"
+    ],
+    "perspective_deg": 12.42,
+    "blur": 1.86,
+    "noise": 0.042,
+    "lighting": 0.2,
+    "clutter": 3,
+    "occlusion": 0.066,
+    "jpeg_quality": 78,
+    "template": "board_gantry"
+  },
+  "closed_edges": []
+}

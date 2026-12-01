@@ -1,0 +1,103 @@
+{
+  "scene_id": "scene_railway_station_j_concourse_egocentric_97733",
+  "venue_id": "railway_station",
+  "junction_id": "j_concourse",
+  "heading": 180,
+  "entries": [
+    {
+      "dest_id": "d_waiting",
+      "label": {
+        "en": "Waiting Hall",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 90,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_p3",
+      "label": {
+        "en": "Platform 3",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "distractors": [
+    {
+      "id": "distractor_1",
+      "kind": "ad",
+      "content": "Metro Cafe - Fresh Coffee & Tea",
+      "position": [
+        0.84,
+        0.92
+      ]
+    },
+    {
+      "id": "distractor_2",
+      "kind": "text",
+      "content": "Keep premises clean",
+      "position": [
+        0.72,
+        0.92
+      ]
+    },
+    {
+      "id": "distractor_3",
+      "kind": "text",
+      "content": "Authorized personnel only",
+      "position": [
+        0.22,
+        0.92
+      ]
+    },
+    {
+      "id": "distractor_4",
+      "kind": "icon",
+      "content": "fire_extinguisher",
+      "position": [
+        0.6,
+        0.92
+      ]
+    },
+    {
+      "id": "distractor_5",
+      "kind": "text",
+      "content": "Keep premises clean",
+      "position": [
+        0.48,
+        0.92
+      ]
+    },
+    {
+      "id": "distractor_6",
+      "kind": "number",
+      "content": "Emergency: 112",
+      "position": [
+        0.1,
+        0.92
+      ]
+    }
+  ],
+  "knobs": {
+    "n_entries": 2,
+    "scripts": [
+      "en"
+    ],
+    "perspective_deg": 20.62,
+    "blur": 2.42,
+    "noise": 0.0001,
+    "lighting": 0.19,
+    "clutter": 6,
+    "occlusion": 0.033,
+    "jpeg_quality": 90,
+    "template": "board_gantry"
+  },
+  "closed_edges": []
+}

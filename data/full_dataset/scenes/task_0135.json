@@ -1,0 +1,78 @@
+{
+  "scene_id": "scene_railway_station_j_concourse_override_26286",
+  "venue_id": "railway_station",
+  "junction_id": "j_concourse",
+  "heading": 315,
+  "entries": [
+    {
+      "dest_id": "d_p3",
+      "label": {
+        "en": "Platform 3",
+        "hi": "प्लेटफ़ॉर्म 3",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 45,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_toilets",
+      "label": {
+        "en": "Toilets",
+        "hi": "शौचालय",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 270,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_p4",
+      "label": {
+        "en": "Platform 4",
+        "hi": "प्लेटफ़ॉर्म 4",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 135,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_p3",
+      "label": {
+        "en": "Platform 3",
+        "hi": "प्लेटफ़ॉर्म 3",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 135,
+      "status": "open",
+      "source": "temporary_notice"
+    }
+  ],
+  "distractors": [],
+  "knobs": {
+    "n_entries": 3,
+    "scripts": [
+      "en",
+      "hi"
+    ],
+    "perspective_deg": 1.11,
+    "blur": 2.16,
+    "noise": 0.0372,
+    "lighting": 0.35,
+    "clutter": 0,
+    "occlusion": 0.132,
+    "jpeg_quality": 66,
+    "template": "board_list"
+  },
+  "closed_edges": [
+    [
+      "j_concourse",
+      "j_fob"
+    ]
+  ]
+}

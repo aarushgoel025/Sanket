@@ -1,0 +1,74 @@
+{
+  "scene_id": "scene_hospital_j_atrium_egocentric_18304",
+  "venue_id": "hospital",
+  "junction_id": "j_atrium",
+  "heading": 90,
+  "entries": [
+    {
+      "dest_id": "d_lab",
+      "label": {
+        "en": "Pathology Lab",
+        "hi": "जांच प्रयोगशाला",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 270,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_exit",
+      "label": {
+        "en": "Main Exit",
+        "hi": "निकास",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 135,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_radiology",
+      "label": {
+        "en": "Radiology",
+        "hi": "रेडियोलॉजी",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 270,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_canteen",
+      "label": {
+        "en": "Canteen",
+        "hi": "कैंटीन",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 0,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "distractors": [],
+  "knobs": {
+    "n_entries": 4,
+    "scripts": [
+      "en",
+      "hi",
+      "regional"
+    ],
+    "perspective_deg": 1.66,
+    "blur": 0.71,
+    "noise": 0.0452,
+    "lighting": 0.13,
+    "clutter": 0,
+    "occlusion": 0.076,
+    "jpeg_quality": 93,
+    "template": "board_gantry"
+  },
+  "closed_edges": []
+}

@@ -1,0 +1,85 @@
+{
+  "scene_id": "scene_hospital_j_north_wing_egocentric_65770",
+  "venue_id": "hospital",
+  "junction_id": "j_north_wing",
+  "heading": 225,
+  "entries": [
+    {
+      "dest_id": "d_exit",
+      "label": {
+        "en": "Main Exit",
+        "hi": "निकास",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 315,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_lift",
+      "label": {
+        "en": "Lift",
+        "hi": "लिफ्ट",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 270,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_canteen",
+      "label": {
+        "en": "Canteen",
+        "hi": "कैंटीन",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 270,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_radiology",
+      "label": {
+        "en": "Radiology",
+        "hi": "रेडियोलॉजी",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 135,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_reception",
+      "label": {
+        "en": "Reception",
+        "hi": "स्वागत कक्ष",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 315,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "distractors": [],
+  "knobs": {
+    "n_entries": 5,
+    "scripts": [
+      "en",
+      "hi"
+    ],
+    "perspective_deg": 8.0,
+    "blur": 0.85,
+    "noise": 0.0587,
+    "lighting": 0.07,
+    "clutter": 0,
+    "occlusion": 0.122,
+    "jpeg_quality": 61,
+    "template": "board_list"
+  },
+  "closed_edges": []
+}

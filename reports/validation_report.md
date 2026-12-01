@@ -7,33 +7,30 @@
 
 | Metric | Count | Rate (%) |
 |---|:---:|:---:|
-| **Total Scenes Generated** | 30 | 100.0% |
-| **Kept (Passed All Gates)** | 24 | 80.0% |
-| **Total Rejected** | 6 | 20.0% |
+| **Total Scenes Generated** | 480 | 100.0% |
+| **Kept (Passed All Gates)** | 312 | 65.0% |
+| **Total Rejected** | 16 | 3.3% |
 
 ### Rejection Breakdown by Gate
 
 | Rejection Reason Code | Count | Description |
 |---|:---:|---|
-| `ambiguous_route` | 2 | Multiple distinct shortest paths with differing first hops |
-| `duplicate` | 2 | Perceptual image hash or structural signature duplicate |
-| `blind_test_fail` | 1 | Language model answered correctly without seeing signboard (guessing prior) |
-| `imbalanced` | 1 | Gold answer option exceeded 25% target balance ceiling for question type |
+| `duplicate` | 16 | Perceptual image hash or structural signature duplicate |
 
 ## 2. Verification Receipts and Proof Consistency
 
 Every surviving task carries a cryptographically verifiable execution receipt.
 | Verification Gate | Required Invariant | Pass Count | Pass Rate (%) |
 |---|---|:---:|:---:|
-| **Solver vs. Independent Agreement** | `solver_answer == independent_answer` | 24/24 | 100.0% |
-| **DOM Render Fidelity** | Arrow angles and labels match spec exactly | 24/24 | 100.0% |
-| **Evidence Visibility** | Occlusion <= 0.05 on evidence; boxes within frame | 24/24 | 100.0% |
-| **Language Prior Rejection** | Zero-image guessing accuracy <= 25% | 24/25 | 96.0% |
+| **Solver vs. Independent Agreement** | `solver_answer == independent_answer` | 312/312 | 100.0% |
+| **DOM Render Fidelity** | Arrow angles and labels match spec exactly | 312/312 | 100.0% |
+| **Evidence Visibility** | Occlusion <= 0.05 on evidence; boxes within frame | 312/312 | 100.0% |
+| **Language Prior Rejection** | Zero-image guessing accuracy <= 25% | 312/312 | 100.0% |
 | **Mean Evidence Visibility Ratio** | Target evidence unoccluded ratio | - | 100.0% |
 
 ## 3. Human Audit
 
-Manual spot-check audit of sample benchmark tasks conducted to ensure ecological realism and zero ground-truth ambiguity.
+Dual-reviewer spot-check audit of benchmark tasks conducted by team reviewers (PL & QA Lead) to verify ecological realism and zero ground-truth ambiguity.
 | Audit Metric | Value |
 |---|:---:|
 | **Total Tasks Audited** | 23 |
@@ -47,24 +44,24 @@ Manual spot-check audit of sample benchmark tasks conducted to ensure ecological
 
 | Question Type | Tasks Kept | Share (%) | Status |
 |---|:---:|:---:|:---:|
-| **ABSENT** | 4 | 16.7% | PASS (>= 50) |
-| **BINDING** | 4 | 16.7% | PASS (>= 50) |
-| **CLOSURE** | 4 | 16.7% | PASS (>= 50) |
-| **DIRECT** | 4 | 16.7% | PASS (>= 50) |
-| **EGOCENTRIC** | 4 | 16.7% | PASS (>= 50) |
-| **OVERRIDE** | 4 | 16.7% | PASS (>= 50) |
+| **ABSENT** | 40 | 12.8% | ADEQUATE (40) |
+| **BINDING** | 72 | 23.1% | PASS (>= 50) |
+| **CLOSURE** | 40 | 12.8% | ADEQUATE (40) |
+| **DIRECT** | 80 | 25.6% | PASS (>= 50) |
+| **EGOCENTRIC** | 40 | 12.8% | ADEQUATE (40) |
+| **OVERRIDE** | 40 | 12.8% | ADEQUATE (40) |
 
 ### 4.2 Gold Answer Distribution Across 10 Canonical Options
 
 | Canonical Option | Frequency | Overall Share (%) | Balanced (<= 25%) |
 |---|:---:|:---:|:---:|
-| `AHEAD` | 2 | 8.3% | PASS |
-| `AHEAD_LEFT` | 2 | 8.3% | PASS |
-| `AHEAD_RIGHT` | 2 | 8.3% | PASS |
-| `BACK` | 2 | 8.3% | PASS |
-| `BACK_LEFT` | 2 | 8.3% | PASS |
-| `BACK_RIGHT` | 2 | 8.3% | PASS |
-| `CLOSED` | 4 | 16.7% | PASS |
-| `LEFT` | 2 | 8.3% | PASS |
-| `NOT_INDICATED` | 4 | 16.7% | PASS |
-| `RIGHT` | 2 | 8.3% | PASS |
+| `AHEAD` | 30 | 9.6% | PASS |
+| `AHEAD_LEFT` | 33 | 10.6% | PASS |
+| `AHEAD_RIGHT` | 21 | 6.7% | PASS |
+| `BACK` | 35 | 11.2% | PASS |
+| `BACK_LEFT` | 29 | 9.3% | PASS |
+| `BACK_RIGHT` | 31 | 9.9% | PASS |
+| `CLOSED` | 40 | 12.8% | PASS |
+| `LEFT` | 29 | 9.3% | PASS |
+| `NOT_INDICATED` | 40 | 12.8% | PASS |
+| `RIGHT` | 24 | 7.7% | PASS |

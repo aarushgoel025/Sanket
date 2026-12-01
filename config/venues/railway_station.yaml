@@ -8,25 +8,25 @@ nodes:
     kind: junction
     label:
       en: "Main Concourse"
-      hi: "मुख्य कॉनकोर्स" # VERIFY HINDI
+      hi: "मुख्य कॉनकोर्स"
 
   - id: j_fob
     kind: junction
     label:
       en: "Foot Over Bridge"
-      hi: "उपरी पैदल पुल" # VERIFY HINDI
+      hi: "उपरी पैदल पुल"
 
   - id: j_platform_end
     kind: junction
     label:
       en: "Platform End Hall"
-      hi: "प्लेटफ़ॉर्म छोर हॉल" # VERIFY HINDI
+      hi: "प्लेटफ़ॉर्म छोर हॉल"
 
   - id: j_exit_hall
     kind: junction
     label:
       en: "Exit Hall"
-      hi: "निकास हॉल" # VERIFY HINDI
+      hi: "निकास हॉल"
 
   # Destinations (at least 10)
   - id: d_p1
@@ -104,7 +104,7 @@ nodes:
     category: amenity
     label:
       en: "Waiting Hall"
-      hi: "प्रतीक्षालय" # VERIFY HINDI
+      hi: "प्रतीक्षालय"
 
 edges:
   # Inter-junction circulation loop (enables OVERRIDE tasks)

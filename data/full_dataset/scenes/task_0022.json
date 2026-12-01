@@ -1,0 +1,67 @@
+{
+  "scene_id": "scene_hospital_j_north_wing_egocentric_71070",
+  "venue_id": "hospital",
+  "junction_id": "j_north_wing",
+  "heading": 225,
+  "entries": [
+    {
+      "dest_id": "d_lift",
+      "label": {
+        "en": "Lift",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 270,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_canteen",
+      "label": {
+        "en": "Canteen",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 270,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "distractors": [
+    {
+      "id": "distractor_1",
+      "kind": "text",
+      "content": "Authorized personnel only",
+      "position": [
+        0.48,
+        0.92
+      ]
+    },
+    {
+      "id": "distractor_2",
+      "kind": "text",
+      "content": "Do not lean against glass",
+      "position": [
+        0.94,
+        0.92
+      ]
+    }
+  ],
+  "knobs": {
+    "n_entries": 2,
+    "scripts": [
+      "en"
+    ],
+    "perspective_deg": 23.11,
+    "blur": 1.66,
+    "noise": 0.0591,
+    "lighting": 0.29,
+    "clutter": 2,
+    "occlusion": 0.065,
+    "jpeg_quality": 75,
+    "template": "board_gantry"
+  },
+  "closed_edges": []
+}

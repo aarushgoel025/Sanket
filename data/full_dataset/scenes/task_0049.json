@@ -1,0 +1,142 @@
+{
+  "scene_id": "scene_railway_station_j_fob_binding_60169",
+  "venue_id": "railway_station",
+  "junction_id": "j_fob",
+  "heading": 315,
+  "entries": [
+    {
+      "dest_id": "d_p3",
+      "label": {
+        "en": "Platform 3",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 45,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_p6",
+      "label": {
+        "en": "Platform 6",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 135,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_p4",
+      "label": {
+        "en": "Platform 4",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 90,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_p5",
+      "label": {
+        "en": "Platform 5",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 135,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_p1",
+      "label": {
+        "en": "Platform 1",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 315,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_p2",
+      "label": {
+        "en": "Platform 2",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 0,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "distractors": [
+    {
+      "id": "distractor_1",
+      "kind": "ad",
+      "content": "Sanket Water - 100% Pure & Safe",
+      "position": [
+        0.94,
+        0.92
+      ]
+    },
+    {
+      "id": "distractor_2",
+      "kind": "ad",
+      "content": "Chai & Snacks - Platform 1",
+      "position": [
+        0.35,
+        0.92
+      ]
+    },
+    {
+      "id": "distractor_3",
+      "kind": "text",
+      "content": "Authorized personnel only",
+      "position": [
+        0.6,
+        0.92
+      ]
+    },
+    {
+      "id": "distractor_4",
+      "kind": "text",
+      "content": "Do not lean against glass",
+      "position": [
+        0.72,
+        0.92
+      ]
+    },
+    {
+      "id": "distractor_5",
+      "kind": "text",
+      "content": "Mind the gap",
+      "position": [
+        0.22,
+        0.92
+      ]
+    }
+  ],
+  "knobs": {
+    "n_entries": 6,
+    "scripts": [
+      "en"
+    ],
+    "perspective_deg": 9.67,
+    "blur": 1.48,
+    "noise": 0.0108,
+    "lighting": 0.0,
+    "clutter": 5,
+    "occlusion": 0.112,
+    "jpeg_quality": 86,
+    "template": "board_gantry"
+  },
+  "closed_edges": []
+}

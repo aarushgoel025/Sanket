@@ -1,0 +1,127 @@
+{
+  "scene_id": "scene_railway_station_j_platform_end_binding_91136",
+  "venue_id": "railway_station",
+  "junction_id": "j_platform_end",
+  "heading": 0,
+  "entries": [
+    {
+      "dest_id": "d_p4",
+      "label": {
+        "en": "Platform 4",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 270,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_p6",
+      "label": {
+        "en": "Platform 6",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 90,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_p5",
+      "label": {
+        "en": "Platform 5",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 0,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_p1",
+      "label": {
+        "en": "Platform 1",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 315,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "distractors": [
+    {
+      "id": "distractor_1",
+      "kind": "icon",
+      "content": "wifi",
+      "position": [
+        0.2,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_2",
+      "kind": "ad",
+      "content": "Fast Track Courier Service",
+      "position": [
+        0.8,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_3",
+      "kind": "text",
+      "content": "Do not lean against glass",
+      "position": [
+        0.92,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_4",
+      "kind": "number",
+      "content": "Emergency: 112",
+      "position": [
+        0.08,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_5",
+      "kind": "ad",
+      "content": "City Transit Card - Tap & Go",
+      "position": [
+        0.56,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_6",
+      "kind": "icon",
+      "content": "no_smoking",
+      "position": [
+        0.32,
+        0.04
+      ]
+    }
+  ],
+  "knobs": {
+    "n_entries": 4,
+    "scripts": [
+      "en"
+    ],
+    "perspective_deg": 17.51,
+    "blur": 0.41,
+    "noise": 0.0236,
+    "lighting": 0.31,
+    "clutter": 6,
+    "occlusion": 0.063,
+    "jpeg_quality": 93,
+    "template": "board_grid"
+  },
+  "closed_edges": []
+}

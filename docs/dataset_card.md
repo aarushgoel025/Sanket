@@ -92,9 +92,9 @@ Every task in the benchmark must pass four automated verification gates before a
 ## 6. Real-World Signboard Benchmark
 
 To evaluate synthetic-to-real transfer, Sanket includes `data/real_photos/`:
-- Hand-labelled photographs of public transit signage (metro stations, railway terminals, hospitals).
-- Complete EXIF and sensor metadata stripped via `scripts/strip_exif.py`.
-- Formatted with identical question schemas and the 10 canonical options.
+- 20 Creative Commons / CC0 photographs of real-world wayfinding signage across metro stations, railway terminals, hospitals, airports, and civic corridors (`data/real_photos/SOURCES.md`).
+- Complete EXIF and sensor metadata stripped via `scripts/strip_exif.py` and verified zero human faces.
+- Formatted with identical question schemas and the 10 canonical options (`R001`–`R020`).
 - Evaluated under the same runner and scorer harness.
 
 ---
@@ -123,10 +123,10 @@ To evaluate synthetic-to-real transfer, Sanket includes `data/real_photos/`:
 - **Asset Licences**: Fonts (Noto Sans, Noto Sans Devanagari) are distributed under the SIL Open Font License 1.1. Icons are custom SVGs released to the public domain (CC0).
 - **Reproduction**:
   ```bash
-  # Reproduce sample tasks and dataset deterministically
-  python -m sanket.cli build --out-dir data/sample_tasks --n-tasks 20 --seed 42
+  # Reproduce full verified benchmark dataset deterministically (312 tasks)
+  python -m sanket.cli build --out data/full_dataset --n 240 --total 480 --seed 1234
   
-  # Run full verification and evaluation
+  # Run full verification, evaluation, and reporting
   make verify-all
   make report
   ```
@@ -141,6 +141,6 @@ To evaluate synthetic-to-real transfer, Sanket includes `data/real_photos/`:
   title = {Sanket: A Verified Multimodal Signboard and Wayfinding Benchmark Factory},
   year = {2026},
   publisher = {GitHub},
-  howpublished = {\url{https://github.com/sanket-benchmark/sanket}}
+  howpublished = {\url{https://github.com/aarushgoel025/Sanket}}
 }
 ```

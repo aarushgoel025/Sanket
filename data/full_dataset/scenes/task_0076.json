@@ -1,0 +1,78 @@
+{
+  "scene_id": "scene_railway_station_j_platform_end_egocentric_35283",
+  "venue_id": "railway_station",
+  "junction_id": "j_platform_end",
+  "heading": 180,
+  "entries": [
+    {
+      "dest_id": "d_ticket",
+      "label": {
+        "en": "Ticket Counter",
+        "hi": "टिकट खिड़की",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 0,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_exit",
+      "label": {
+        "en": "Main Exit",
+        "hi": "निकास",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 0,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "distractors": [
+    {
+      "id": "distractor_1",
+      "kind": "icon",
+      "content": "dustbin",
+      "position": [
+        0.22,
+        0.92
+      ]
+    },
+    {
+      "id": "distractor_2",
+      "kind": "number",
+      "content": "Sign ID: #402",
+      "position": [
+        0.1,
+        0.92
+      ]
+    },
+    {
+      "id": "distractor_3",
+      "kind": "icon",
+      "content": "first_aid",
+      "position": [
+        0.6,
+        0.92
+      ]
+    }
+  ],
+  "knobs": {
+    "n_entries": 2,
+    "scripts": [
+      "en",
+      "hi",
+      "regional"
+    ],
+    "perspective_deg": 7.63,
+    "blur": 1.59,
+    "noise": 0.0335,
+    "lighting": 0.07,
+    "clutter": 3,
+    "occlusion": 0.059,
+    "jpeg_quality": 66,
+    "template": "board_gantry"
+  },
+  "closed_edges": []
+}

@@ -9,7 +9,17 @@ from typing import Annotated
 
 import typer
 
+from sanket.questions.options import BEARING
+from sanket.schema import OCTANTS
+
 app = typer.Typer(help="Sanket: visual benchmark factory for wayfinding signs.")
+
+
+def _parse_bearing_option(value: str | int | None) -> int | None:
+    """Convert CLI --direction values via the BearingParamType contract."""
+    if value is None:
+        return None
+    return BEARING.convert(value, None, None)
 
 
 @app.command()
@@ -61,6 +71,16 @@ def eval(
         str,
         typer.Option("--set", help="Task set to evaluate: 'synthetic' or 'real'"),
     ] = "synthetic",
+    direction: Annotated[
+        int | None,
+        typer.Option(
+            "--direction",
+            "-d",
+            parser=_parse_bearing_option,
+            metavar="BEARING",
+            help="Filter tasks to a canonical octant direction (e.g. RIGHT, AHEAD_LEFT, or 0..315)",
+        ),
+    ] = None,
     out: Annotated[
         Path,
         typer.Option("--out", help="Output path for results JSONL"),
@@ -72,6 +92,7 @@ def eval(
 ) -> None:
     """Evaluate multimodal models in image and text modes with caching and rate limiting."""
     from sanket.evaluate.runner import run_evaluation
+    from sanket.schema import Task
 
     # Resolve tasks path
     resolved_tasks: Path
@@ -93,13 +114,38 @@ def eval(
         )
         raise typer.Exit(code=1)
 
+    eval_tasks_input: Path | list[Task] = resolved_tasks
+    if direction is not None:
+        target_octant = OCTANTS[direction // 45]
+        filtered_list: list[Task] = []
+        for line in resolved_tasks.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            task_obj = Task.model_validate_json(line)
+            if task_obj.gold == target_octant:
+                raw_img = Path(task_obj.image_path)
+                if not raw_img.is_absolute() and not raw_img.exists():
+                    cand = resolved_tasks.parent / raw_img
+                    if cand.exists():
+                        task_obj.image_path = str(cand)
+                    elif (resolved_tasks.parent / "images" / raw_img.name).exists():
+                        task_obj.image_path = str(resolved_tasks.parent / "images" / raw_img.name)
+                filtered_list.append(task_obj)
+        typer.echo(
+            f"Direction filter active: {target_octant} ({direction}°) -> {len(filtered_list)} matching tasks"
+        )
+        if not filtered_list:
+            typer.echo(f"No tasks found matching direction '{target_octant}'.")
+            return
+        eval_tasks_input = filtered_list
+
     effective_modes = ["image"] if set_choice.lower() == "real" else (modes or ["image", "text"])
 
     typer.echo(f"Running evaluation on '{resolved_tasks}' (set: {set_choice})...")
     typer.echo(f"Modes: {effective_modes} | Models: {models or 'all enabled'}")
 
     _results, metrics = run_evaluation(
-        tasks=resolved_tasks,
+        tasks=eval_tasks_input,
         models=models,
         modes=effective_modes,
         results_file=out,
@@ -146,7 +192,12 @@ def eval(
             from sanket.analysis.metrics import load_dataset_and_results
 
             df_all = load_dataset_and_results(results_path=out)
-            f5_out = Path("reports/figures/F5_synthetic_vs_real.png")
+            fig_dir = (
+                Path("reports/figures")
+                if Path(out) == Path("reports/results.jsonl")
+                else Path(out).parent / "figures"
+            )
+            f5_out = fig_dir / "F5_synthetic_vs_real.png"
             f5_meta = generate_f5_synthetic_vs_real(df_all, f5_out)
             typer.echo(f"Figure F5 produced at {f5_out}: {f5_meta.get('takeaway', '')}")
         except (RuntimeError, ValueError, OSError) as f5_err:

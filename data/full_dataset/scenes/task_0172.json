@@ -1,0 +1,60 @@
+{
+  "scene_id": "scene_railway_station_j_fob_egocentric_65197",
+  "venue_id": "railway_station",
+  "junction_id": "j_fob",
+  "heading": 90,
+  "entries": [
+    {
+      "dest_id": "d_p3",
+      "label": {
+        "en": "Platform 3",
+        "hi": "प्लेटफ़ॉर्म 3",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 270,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_p1",
+      "label": {
+        "en": "Platform 1",
+        "hi": "प्लेटफ़ॉर्म 1",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "distractors": [
+    {
+      "id": "distractor_1",
+      "kind": "number",
+      "content": "Terminal 2",
+      "position": [
+        0.68,
+        0.04
+      ]
+    }
+  ],
+  "knobs": {
+    "n_entries": 2,
+    "scripts": [
+      "en",
+      "hi",
+      "regional"
+    ],
+    "perspective_deg": 21.76,
+    "blur": 1.92,
+    "noise": 0.0452,
+    "lighting": 0.12,
+    "clutter": 1,
+    "occlusion": 0.138,
+    "jpeg_quality": 84,
+    "template": "board_list"
+  },
+  "closed_edges": []
+}

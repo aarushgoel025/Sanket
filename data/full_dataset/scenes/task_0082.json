@@ -1,0 +1,95 @@
+{
+  "scene_id": "scene_hospital_j_corridor_east_egocentric_21260",
+  "venue_id": "hospital",
+  "junction_id": "j_corridor_east",
+  "heading": 135,
+  "entries": [
+    {
+      "dest_id": "d_reception",
+      "label": {
+        "en": "Reception",
+        "hi": "स्वागत कक्ष",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 135,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_radiology",
+      "label": {
+        "en": "Radiology",
+        "hi": "रेडियोलॉजी",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "distractors": [
+    {
+      "id": "distractor_1",
+      "kind": "text",
+      "content": "Authorized personnel only",
+      "position": [
+        0.32,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_2",
+      "kind": "number",
+      "content": "Gate 18",
+      "position": [
+        0.92,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_3",
+      "kind": "ad",
+      "content": "Express Luggage Cloakroom",
+      "position": [
+        0.08,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_4",
+      "kind": "icon",
+      "content": "wifi",
+      "position": [
+        0.2,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_5",
+      "kind": "ad",
+      "content": "Sanket Water - 100% Pure & Safe",
+      "position": [
+        0.8,
+        0.04
+      ]
+    }
+  ],
+  "knobs": {
+    "n_entries": 2,
+    "scripts": [
+      "en",
+      "hi"
+    ],
+    "perspective_deg": 15.71,
+    "blur": 2.43,
+    "noise": 0.0038,
+    "lighting": 0.15,
+    "clutter": 5,
+    "occlusion": 0.138,
+    "jpeg_quality": 74,
+    "template": "board_list"
+  },
+  "closed_edges": []
+}

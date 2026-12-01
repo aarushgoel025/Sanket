@@ -1,0 +1,110 @@
+{
+  "scene_id": "scene_railway_station_j_fob_closure_39203",
+  "venue_id": "railway_station",
+  "junction_id": "j_fob",
+  "heading": 225,
+  "entries": [
+    {
+      "dest_id": "d_p6",
+      "label": {
+        "en": "Platform 6",
+        "hi": "प्लेटफ़ॉर्म 6",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 225,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_p3",
+      "label": {
+        "en": "Platform 3",
+        "hi": "प्लेटफ़ॉर्म 3",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 135,
+      "status": "closed",
+      "source": "permanent"
+    }
+  ],
+  "distractors": [
+    {
+      "id": "distractor_1",
+      "kind": "number",
+      "content": "Zone 4B",
+      "position": [
+        0.08,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_2",
+      "kind": "icon",
+      "content": "wifi",
+      "position": [
+        0.32,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_3",
+      "kind": "text",
+      "content": "Queue here",
+      "position": [
+        0.56,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_4",
+      "kind": "text",
+      "content": "Authorized personnel only",
+      "position": [
+        0.68,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_5",
+      "kind": "ad",
+      "content": "Metro Cafe - Fresh Coffee & Tea",
+      "position": [
+        0.44,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_6",
+      "kind": "text",
+      "content": "Keep premises clean",
+      "position": [
+        0.2,
+        0.04
+      ]
+    }
+  ],
+  "knobs": {
+    "n_entries": 2,
+    "scripts": [
+      "en",
+      "hi",
+      "regional"
+    ],
+    "perspective_deg": 3.35,
+    "blur": 1.43,
+    "noise": 0.0361,
+    "lighting": 0.11,
+    "clutter": 6,
+    "occlusion": 0.04,
+    "jpeg_quality": 79,
+    "template": "board_list"
+  },
+  "closed_edges": [
+    [
+      "j_fob",
+      "d_p3"
+    ]
+  ]
+}

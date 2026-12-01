@@ -1,0 +1,61 @@
+{
+  "scene_id": "scene_hospital_j_corridor_east_egocentric_72897",
+  "venue_id": "hospital",
+  "junction_id": "j_corridor_east",
+  "heading": 225,
+  "entries": [
+    {
+      "dest_id": "d_lab",
+      "label": {
+        "en": "Pathology Lab",
+        "hi": "जांच प्रयोगशाला",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 90,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_exit",
+      "label": {
+        "en": "Main Exit",
+        "hi": "निकास",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 45,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_radiology",
+      "label": {
+        "en": "Radiology",
+        "hi": "रेडियोलॉजी",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 90,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "distractors": [],
+  "knobs": {
+    "n_entries": 3,
+    "scripts": [
+      "en",
+      "hi"
+    ],
+    "perspective_deg": 15.26,
+    "blur": 2.35,
+    "noise": 0.0268,
+    "lighting": 0.12,
+    "clutter": 0,
+    "occlusion": 0.017,
+    "jpeg_quality": 67,
+    "template": "board_list"
+  },
+  "closed_edges": []
+}

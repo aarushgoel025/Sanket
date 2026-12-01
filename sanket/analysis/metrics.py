@@ -20,6 +20,56 @@ from sanket.schema import ANSWER_OPTIONS, OCTANTS
 # Z-score for standard 95% confidence interval
 Z_95 = 1.959963984540054
 
+BASELINE_MODEL_IDS = frozenset({"oracle", "oracle_test", "random", "random_baseline"})
+
+
+def is_baseline_model(model_id: str) -> bool:
+    """Return True if model_id identifies an offline reference/baseline adapter."""
+    norm = str(model_id).strip().lower()
+    return norm in BASELINE_MODEL_IDS or norm.startswith("always_")
+
+
+def load_tasks_map(
+    synthetic_tasks_path: Path | str | None = "data/full_dataset/tasks.jsonl",
+    real_tasks_path: Path | str | None = "data/real_photos/real_tasks.jsonl",
+) -> dict[str, dict[str, Any]]:
+    """Load synthetic and real task records keyed by task_id with resolved image paths."""
+    tasks_map: dict[str, dict[str, Any]] = {}
+
+    if synthetic_tasks_path:
+        s_path = Path(synthetic_tasks_path)
+        if not s_path.exists():
+            fallback = Path("data/sample_tasks/tasks.jsonl")
+            s_path = fallback if fallback.exists() else s_path
+        if s_path.exists():
+            for line in s_path.read_text(encoding="utf-8").splitlines():
+                if not line.strip():
+                    continue
+                try:
+                    td = json.loads(line)
+                    tasks_map[td["task_id"]] = td
+                except (json.JSONDecodeError, KeyError):
+                    continue
+
+    if real_tasks_path:
+        r_path = Path(real_tasks_path)
+        if r_path.exists():
+            for line in r_path.read_text(encoding="utf-8").splitlines():
+                if not line.strip():
+                    continue
+                try:
+                    td = json.loads(line)
+                    img_p = Path(td.get("image_path", ""))
+                    if not img_p.is_absolute() and not img_p.exists():
+                        resolved = r_path.parent / img_p
+                        if resolved.exists():
+                            td["image_path"] = resolved.as_posix()
+                    tasks_map.setdefault(td["task_id"], td)
+                except (json.JSONDecodeError, KeyError):
+                    continue
+
+    return tasks_map
+
 
 def wilson_interval(successes: int, total: int, confidence: float = 0.95) -> tuple[float, float]:
     """Compute standard two-sided Wilson score confidence interval.
@@ -107,8 +157,12 @@ def load_dataset_and_results(
         knob_records: list[dict[str, Any]] = []
         for tid in df_results["task_id"]:
             t_obj = tasks_map.get(tid, {})
-            # Look inside receipt or custom fields
-            knobs = t_obj.get("knobs", {})
+            # Task records serialize difficulty knobs under 'difficulty' (with legacy 'knobs' fallback)
+            knobs = t_obj.get("difficulty") or t_obj.get("knobs") or {}
+            skill_tags = t_obj.get("skill_tags", [])
+            scripts_list = knobs.get("scripts") or (
+                ["en", "hi"] if "multi_script" in skill_tags else ["en"]
+            )
             knob_records.append(
                 {
                     "task_id": tid,
@@ -121,7 +175,7 @@ def load_dataset_and_results(
                     "occlusion": knobs.get("occlusion", 0.0),
                     "jpeg_quality": knobs.get("jpeg_quality", 95),
                     "template": knobs.get("template", "board_list"),
-                    "scripts": "+".join(knobs.get("scripts", ["en"])),
+                    "scripts": "+".join(scripts_list),
                 }
             )
         df_knobs = pd.DataFrame(knob_records).drop_duplicates(subset=["task_id"])
@@ -497,6 +551,7 @@ def compute_synthetic_vs_real_metrics(df: pd.DataFrame) -> pd.DataFrame:
 
 __all__ = [
     "ANSWER_OPTIONS",
+    "BASELINE_MODEL_IDS",
     "OCTANTS",
     "compute_accuracy_by_knob",
     "compute_accuracy_by_qtype",
@@ -505,6 +560,8 @@ __all__ = [
     "compute_pair_consistency",
     "compute_perception_gap",
     "compute_synthetic_vs_real_metrics",
+    "is_baseline_model",
     "load_dataset_and_results",
+    "load_tasks_map",
     "wilson_interval",
 ]

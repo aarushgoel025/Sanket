@@ -1,0 +1,94 @@
+{
+  "scene_id": "scene_hospital_j_corridor_west_absent_81689",
+  "venue_id": "hospital",
+  "junction_id": "j_corridor_west",
+  "heading": 225,
+  "entries": [
+    {
+      "dest_id": "d_opd",
+      "label": {
+        "en": "OPD",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 90,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_exit",
+      "label": {
+        "en": "Main Exit",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 225,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_lift",
+      "label": {
+        "en": "Lift",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 225,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_lab",
+      "label": {
+        "en": "Pathology Lab",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_pharmacy",
+      "label": {
+        "en": "Pharmacy",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 225,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "distractors": [
+    {
+      "id": "distractor_1",
+      "kind": "icon",
+      "content": "no_smoking",
+      "position": [
+        0.32,
+        0.04
+      ]
+    }
+  ],
+  "knobs": {
+    "n_entries": 5,
+    "scripts": [
+      "en"
+    ],
+    "perspective_deg": 20.45,
+    "blur": 1.46,
+    "noise": 0.0044,
+    "lighting": 0.38,
+    "clutter": 1,
+    "occlusion": 0.068,
+    "jpeg_quality": 62,
+    "template": "board_list"
+  },
+  "closed_edges": []
+}

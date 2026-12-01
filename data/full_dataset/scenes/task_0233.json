@@ -1,0 +1,76 @@
+{
+  "scene_id": "scene_railway_station_j_exit_hall_absent_28639",
+  "venue_id": "railway_station",
+  "junction_id": "j_exit_hall",
+  "heading": 315,
+  "entries": [
+    {
+      "dest_id": "d_toilets",
+      "label": {
+        "en": "Toilets",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 315,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_p5",
+      "label": {
+        "en": "Platform 5",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 45,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "distractors": [
+    {
+      "id": "distractor_1",
+      "kind": "ad",
+      "content": "Chai & Snacks - Platform 1",
+      "position": [
+        0.08,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_2",
+      "kind": "ad",
+      "content": "City Transit Card - Tap & Go",
+      "position": [
+        0.56,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_3",
+      "kind": "icon",
+      "content": "dustbin",
+      "position": [
+        0.8,
+        0.04
+      ]
+    }
+  ],
+  "knobs": {
+    "n_entries": 2,
+    "scripts": [
+      "en"
+    ],
+    "perspective_deg": 5.58,
+    "blur": 0.01,
+    "noise": 0.0226,
+    "lighting": 0.15,
+    "clutter": 3,
+    "occlusion": 0.028,
+    "jpeg_quality": 78,
+    "template": "board_list"
+  },
+  "closed_edges": []
+}

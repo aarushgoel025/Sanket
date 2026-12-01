@@ -1,0 +1,49 @@
+{
+  "scene_id": "scene_railway_station_j_exit_hall_absent_39927",
+  "venue_id": "railway_station",
+  "junction_id": "j_exit_hall",
+  "heading": 225,
+  "entries": [
+    {
+      "dest_id": "d_toilets",
+      "label": {
+        "en": "Toilets",
+        "hi": "शौचालय",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 45,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_waiting",
+      "label": {
+        "en": "Waiting Hall",
+        "hi": "प्रतीक्षालय",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 45,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "distractors": [],
+  "knobs": {
+    "n_entries": 2,
+    "scripts": [
+      "en",
+      "hi"
+    ],
+    "perspective_deg": 24.3,
+    "blur": 2.26,
+    "noise": 0.0102,
+    "lighting": 0.35,
+    "clutter": 0,
+    "occlusion": 0.097,
+    "jpeg_quality": 93,
+    "template": "board_list"
+  },
+  "closed_edges": []
+}

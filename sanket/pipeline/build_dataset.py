@@ -155,7 +155,9 @@ def build_dataset(
         for idx in range(total_to_generate):
             task_seed = derive_task_seed(seed_master, idx)
             qtype = QUESTION_TYPES[idx % len(QUESTION_TYPES)]
-            venue = venues[idx % len(venues)]
+            # Cycle venues orthogonally across full question-type blocks so venue color
+            # never correlates with question type parity (len(QUESTION_TYPES) % 2 == 0).
+            venue = venues[(idx // len(QUESTION_TYPES)) % len(venues)]
             task_id = f"task_{idx:04d}"
 
             rng = np.random.default_rng(task_seed)
@@ -332,6 +334,12 @@ def build_dataset(
 
         # Truncate to exact target_keep if over
         final_kept: list[tuple[Task, Scene, Venue, Path]] = balanced_tasks[:target_keep]
+
+        # Clean up any surplus stage-2 survivor images excluded by per-type quotas
+        kept_ids = {t.task_id for t, _, _, _ in final_kept}
+        for t, _, _, p in stage2_survivors:
+            if t.task_id not in kept_ids:
+                p.unlink(missing_ok=True)
 
         # Step 5: Minimal counterfactual pairs
         pairs_built_count = 0

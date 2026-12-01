@@ -1,0 +1,85 @@
+{
+  "scene_id": "scene_railway_station_j_fob_override_27163",
+  "venue_id": "railway_station",
+  "junction_id": "j_fob",
+  "heading": 90,
+  "entries": [
+    {
+      "dest_id": "d_toilets",
+      "label": {
+        "en": "Toilets",
+        "hi": "शौचालय",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 90,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_p3",
+      "label": {
+        "en": "Platform 3",
+        "hi": "प्लेटफ़ॉर्म 3",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 270,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_toilets",
+      "label": {
+        "en": "Toilets",
+        "hi": "शौचालय",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 0,
+      "status": "open",
+      "source": "temporary_notice"
+    }
+  ],
+  "distractors": [
+    {
+      "id": "distractor_1",
+      "kind": "number",
+      "content": "Gate 18",
+      "position": [
+        0.2,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_2",
+      "kind": "ad",
+      "content": "Chai & Snacks - Platform 1",
+      "position": [
+        0.08,
+        0.04
+      ]
+    }
+  ],
+  "knobs": {
+    "n_entries": 2,
+    "scripts": [
+      "en",
+      "hi"
+    ],
+    "perspective_deg": 11.89,
+    "blur": 0.59,
+    "noise": 0.0419,
+    "lighting": 0.17,
+    "clutter": 2,
+    "occlusion": 0.052,
+    "jpeg_quality": 80,
+    "template": "board_list"
+  },
+  "closed_edges": [
+    [
+      "j_fob",
+      "j_concourse"
+    ]
+  ]
+}

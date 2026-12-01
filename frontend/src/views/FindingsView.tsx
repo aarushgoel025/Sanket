@@ -37,18 +37,31 @@ export const FindingsView: React.FC = () => {
   }
 
   const currentFigure = data.figures.find((f) => f.id === selectedFigure) || data.figures[0];
+  const kpis = data.summary_kpis;
+  const gapVal = kpis ? `${kpis.perception_gap_pp >= 0 ? "+" : ""}${kpis.perception_gap_pp.toFixed(1)} pp` : "N/A";
+  const hallucVal = kpis ? `${kpis.hallucination_rate_pct.toFixed(1)}%` : "N/A";
+  const pairVal = kpis ? `${kpis.pair_consistency_pct.toFixed(1)}%` : "N/A";
+  const oracleVal = kpis ? `${kpis.oracle_acc_pct.toFixed(1)}%` : "N/A";
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
       {/* Page Title */}
-      <div>
-        <div className="flex items-center space-x-2">
-          <BarChart3 className="w-5 h-5 text-emerald-800" />
-          <h2 className="text-lg font-bold text-slate-900">Empirical Benchmark Findings & Diagnostics</h2>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <div className="flex items-center space-x-2">
+            <BarChart3 className="w-5 h-5 text-emerald-800" />
+            <h2 className="text-lg font-bold text-slate-900">Empirical Benchmark Findings & Diagnostics</h2>
+          </div>
+          <p className="text-xs text-slate-600 mt-1">
+            Quantitative evaluation across {kpis?.synthetic_tasks ?? 0} synthetic tasks and{" "}
+            {kpis?.real_tasks ?? 0} real signboard photos ({kpis?.total_trials ?? 0} recorded trials).
+          </p>
         </div>
-        <p className="text-xs text-slate-600 mt-1">
-          Quantitative evaluation across image and text modalities. All reference answers derived from verified venue graphs.
-        </p>
+        {kpis && !kpis.has_live_vlm && (
+          <span className="text-[11px] font-medium px-2.5 py-1 rounded bg-amber-50 text-amber-900 border border-amber-200">
+            Baseline adapters active ({kpis.evaluated_models.join(", ")}) — add API keys in .env for external VLMs
+          </span>
+        )}
       </div>
 
       {/* KPI Cards */}
@@ -59,9 +72,9 @@ export const FindingsView: React.FC = () => {
             <span className="text-xs font-semibold uppercase tracking-wider">Perception Gap (Δ)</span>
             <Eye className="w-4 h-4 text-emerald-700" />
           </div>
-          <div className="text-2xl font-bold text-slate-900">+50.0 pp</div>
+          <div className="text-2xl font-bold text-slate-900">{gapVal}</div>
           <p className="text-[11px] text-slate-500 mt-1 leading-tight">
-            Gemini Flash scores 83.3% on text vs. 33.3% on raw images (symbol binding bottleneck).
+            {kpis?.perception_gap_note ?? "Text-mode minus image-mode accuracy."}
           </p>
         </div>
 
@@ -71,9 +84,9 @@ export const FindingsView: React.FC = () => {
             <span className="text-xs font-semibold uppercase tracking-wider">ABSENT Hallucination</span>
             <AlertOctagon className="w-4 h-4 text-rose-600" />
           </div>
-          <div className="text-2xl font-bold text-rose-700">100.0%</div>
+          <div className="text-2xl font-bold text-rose-700">{hallucVal}</div>
           <p className="text-[11px] text-slate-500 mt-1 leading-tight">
-            Models assert a directional arrow 100% of the time when destinations are unlisted.
+            {kpis?.hallucination_note ?? "Directional assertions when destinations are unlisted."}
           </p>
         </div>
 
@@ -83,9 +96,9 @@ export const FindingsView: React.FC = () => {
             <span className="text-xs font-semibold uppercase tracking-wider">Pair Consistency</span>
             <TrendingDown className="w-4 h-4 text-amber-600" />
           </div>
-          <div className="text-2xl font-bold text-slate-900">0.0%</div>
+          <div className="text-2xl font-bold text-slate-900">{pairVal}</div>
           <p className="text-[11px] text-slate-500 mt-1 leading-tight">
-            Joint consistency on counterfactual pairs: models fail to track subtle 45° arrow shifts.
+            {kpis?.pair_consistency_note ?? "Joint accuracy across counterfactual minimal pairs."}
           </p>
         </div>
 
@@ -95,9 +108,9 @@ export const FindingsView: React.FC = () => {
             <span className="text-xs font-semibold uppercase tracking-wider">Oracle Ground Truth</span>
             <ShieldCheck className="w-4 h-4 text-emerald-700" />
           </div>
-          <div className="text-2xl font-bold text-emerald-800">100.0%</div>
+          <div className="text-2xl font-bold text-emerald-800">{oracleVal}</div>
           <p className="text-[11px] text-slate-500 mt-1 leading-tight">
-            Cryptographic sanity check passes across all synthetic and real station photos.
+            {kpis?.oracle_note ?? "Graph-grounded reference accuracy across synthetic and real tasks."}
           </p>
         </div>
       </div>

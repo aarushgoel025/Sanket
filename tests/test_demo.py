@@ -183,12 +183,21 @@ def test_fastapi_endpoints() -> None:
     # Findings
     res_findings = client.get("/api/findings")
     assert res_findings.status_code == 200
-    assert "figures" in res_findings.json()
+    findings_json = res_findings.json()
+    assert "figures" in findings_json
+    assert len(findings_json["figures"]) == 6
+    assert "summary_kpis" in findings_json
+    assert findings_json["summary_kpis"]["total_trials"] > 0
+    assert "oracle" in {m["model_id"] for m in findings_json["model_metrics"]}
 
     # Failures
     res_failures = client.get("/api/failures")
     assert res_failures.status_code == 200
-    assert len(res_failures.json()) > 0
+    failures_json = res_failures.json()
+    assert len(failures_json) > 0
+    for f_case in failures_json:
+        assert f_case["severity"] in {"LOW", "MEDIUM", "HIGH", "CRITICAL"}
+        assert f_case["image_url"].startswith("/static/")
 
     # Ask endpoint with Oracle
     res_ask = client.post(

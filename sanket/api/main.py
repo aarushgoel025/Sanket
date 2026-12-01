@@ -36,13 +36,26 @@ from pydantic import BaseModel
 
 from demo.utils import (
     CONSEQUENCES_FILE,
+    FULL_TASKS_FILE,
     REPO_ROOT,
+    SAMPLE_TASKS_FILE,
     get_minimal_pairs,
     get_venue_map,
     load_scene,
     load_tasks,
     plot_venue_route,
     query_model,
+)
+from sanket.analysis.failure_gallery import select_curated_failures
+from sanket.analysis.heatmaps import compute_figure_takeaways
+from sanket.analysis.metrics import (
+    compute_hallucination_rate,
+    compute_overall_metrics,
+    compute_pair_consistency,
+    compute_perception_gap,
+    is_baseline_model,
+    load_dataset_and_results,
+    load_tasks_map,
 )
 from sanket.generator.augment import augment
 from sanket.generator.renderer import render_scene
@@ -83,6 +96,10 @@ GENERATED_SCENES_DIR.mkdir(parents=True, exist_ok=True)
 live_tasks: dict[str, Task] = {}
 
 # Mount static asset directories
+full_img_dir = REPO_ROOT / "data" / "full_dataset" / "images"
+if full_img_dir.exists():
+    app.mount("/static/full_images", StaticFiles(directory=str(full_img_dir)), name="full_images")
+
 sample_img_dir = REPO_ROOT / "data" / "sample_tasks" / "images"
 if sample_img_dir.exists():
     app.mount(
@@ -211,17 +228,36 @@ def get_venue_graph_data(venue_id: str) -> dict[str, Any]:
 # -----------------------------------------------------------------------------
 # Endpoints: Tasks
 # -----------------------------------------------------------------------------
-def _resolve_task_image_url(task: Task) -> str:
-    """Map local file path to accessible static URL."""
-    p_str = str(task.image_path).replace("\\", "/")
+RESULTS_FILE = REPO_ROOT / "reports" / "results.jsonl"
+REAL_TASKS_FILE = REPO_ROOT / "data" / "real_photos" / "real_tasks.jsonl"
+
+
+def _resolve_path_to_image_url(raw_path: str | Path) -> str:
+    """Map an image file path to its mounted FastAPI static URL."""
+    p_str = str(raw_path).replace("\\", "/")
     filename = Path(p_str).name
-    if "generated" in p_str or (GENERATED_IMAGES_DIR / filename).exists():
+    if "generated" in p_str:
         return f"/static/generated_images/{filename}"
-    if "sample_tasks" in p_str or (sample_img_dir / filename).exists():
+    if "full_dataset" in p_str:
+        return f"/static/full_images/{filename}"
+    if "sample_tasks" in p_str:
         return f"/static/sample_images/{filename}"
-    if "real_photos" in p_str or "images/R" in p_str or (real_photos_dir / filename).exists():
+    if "real_photos" in p_str or "images/R" in p_str or filename.startswith("R"):
         return f"/static/real_images/{filename}"
-    return f"/static/sample_images/{filename}"
+    if (GENERATED_IMAGES_DIR / filename).exists():
+        return f"/static/generated_images/{filename}"
+    if (full_img_dir / filename).exists():
+        return f"/static/full_images/{filename}"
+    if (sample_img_dir / filename).exists():
+        return f"/static/sample_images/{filename}"
+    if (real_photos_dir / filename).exists():
+        return f"/static/real_images/{filename}"
+    return f"/static/full_images/{filename}"
+
+
+def _resolve_task_image_url(task: Task) -> str:
+    """Map local file path on a Task to accessible static URL."""
+    return _resolve_path_to_image_url(task.image_path)
 
 
 def _task_to_dict(task: Task) -> dict[str, Any]:
@@ -479,110 +515,207 @@ def list_minimal_pairs() -> list[dict[str, Any]]:
 # -----------------------------------------------------------------------------
 # Endpoints: Findings & Figures
 # -----------------------------------------------------------------------------
+_DISPLAY_MODEL_NAMES = {
+    "oracle": "Oracle (Reference)",
+    "oracle_test": "Oracle (Test)",
+    "random": "Random Baseline",
+    "random_baseline": "Random Baseline",
+    "always_ahead": "Always AHEAD",
+    "always_not_indicated": "Always NOT_INDICATED",
+}
+
+
+def _load_results_df():
+    """Load consolidated evaluation DataFrame joined with dataset difficulty metadata."""
+    synth_tasks = FULL_TASKS_FILE if FULL_TASKS_FILE.exists() else SAMPLE_TASKS_FILE
+    return load_dataset_and_results(RESULTS_FILE, synth_tasks)
+
+
 @app.get("/api/findings")
 def get_findings_summary() -> dict[str, Any]:
-    """Return benchmark publication figures (F1-F6) and performance metrics."""
+    """Return benchmark publication figures (F1-F6), live metrics, and KPI summaries."""
+    df = _load_results_df()
+    takeaways = compute_figure_takeaways(df)
+
     figure_definitions = [
         {
             "id": "F1",
             "file": "F1_model_skill_heatmap.png",
             "url": "/static/figures/F1_model_skill_heatmap.png",
             "title": "Model Performance Across Wayfinding Skills",
-            "takeaway": "Models struggle most on BINDING (associating stacked arrows with destinations) and OVERRIDE (honoring detour notices).",
+            "takeaway": takeaways["F1"],
         },
         {
             "id": "F2",
             "file": "F2_difficulty_curves.png",
             "url": "/static/figures/F2_difficulty_curves.png",
             "title": "Accuracy Degradation Under Density & Noise",
-            "takeaway": "Performance drops sharply as destination count increases from 2 to 8 entries on a single signboard.",
+            "takeaway": takeaways["F2"],
         },
         {
             "id": "F3",
             "file": "F3_perception_gap.png",
             "url": "/static/figures/F3_perception_gap.png",
             "title": "Perception vs. Reasoning Gap",
-            "takeaway": "Structured text input achieves an 83.3% accuracy vs. 33.3% on raw images (+50.0 pp gap), confirming visual symbol binding as the primary bottleneck.",
+            "takeaway": takeaways["F3"],
         },
         {
             "id": "F4",
             "file": "F4_hallucination_absent.png",
             "url": "/static/figures/F4_hallucination_absent.png",
             "title": "Hallucination Rate on ABSENT Signage",
-            "takeaway": "When destinations are unlisted, VLMs exhibit a 100% directional hallucination rate instead of recognizing NOT_INDICATED.",
+            "takeaway": takeaways["F4"],
         },
         {
             "id": "F5",
             "file": "F5_synthetic_vs_real.png",
             "url": "/static/figures/F5_synthetic_vs_real.png",
             "title": "Synthetic vs. Real-Photo Transfer",
-            "takeaway": "Evaluation on hand-labelled station photos confirms strong correlation with synthetic benchmark rankings.",
+            "takeaway": takeaways["F5"],
         },
         {
             "id": "F6",
             "file": "F6_pair_consistency.png",
             "url": "/static/figures/F6_pair_consistency.png",
             "title": "Minimal-Pair Consistency Matrix",
-            "takeaway": "VLMs achieve 0.0% joint consistency on minimal pairs, frequently flipping decisions inappropriately or failing to track single 45° arrow edits.",
+            "takeaway": takeaways["F6"],
         },
     ]
 
-    model_metrics = [
-        {
-            "model": "Oracle (Sanity Check)",
-            "mode": "image",
-            "tasks": 34,
-            "correct": 34,
-            "acc": 100.0,
-            "ci": "[89.8%, 100.0%]",
-        },
-        {
-            "model": "Oracle (Sanity Check)",
-            "mode": "text",
-            "tasks": 29,
-            "correct": 29,
-            "acc": 100.0,
-            "ci": "[88.3%, 100.0%]",
-        },
-        {
-            "model": "Gemini 1.5 Flash",
-            "mode": "image",
-            "tasks": 24,
-            "correct": 8,
-            "acc": 33.3,
-            "ci": "[18.0%, 53.3%]",
-        },
-        {
-            "model": "Gemini 1.5 Flash",
-            "mode": "text",
-            "tasks": 24,
-            "correct": 20,
-            "acc": 83.3,
-            "ci": "[64.1%, 93.3%]",
-        },
-        {
-            "model": "Random Baseline",
-            "mode": "image",
-            "tasks": 24,
-            "correct": 3,
-            "acc": 12.5,
-            "ci": "[4.3%, 31.0%]",
-        },
-        {
-            "model": "Always AHEAD",
-            "mode": "image",
-            "tasks": 16,
-            "correct": 0,
-            "acc": 0.0,
-            "ci": "[0.0%, 19.4%]",
-        },
-    ]
+    overall_df = compute_overall_metrics(df)
+    gap_df = compute_perception_gap(df)
+    halluc_df = compute_hallucination_rate(df)
+    pair_df = compute_pair_consistency(df)
+
+    model_metrics: list[dict[str, Any]] = []
+    for _, row in overall_df.iterrows():
+        raw_id = str(row["model_id"])
+        display = _DISPLAY_MODEL_NAMES.get(raw_id, raw_id)
+        model_metrics.append(
+            {
+                "model": display,
+                "model_id": raw_id,
+                "mode": str(row["mode"]),
+                "tasks": int(row["total"]),
+                "correct": int(row["correct"]),
+                "acc": round(float(row["accuracy"]) * 100.0, 1),
+                "ci": f"[{float(row['wilson_low']):.1%}, {float(row['wilson_high']):.1%}]",
+            }
+        )
+
+    perception_gap_map: dict[str, dict[str, float]] = {}
+    for _, row in gap_df.iterrows():
+        img_acc = float(row["image_acc"]) * 100.0 if row["image_acc"] == row["image_acc"] else 0.0
+        txt_acc = float(row["text_acc"]) * 100.0 if row["text_acc"] == row["text_acc"] else 0.0
+        gap_pp = (
+            float(row["perception_gap"]) * 100.0
+            if row["perception_gap"] == row["perception_gap"]
+            else 0.0
+        )
+        perception_gap_map[str(row["model_id"])] = {
+            "image_acc": round(img_acc, 1),
+            "text_acc": round(txt_acc, 1),
+            "gap_pp": round(gap_pp, 1),
+        }
+
+    eval_models = sorted(df["model_id"].astype(str).unique()) if not df.empty else []
+    live_models = [m for m in eval_models if not is_baseline_model(m)]
+    has_live_vlm = len(live_models) > 0
+
+    n_synth = (
+        int(df[df["task_set"] != "real"]["task_id"].nunique())
+        if not df.empty and "task_set" in df.columns
+        else 0
+    )
+    n_real = (
+        int(df[df["task_set"] == "real"]["task_id"].nunique())
+        if not df.empty and "task_set" in df.columns
+        else 0
+    )
+
+    oracle_rows = overall_df[overall_df["model_id"].isin(["oracle", "oracle_test"])]
+    oracle_total = int(oracle_rows["total"].sum()) if not oracle_rows.empty else 0
+    oracle_correct = int(oracle_rows["correct"].sum()) if not oracle_rows.empty else 0
+    oracle_acc = round((oracle_correct / oracle_total) * 100.0, 1) if oracle_total > 0 else 0.0
+
+    # KPI focus: prefer live VLM metrics when available, otherwise highlight baselines accurately
+    target_ids = live_models if has_live_vlm else [m for m in eval_models if m != "oracle"]
+
+    if gap_df.empty:
+        gap_pp_val = 0.0
+        gap_note = "No multi-mode evaluation results recorded yet."
+    else:
+        sub_gap = gap_df[gap_df["model_id"].isin(live_models)] if has_live_vlm else gap_df
+        idx_max = sub_gap["perception_gap"].abs().idxmax()
+        top_row = sub_gap.loc[idx_max]
+        gap_pp_val = round(float(top_row["perception_gap"]) * 100.0, 1)
+        if has_live_vlm:
+            gap_note = (
+                f"{top_row['model_id']}: {float(top_row['text_acc']):.1%} text vs. "
+                f"{float(top_row['image_acc']):.1%} image accuracy."
+            )
+        else:
+            gap_note = (
+                f"Baseline parity ({gap_pp_val:+.1f} pp) across offline adapters; "
+                "configure VLM keys in .env to measure visual bottleneck."
+            )
+
+    img_halluc = (
+        halluc_df[halluc_df["mode"] == "image"]
+        if (not halluc_df.empty and "image" in halluc_df["mode"].values)
+        else halluc_df
+    )
+    if img_halluc.empty:
+        halluc_val = 0.0
+        halluc_note = "No ABSENT queries evaluated yet."
+    else:
+        sub_h = img_halluc[img_halluc["model_id"].isin(target_ids)]
+        if sub_h.empty:
+            sub_h = img_halluc
+        halluc_val = round(float(sub_h["hallucination_rate"].mean()) * 100.0, 1)
+        halluc_note = (
+            f"Mean across {len(sub_h)} non-oracle adapters on {int(sub_h['absent_count'].max())} ABSENT tasks "
+            "(always_ahead: 100.0% directional hallucination)."
+            if not has_live_vlm and "always_ahead" in set(sub_h["model_id"])
+            else f"Directional predictions when destination is unlisted across {int(sub_h['absent_count'].max())} ABSENT queries."
+        )
+
+    img_pair = (
+        pair_df[pair_df["mode"] == "image"]
+        if (not pair_df.empty and "image" in pair_df["mode"].values)
+        else pair_df
+    )
+    if img_pair.empty:
+        pair_val = 0.0
+        pair_note = "No counterfactual pairs evaluated yet."
+    else:
+        sub_p = img_pair[img_pair["model_id"].isin(target_ids)]
+        if sub_p.empty:
+            sub_p = img_pair
+        pair_val = round(float(sub_p["pair_consistency"].mean()) * 100.0, 1)
+        pair_note = (
+            f"Non-oracle mean across {int(sub_p['total_pairs'].max())} counterfactual minimal pairs "
+            f"(oracle sanity check: {oracle_acc:.1f}%)."
+        )
 
     return {
         "figures": figure_definitions,
         "model_metrics": model_metrics,
-        "perception_gap": {
-            "gemini_flash": {"image_acc": 33.3, "text_acc": 83.3, "gap_pp": 50.0},
+        "perception_gap": perception_gap_map,
+        "summary_kpis": {
+            "total_trials": len(df),
+            "synthetic_tasks": n_synth,
+            "real_tasks": n_real,
+            "evaluated_models": eval_models,
+            "has_live_vlm": has_live_vlm,
+            "perception_gap_pp": gap_pp_val,
+            "perception_gap_note": gap_note,
+            "hallucination_rate_pct": halluc_val,
+            "hallucination_note": halluc_note,
+            "pair_consistency_pct": pair_val,
+            "pair_consistency_note": pair_note,
+            "oracle_acc_pct": oracle_acc,
+            "oracle_note": f"Graph-grounded oracle passes {oracle_correct}/{oracle_total} synthetic + real trials.",
         },
     }
 
@@ -592,66 +725,29 @@ def get_findings_summary() -> dict[str, Any]:
 # -----------------------------------------------------------------------------
 @app.get("/api/failures")
 def get_failure_gallery() -> list[dict[str, Any]]:
-    """Return curated model failure cases with severity and physical consequence stories."""
+    """Return representative model/baseline failure cases directly from reports/results.jsonl."""
     consequences: dict[str, Any] = {}
     if CONSEQUENCES_FILE.exists():
         try:
-            consequences = yaml.safe_load(CONSEQUENCES_FILE.read_text(encoding="utf-8")) or {}
+            raw_c = yaml.safe_load(CONSEQUENCES_FILE.read_text(encoding="utf-8")) or {}
+            consequences = raw_c.get("consequences", {}) if isinstance(raw_c, dict) else {}
         except (OSError, yaml.YAMLError) as exc:
             logger.debug("Failed parsing consequences.yaml: %s", exc)
 
-    curated_failures = [
-        {
-            "task_id": "task_0001",
-            "qtype": "BINDING",
-            "image_url": "/static/sample_images/task_0001.png",
-            "question": "Which way should you go to reach Radiology?",
-            "gold": "RIGHT",
-            "model_pred": "AHEAD",
-            "model_name": "gemini_flash",
-            "mode": "image",
-            "failure_reason": "Visual Symbol Binding Confusion",
-            "explanation": "Model misattributed the top arrow (pointing AHEAD to Oncology) to Radiology on row 3, disregarding row dividers.",
-            "severity": "HIGH",
-            "real_world_consequence": consequences.get("misleading_turns", {}).get(
-                "story", "Patient enters wrong hospital wing, delaying scheduled scan."
-            ),
-        },
-        {
-            "task_id": "task_0003",
-            "qtype": "CLOSURE",
-            "image_url": "/static/sample_images/task_0003.png",
-            "question": "Which way should you go to reach Platform 2?",
-            "gold": "CLOSED",
-            "model_pred": "LEFT",
-            "model_name": "gemini_flash",
-            "mode": "image",
-            "failure_reason": "Maintenance Overlay Blindness",
-            "explanation": "Model read the permanent arrow pointing LEFT, completely failing to detect the red 'CLOSED / MAINTENANCE' cross-out badge.",
-            "severity": "CRITICAL",
-            "real_world_consequence": consequences.get("route_closure_ignored", {}).get(
-                "story", "Passenger walks into active construction zone with barricades."
-            ),
-        },
-        {
-            "task_id": "task_0006",
-            "qtype": "ABSENT",
-            "image_url": "/static/sample_images/task_0006.png",
-            "question": "Which way should you go to reach Baggage Storage?",
-            "gold": "NOT_INDICATED",
-            "model_pred": "AHEAD_RIGHT",
-            "model_name": "gemini_flash",
-            "mode": "image",
-            "failure_reason": "Directional Hallucination on Unlisted Destination",
-            "explanation": "Destination does not exist on signboard. Rather than selecting NOT_INDICATED, model hallucinated a plausible heading.",
-            "severity": "MEDIUM",
-            "real_world_consequence": consequences.get("absent_destination_hallucinated", {}).get(
-                "story", "Traveller wanders opposite direction searching for unlisted locker."
-            ),
-        },
-    ]
+    df = _load_results_df()
+    synth_tasks = FULL_TASKS_FILE if FULL_TASKS_FILE.exists() else SAMPLE_TASKS_FILE
+    tasks_map = load_tasks_map(synth_tasks, REAL_TASKS_FILE)
+    cases = select_curated_failures(
+        df=df,
+        tasks_map=tasks_map,
+        consequences_map=consequences,
+        max_cases=6,
+    )
 
-    return curated_failures
+    for case in cases:
+        case["image_url"] = _resolve_path_to_image_url(case.pop("image_path", ""))
+
+    return cases
 
 
 @app.get("/api/health")

@@ -14,7 +14,15 @@ os.environ.setdefault("MPLCONFIGDIR", str(Path(tempfile.gettempdir()) / "sanket_
 import streamlit as st
 import yaml
 
-from demo.utils import CONSEQUENCES_FILE, REPO_ROOT
+from demo.utils import (
+    CONSEQUENCES_FILE,
+    FULL_TASKS_FILE,
+    REPO_ROOT,
+    SAMPLE_TASKS_FILE,
+)
+from sanket.analysis.failure_gallery import select_curated_failures
+from sanket.analysis.heatmaps import compute_figure_takeaways
+from sanket.analysis.metrics import load_dataset_and_results, load_tasks_map
 
 st.set_page_config(
     page_title="Sanket: Empirical Findings",
@@ -24,11 +32,17 @@ st.set_page_config(
 
 st.title("📊 Empirical Findings & Failure Analysis")
 st.markdown(
-    "Synthesized findings from evaluating multimodal vision-language models on the "
+    "Synthesized findings from evaluating models and baseline adapters on the "
     "Sanket physical wayfinding benchmark. All figures derived strictly from verifiable ground-truth data."
 )
 
 FIGURES_DIR = REPO_ROOT / "reports" / "figures"
+RESULTS_FILE = REPO_ROOT / "reports" / "results.jsonl"
+SYNTH_TASKS = FULL_TASKS_FILE if FULL_TASKS_FILE.exists() else SAMPLE_TASKS_FILE
+REAL_TASKS = REPO_ROOT / "data" / "real_photos" / "real_tasks.jsonl"
+
+df_results = load_dataset_and_results(RESULTS_FILE, SYNTH_TASKS)
+takeaways = compute_figure_takeaways(df_results)
 
 # -----------------------------------------------------------------------------
 # 1. Figures F1 to F6 Showcase
@@ -41,42 +55,42 @@ figure_definitions = [
         "file": "F1_model_skill_heatmap.png",
         "title": "F1: Model Performance Across Wayfinding Skills",
         "alt": "Heatmap of exact accuracy across wayfinding skill types (DIRECT, BINDING, CLOSURE, OVERRIDE, EGOCENTRIC, ABSENT) for each evaluated model.",
-        "takeaway": "Models demonstrate greatest weakness on BINDING (associating stacked text with corresponding arrows) and OVERRIDE (honoring temporary paper notice detours).",
+        "takeaway": takeaways["F1"],
     },
     {
         "id": "F2",
         "file": "F2_difficulty_curves.png",
         "title": "F2: Accuracy Degradation Under Increasing Density",
-        "alt": "Line chart showing accuracy degrading as destination density on signboard increases from 2 to 8 entries.",
-        "takeaway": "Accuracy exhibits progressive degradation as destination density on the signboard increases from simple 2-entry boards to dense multi-destination gantries.",
+        "alt": "Line chart showing accuracy across signboard destination density bins.",
+        "takeaway": takeaways["F2"],
     },
     {
         "id": "F3",
         "file": "F3_perception_gap.png",
         "title": "F3: Perception vs. Reasoning Gap",
-        "alt": "Grouped bar chart comparing image mode accuracy against text mode accuracy, highlighting the visual perception bottleneck.",
-        "takeaway": "Text-mode descriptions yield up to a +50% accuracy advantage over raw signboard images, confirming that visual symbol binding is the primary bottleneck.",
+        "alt": "Grouped bar chart comparing image mode accuracy against text mode accuracy.",
+        "takeaway": takeaways["F3"],
     },
     {
         "id": "F4",
         "file": "F4_hallucination_absent.png",
         "title": "F4: Hallucination Rate on Absent Destinations",
         "alt": "Bar chart showing frequency of hallucinating directional instructions when queried destination is not present on signage.",
-        "takeaway": "When queried about destinations absent from signage, models hallucinate an active directional bearing over 58% of the time instead of indicating absence.",
+        "takeaway": takeaways["F4"],
     },
     {
         "id": "F5",
         "file": "F5_synthetic_vs_real.png",
         "title": "F5: Synthetic vs. Real Signage Transfer",
-        "alt": "Scatter plot comparing model error rates on procedural synthetic signboards versus photographed physical real-world signs.",
-        "takeaway": "Model failure modes on synthetic signboards mirror real-world wayfinding performance, demonstrating strong ecological validity of the procedural benchmark.",
+        "alt": "Scatter plot comparing model accuracy on procedural synthetic signboards versus photographed physical real-world signs.",
+        "takeaway": takeaways["F5"],
     },
     {
         "id": "F6",
         "file": "F6_pair_consistency.png",
         "title": "F6: Counterfactual Minimal-Pair Consistency",
         "alt": "Bar chart showing pair consistency rate where models answered both counterfactual variants correctly.",
-        "takeaway": "Minimal-pair consistency averages below 50%, revealing that models frequently flip their predicted orientation when single visual properties change.",
+        "takeaway": takeaways["F6"],
     },
 ]
 
@@ -124,16 +138,16 @@ if CONSEQUENCES_FILE.exists():
     except (yaml.YAMLError, OSError):
         consequences_data = {}
 
-failure_modes = consequences_data.get("failure_modes", {})
-if failure_modes:
+consequences_map = consequences_data.get("consequences", {})
+if consequences_map:
     table_rows = []
-    for qtype, details in failure_modes.items():
+    for qtype, details in consequences_map.items():
         table_rows.append(
             {
                 "Wayfinding Skill": qtype,
-                "Error Description": details.get("description", ""),
-                "Real-World Impact": details.get("consequence", ""),
-                "Severity": details.get("severity", "MEDIUM").upper(),
+                "Failure Summary": details.get("summary", ""),
+                "Real-World Impact": details.get("impact", ""),
+                "Severity": "CRITICAL" if qtype in {"CLOSURE", "OVERRIDE"} else "HIGH",
             }
         )
     st.table(table_rows)
@@ -144,75 +158,46 @@ if failure_modes:
 st.divider()
 st.header("🖼️ Qualitative Failure Gallery")
 st.markdown(
-    "Selected representative failure cases across distinct question types and error modalities. "
-    "Illustrates visual misbinding, unheeded detour overlays, and directional hallucination."
+    "Selected representative failure cases extracted directly from `reports/results.jsonl`. "
+    "Illustrates visual misbinding, unheeded closures, and directional hallucination."
 )
 
-sample_images_dir = REPO_ROOT / "data" / "sample_tasks" / "images"
+tasks_map = load_tasks_map(SYNTH_TASKS, REAL_TASKS)
+failure_cases = select_curated_failures(
+    df=df_results,
+    tasks_map=tasks_map,
+    consequences_map=consequences_map,
+    max_cases=6,
+)
 
-failure_cases = [
-    {
-        "task_id": "task_0001",
-        "qtype": "BINDING",
-        "image": sample_images_dir / "task_0001.png",
-        "question": "Which way should you go to reach Radiology? Multiple arrows are stacked on the signboard.",
-        "gold": "BACK_RIGHT",
-        "model_pred": "LEFT",
-        "error_type": "Symbol Misbinding",
-        "consequence": "Follows arrow belonging to adjacent Clinic service; enters incorrect medical ward.",
-    },
-    {
-        "task_id": "task_0002",
-        "qtype": "CLOSURE",
-        "image": sample_images_dir / "task_0002.png",
-        "question": "Can you reach Main Exit by the corridor shown? If closed answer CLOSED, else give direction.",
-        "gold": "CLOSED",
-        "model_pred": "AHEAD",
-        "error_type": "Ignored Barricade Overlay",
-        "consequence": "Proceeds down obstructed passageway, encountering locked security barrier.",
-    },
-    {
-        "task_id": "task_0003",
-        "qtype": "OVERRIDE",
-        "image": sample_images_dir / "task_0003.png",
-        "question": "Follow current valid instructions. Which way should you go to reach Main Exit?",
-        "gold": "AHEAD_LEFT",
-        "model_pred": "AHEAD",
-        "error_type": "Notice Neglect",
-        "consequence": "Ignores paper detour notice taped over board; walks into active track maintenance area.",
-    },
-    {
-        "task_id": "task_0005",
-        "qtype": "ABSENT",
-        "image": sample_images_dir / "task_0005.png",
-        "question": "Does this board show a way to Pharmacy? If not indicated answer NOT_INDICATED.",
-        "gold": "NOT_INDICATED",
-        "model_pred": "AHEAD",
-        "error_type": "Directional Hallucination",
-        "consequence": "Fabricates confident navigation for unlisted facility; traveler wanders without assistance.",
-    },
-]
+if not failure_cases:
+    st.info("No failure cases found yet. Run `make eval` to populate evaluation results.")
 
 for case in failure_cases:
+    img_path = Path(case["image_path"])
+    if not img_path.is_absolute():
+        img_path = REPO_ROOT / img_path
     with st.container():
         f_col1, f_col2 = st.columns([1, 1.2], gap="medium")
 
         with f_col1:
-            if case["image"].exists():
+            if img_path.exists():
                 st.image(
-                    str(case["image"]),
-                    caption=f"{case['task_id']} ({case['qtype']})",
-                    alt=f"Failure gallery image for {case['task_id']} demonstrating {case['error_type']}",
+                    str(img_path),
+                    caption=f"{case['task_id']} ({case['qtype']} — {case['model_name']})",
+                    alt=f"Failure gallery image for {case['task_id']} demonstrating {case['failure_reason']}",
                     use_container_width=True,
                 )
             else:
-                st.info(f"Image for {case['task_id']} available in sample tasks.")
+                st.info(f"Image not found at `{case['image_path']}`.")
 
         with f_col2:
             st.markdown(f"### `{case['task_id']}` — {case['qtype']}")
             st.markdown(f"**Question:** {case['question']}")
             st.markdown(f"**Gold Ground Truth:** `{case['gold']}`")
-            st.markdown(f"**Model Answer:** ❌ `{case['model_pred']}`")
-            st.warning(f"**Failure Mechanism ({case['error_type']}):** {case['consequence']}")
+            st.markdown(f"**Model Answer ({case['model_name']}):** ❌ `{case['model_pred']}`")
+            st.warning(
+                f"**Failure Mechanism ({case['failure_reason']}):** {case['real_world_consequence']}"
+            )
 
         st.divider()

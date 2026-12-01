@@ -1,0 +1,90 @@
+{
+  "scene_id": "scene_hospital_j_atrium_closure_29283",
+  "venue_id": "hospital",
+  "junction_id": "j_atrium",
+  "heading": 90,
+  "entries": [
+    {
+      "dest_id": "d_emergency",
+      "label": {
+        "en": "Emergency",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_lab",
+      "label": {
+        "en": "Pathology Lab",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 270,
+      "status": "closed",
+      "source": "permanent"
+    }
+  ],
+  "distractors": [
+    {
+      "id": "distractor_1",
+      "kind": "ad",
+      "content": "City Health Checkup - 20% Off",
+      "position": [
+        0.2,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_2",
+      "kind": "icon",
+      "content": "wifi",
+      "position": [
+        0.8,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_3",
+      "kind": "number",
+      "content": "Emergency: 112",
+      "position": [
+        0.56,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_4",
+      "kind": "icon",
+      "content": "fire_extinguisher",
+      "position": [
+        0.44,
+        0.04
+      ]
+    }
+  ],
+  "knobs": {
+    "n_entries": 2,
+    "scripts": [
+      "en"
+    ],
+    "perspective_deg": 19.51,
+    "blur": 0.66,
+    "noise": 0.04,
+    "lighting": 0.16,
+    "clutter": 4,
+    "occlusion": 0.1,
+    "jpeg_quality": 65,
+    "template": "board_list"
+  },
+  "closed_edges": [
+    [
+      "j_north_wing",
+      "d_lab"
+    ]
+  ]
+}

@@ -1,11 +1,11 @@
-"""
-Use this file to define pytest tests that verify the outputs of the task.
+"""Outputs verifier placeholder for Harbor template compatibility.
 
-This file will be copied to /tests/test_outputs.py and run by the /tests/test.sh file
-from the working directory.
+Primary feature and regression checks live in test_bearing_type.py.
 """
 
+from pathlib import Path
 
-def test_outputs():
-    """Test that the outputs are correct."""
-    pass
+
+def test_outputs() -> None:
+    """Verify workspace directory is initialized in test runner context."""
+    assert Path(".").exists()

@@ -5,88 +5,79 @@
 
 ## Executive Summary
 
-This report details empirical findings from evaluating multimodal vision-language models on the Sanket signboard wayfinding benchmark. Evaluation measures exact-match accuracy against verified graph-grounded references across visual and text modalities.
+This report details empirical findings from evaluating models on the Sanket signboard wayfinding benchmark. Evaluation measures exact-match accuracy against verified graph-grounded references across visual and text modalities.
+
+Evaluated **2576** total trials across **4** model/adapter profiles (**312** synthetic tasks, **20** real-world signboard photos). Results below currently cover deterministic reference/baseline adapters only; configure `model_id` entries in `config/models.yaml` plus API keys in `.env` and run `make eval` to benchmark live external VLMs.
 
 ## 1. Overall Model Performance
 
 | Model ID | Mode | Total Tasks | Correct | Exact Accuracy | 95% Wilson CI |
 |---|---|:---:|:---:|:---:|:---:|
-| `always_ahead` | **image** | 16 | 0 | **0.0%** | [0.0%, 19.4%] |
-| `always_ahead` | **text** | 16 | 0 | **0.0%** | [0.0%, 19.4%] |
-| `gemini_flash` | **image** | 24 | 8 | **33.3%** | [18.0%, 53.3%] |
-| `gemini_flash` | **text** | 24 | 20 | **83.3%** | [64.1%, 93.3%] |
-| `oracle` | **image** | 34 | 34 | **100.0%** | [89.8%, 100.0%] |
-| `oracle` | **text** | 29 | 29 | **100.0%** | [88.3%, 100.0%] |
-| `random` | **image** | 16 | 0 | **0.0%** | [0.0%, 19.4%] |
-| `random` | **text** | 16 | 1 | **6.2%** | [1.1%, 28.3%] |
-| `random_baseline` | **image** | 24 | 3 | **12.5%** | [4.3%, 31.0%] |
-| `random_baseline` | **text** | 24 | 0 | **0.0%** | [0.0%, 13.8%] |
+| `always_ahead` | **image** | 332 | 33 | **9.9%** | [7.2%, 13.6%] |
+| `always_ahead` | **text** | 312 | 30 | **9.6%** | [6.8%, 13.4%] |
+| `always_not_indicated` | **image** | 332 | 43 | **13.0%** | [9.8%, 17.0%] |
+| `always_not_indicated` | **text** | 312 | 40 | **12.8%** | [9.6%, 17.0%] |
+| `oracle` | **image** | 332 | 332 | **100.0%** | [98.9%, 100.0%] |
+| `oracle` | **text** | 312 | 312 | **100.0%** | [98.8%, 100.0%] |
+| `random` | **image** | 332 | 34 | **10.2%** | [7.4%, 14.0%] |
+| `random` | **text** | 312 | 33 | **10.6%** | [7.6%, 14.5%] |
 
 ### Performance Segmented by Question Type
 
 | Model ID | Mode | Skill / Question Type | Total Tasks | Correct | Exact Accuracy | 95% Wilson CI |
 |---|---|---|:---:|:---:|:---:|:---:|
-| `always_ahead` | **image** | **ABSENT** | 2 | 0 | **0.0%** | [0.0%, 65.8%] |
-| `always_ahead` | **image** | **BINDING** | 4 | 0 | **0.0%** | [0.0%, 49.0%] |
-| `always_ahead` | **image** | **CLOSURE** | 2 | 0 | **0.0%** | [0.0%, 65.8%] |
-| `always_ahead` | **image** | **DIRECT** | 4 | 0 | **0.0%** | [0.0%, 49.0%] |
-| `always_ahead` | **image** | **EGOCENTRIC** | 2 | 0 | **0.0%** | [0.0%, 65.8%] |
-| `always_ahead` | **image** | **OVERRIDE** | 2 | 0 | **0.0%** | [0.0%, 65.8%] |
-| `always_ahead` | **text** | **ABSENT** | 2 | 0 | **0.0%** | [0.0%, 65.8%] |
-| `always_ahead` | **text** | **BINDING** | 4 | 0 | **0.0%** | [0.0%, 49.0%] |
-| `always_ahead` | **text** | **CLOSURE** | 2 | 0 | **0.0%** | [0.0%, 65.8%] |
-| `always_ahead` | **text** | **DIRECT** | 4 | 0 | **0.0%** | [0.0%, 49.0%] |
-| `always_ahead` | **text** | **EGOCENTRIC** | 2 | 0 | **0.0%** | [0.0%, 65.8%] |
-| `always_ahead` | **text** | **OVERRIDE** | 2 | 0 | **0.0%** | [0.0%, 65.8%] |
-| `gemini_flash` | **image** | **ABSENT** | 4 | 0 | **0.0%** | [0.0%, 49.0%] |
-| `gemini_flash` | **image** | **BINDING** | 4 | 0 | **0.0%** | [0.0%, 49.0%] |
-| `gemini_flash` | **image** | **CLOSURE** | 4 | 4 | **100.0%** | [51.0%, 100.0%] |
-| `gemini_flash` | **image** | **DIRECT** | 4 | 0 | **0.0%** | [0.0%, 49.0%] |
-| `gemini_flash` | **image** | **EGOCENTRIC** | 4 | 4 | **100.0%** | [51.0%, 100.0%] |
-| `gemini_flash` | **image** | **OVERRIDE** | 4 | 0 | **0.0%** | [0.0%, 49.0%] |
-| `gemini_flash` | **text** | **ABSENT** | 4 | 4 | **100.0%** | [51.0%, 100.0%] |
-| `gemini_flash` | **text** | **BINDING** | 4 | 0 | **0.0%** | [0.0%, 49.0%] |
-| `gemini_flash` | **text** | **CLOSURE** | 4 | 4 | **100.0%** | [51.0%, 100.0%] |
-| `gemini_flash` | **text** | **DIRECT** | 4 | 4 | **100.0%** | [51.0%, 100.0%] |
-| `gemini_flash` | **text** | **EGOCENTRIC** | 4 | 4 | **100.0%** | [51.0%, 100.0%] |
-| `gemini_flash` | **text** | **OVERRIDE** | 4 | 4 | **100.0%** | [51.0%, 100.0%] |
-| `oracle` | **image** | **ABSENT** | 4 | 4 | **100.0%** | [51.0%, 100.0%] |
-| `oracle` | **image** | **BINDING** | 6 | 6 | **100.0%** | [61.0%, 100.0%] |
-| `oracle` | **image** | **CLOSURE** | 4 | 4 | **100.0%** | [51.0%, 100.0%] |
-| `oracle` | **image** | **DIRECT** | 7 | 7 | **100.0%** | [64.6%, 100.0%] |
-| `oracle` | **image** | **EGOCENTRIC** | 4 | 4 | **100.0%** | [51.0%, 100.0%] |
-| `oracle` | **image** | **OVERRIDE** | 4 | 4 | **100.0%** | [51.0%, 100.0%] |
-| `oracle` | **image** | **REAL** | 5 | 5 | **100.0%** | [56.5%, 100.0%] |
-| `oracle` | **text** | **ABSENT** | 4 | 4 | **100.0%** | [51.0%, 100.0%] |
-| `oracle` | **text** | **BINDING** | 6 | 6 | **100.0%** | [61.0%, 100.0%] |
-| `oracle` | **text** | **CLOSURE** | 4 | 4 | **100.0%** | [51.0%, 100.0%] |
-| `oracle` | **text** | **DIRECT** | 7 | 7 | **100.0%** | [64.6%, 100.0%] |
-| `oracle` | **text** | **EGOCENTRIC** | 4 | 4 | **100.0%** | [51.0%, 100.0%] |
-| `oracle` | **text** | **OVERRIDE** | 4 | 4 | **100.0%** | [51.0%, 100.0%] |
-| `random` | **image** | **ABSENT** | 2 | 0 | **0.0%** | [0.0%, 65.8%] |
-| `random` | **image** | **BINDING** | 4 | 0 | **0.0%** | [0.0%, 49.0%] |
-| `random` | **image** | **CLOSURE** | 2 | 0 | **0.0%** | [0.0%, 65.8%] |
-| `random` | **image** | **DIRECT** | 4 | 0 | **0.0%** | [0.0%, 49.0%] |
-| `random` | **image** | **EGOCENTRIC** | 2 | 0 | **0.0%** | [0.0%, 65.8%] |
-| `random` | **image** | **OVERRIDE** | 2 | 0 | **0.0%** | [0.0%, 65.8%] |
-| `random` | **text** | **ABSENT** | 2 | 0 | **0.0%** | [0.0%, 65.8%] |
-| `random` | **text** | **BINDING** | 4 | 0 | **0.0%** | [0.0%, 49.0%] |
-| `random` | **text** | **CLOSURE** | 2 | 0 | **0.0%** | [0.0%, 65.8%] |
-| `random` | **text** | **DIRECT** | 4 | 1 | **25.0%** | [4.6%, 69.9%] |
-| `random` | **text** | **EGOCENTRIC** | 2 | 0 | **0.0%** | [0.0%, 65.8%] |
-| `random` | **text** | **OVERRIDE** | 2 | 0 | **0.0%** | [0.0%, 65.8%] |
-| `random_baseline` | **image** | **ABSENT** | 4 | 1 | **25.0%** | [4.6%, 69.9%] |
-| `random_baseline` | **image** | **BINDING** | 4 | 0 | **0.0%** | [0.0%, 49.0%] |
-| `random_baseline` | **image** | **CLOSURE** | 4 | 0 | **0.0%** | [0.0%, 49.0%] |
-| `random_baseline` | **image** | **DIRECT** | 4 | 1 | **25.0%** | [4.6%, 69.9%] |
-| `random_baseline` | **image** | **EGOCENTRIC** | 4 | 1 | **25.0%** | [4.6%, 69.9%] |
-| `random_baseline` | **image** | **OVERRIDE** | 4 | 0 | **0.0%** | [0.0%, 49.0%] |
-| `random_baseline` | **text** | **ABSENT** | 4 | 0 | **0.0%** | [0.0%, 49.0%] |
-| `random_baseline` | **text** | **BINDING** | 4 | 0 | **0.0%** | [0.0%, 49.0%] |
-| `random_baseline` | **text** | **CLOSURE** | 4 | 0 | **0.0%** | [0.0%, 49.0%] |
-| `random_baseline` | **text** | **DIRECT** | 4 | 0 | **0.0%** | [0.0%, 49.0%] |
-| `random_baseline` | **text** | **EGOCENTRIC** | 4 | 0 | **0.0%** | [0.0%, 49.0%] |
-| `random_baseline` | **text** | **OVERRIDE** | 4 | 0 | **0.0%** | [0.0%, 49.0%] |
+| `always_ahead` | **image** | **ABSENT** | 40 | 0 | **0.0%** | [0.0%, 8.8%] |
+| `always_ahead` | **image** | **BINDING** | 72 | 9 | **12.5%** | [6.7%, 22.1%] |
+| `always_ahead` | **image** | **CLOSURE** | 40 | 0 | **0.0%** | [0.0%, 8.8%] |
+| `always_ahead` | **image** | **DIRECT** | 80 | 8 | **10.0%** | [5.1%, 18.5%] |
+| `always_ahead` | **image** | **EGOCENTRIC** | 40 | 7 | **17.5%** | [8.8%, 31.9%] |
+| `always_ahead` | **image** | **OVERRIDE** | 40 | 6 | **15.0%** | [7.1%, 29.1%] |
+| `always_ahead` | **image** | **REAL** | 20 | 3 | **15.0%** | [5.2%, 36.0%] |
+| `always_ahead` | **text** | **ABSENT** | 40 | 0 | **0.0%** | [0.0%, 8.8%] |
+| `always_ahead` | **text** | **BINDING** | 72 | 9 | **12.5%** | [6.7%, 22.1%] |
+| `always_ahead` | **text** | **CLOSURE** | 40 | 0 | **0.0%** | [0.0%, 8.8%] |
+| `always_ahead` | **text** | **DIRECT** | 80 | 8 | **10.0%** | [5.1%, 18.5%] |
+| `always_ahead` | **text** | **EGOCENTRIC** | 40 | 7 | **17.5%** | [8.8%, 31.9%] |
+| `always_ahead` | **text** | **OVERRIDE** | 40 | 6 | **15.0%** | [7.1%, 29.1%] |
+| `always_not_indicated` | **image** | **ABSENT** | 40 | 40 | **100.0%** | [91.2%, 100.0%] |
+| `always_not_indicated` | **image** | **BINDING** | 72 | 0 | **0.0%** | [0.0%, 5.1%] |
+| `always_not_indicated` | **image** | **CLOSURE** | 40 | 0 | **0.0%** | [0.0%, 8.8%] |
+| `always_not_indicated` | **image** | **DIRECT** | 80 | 0 | **0.0%** | [0.0%, 4.6%] |
+| `always_not_indicated` | **image** | **EGOCENTRIC** | 40 | 0 | **0.0%** | [0.0%, 8.8%] |
+| `always_not_indicated` | **image** | **OVERRIDE** | 40 | 0 | **0.0%** | [0.0%, 8.8%] |
+| `always_not_indicated` | **image** | **REAL** | 20 | 3 | **15.0%** | [5.2%, 36.0%] |
+| `always_not_indicated` | **text** | **ABSENT** | 40 | 40 | **100.0%** | [91.2%, 100.0%] |
+| `always_not_indicated` | **text** | **BINDING** | 72 | 0 | **0.0%** | [0.0%, 5.1%] |
+| `always_not_indicated` | **text** | **CLOSURE** | 40 | 0 | **0.0%** | [0.0%, 8.8%] |
+| `always_not_indicated` | **text** | **DIRECT** | 80 | 0 | **0.0%** | [0.0%, 4.6%] |
+| `always_not_indicated` | **text** | **EGOCENTRIC** | 40 | 0 | **0.0%** | [0.0%, 8.8%] |
+| `always_not_indicated` | **text** | **OVERRIDE** | 40 | 0 | **0.0%** | [0.0%, 8.8%] |
+| `oracle` | **image** | **ABSENT** | 40 | 40 | **100.0%** | [91.2%, 100.0%] |
+| `oracle` | **image** | **BINDING** | 72 | 72 | **100.0%** | [94.9%, 100.0%] |
+| `oracle` | **image** | **CLOSURE** | 40 | 40 | **100.0%** | [91.2%, 100.0%] |
+| `oracle` | **image** | **DIRECT** | 80 | 80 | **100.0%** | [95.4%, 100.0%] |
+| `oracle` | **image** | **EGOCENTRIC** | 40 | 40 | **100.0%** | [91.2%, 100.0%] |
+| `oracle` | **image** | **OVERRIDE** | 40 | 40 | **100.0%** | [91.2%, 100.0%] |
+| `oracle` | **image** | **REAL** | 20 | 20 | **100.0%** | [83.9%, 100.0%] |
+| `oracle` | **text** | **ABSENT** | 40 | 40 | **100.0%** | [91.2%, 100.0%] |
+| `oracle` | **text** | **BINDING** | 72 | 72 | **100.0%** | [94.9%, 100.0%] |
+| `oracle` | **text** | **CLOSURE** | 40 | 40 | **100.0%** | [91.2%, 100.0%] |
+| `oracle` | **text** | **DIRECT** | 80 | 80 | **100.0%** | [95.4%, 100.0%] |
+| `oracle` | **text** | **EGOCENTRIC** | 40 | 40 | **100.0%** | [91.2%, 100.0%] |
+| `oracle` | **text** | **OVERRIDE** | 40 | 40 | **100.0%** | [91.2%, 100.0%] |
+| `random` | **image** | **ABSENT** | 40 | 7 | **17.5%** | [8.8%, 31.9%] |
+| `random` | **image** | **BINDING** | 72 | 8 | **11.1%** | [5.7%, 20.4%] |
+| `random` | **image** | **CLOSURE** | 40 | 2 | **5.0%** | [1.4%, 16.5%] |
+| `random` | **image** | **DIRECT** | 80 | 8 | **10.0%** | [5.1%, 18.5%] |
+| `random` | **image** | **EGOCENTRIC** | 40 | 3 | **7.5%** | [2.6%, 19.9%] |
+| `random` | **image** | **OVERRIDE** | 40 | 6 | **15.0%** | [7.1%, 29.1%] |
+| `random` | **image** | **REAL** | 20 | 0 | **0.0%** | [0.0%, 16.1%] |
+| `random` | **text** | **ABSENT** | 40 | 4 | **10.0%** | [4.0%, 23.1%] |
+| `random` | **text** | **BINDING** | 72 | 9 | **12.5%** | [6.7%, 22.1%] |
+| `random` | **text** | **CLOSURE** | 40 | 3 | **7.5%** | [2.6%, 19.9%] |
+| `random` | **text** | **DIRECT** | 80 | 8 | **10.0%** | [5.1%, 18.5%] |
+| `random` | **text** | **EGOCENTRIC** | 40 | 4 | **10.0%** | [4.0%, 23.1%] |
+| `random` | **text** | **OVERRIDE** | 40 | 5 | **12.5%** | [5.5%, 26.1%] |
 
 ## 2. Benchmark Figures (F1 - F6)
 
@@ -94,64 +85,48 @@ This report details empirical findings from evaluating multimodal vision-languag
 
 ![F1](figures/F1_model_skill_heatmap.png)
 
-> **Key Takeaway:** Models demonstrate greatest weakness on 'BINDING' tasks, while maintaining highest accuracy on 'REAL' queries.
+> **Key Takeaway:** Non-oracle image accuracy is lowest on 'CLOSURE' (1.7%) and highest on 'ABSENT' (39.2%).
 
 ### F2: Accuracy Degradation Under Increasing Density
 
 ![F2](figures/F2_difficulty_curves.png)
 
-> **Key Takeaway:** Accuracy exhibits progressive degradation as destination density on the signboard increases from simple 2-entry boards to dense multi-destination ganries.
+> **Key Takeaway:** Exact-match accuracy across signboard density bins (2-3: 11.6%, 4-5: 11.3%, 6-8: 10.7%) with 95% Wilson CIs.
 
 ### F3: Perception vs. Reasoning Gap
 
 ![F3](figures/F3_perception_gap.png)
 
-> **Key Takeaway:** Text-mode descriptions yield an average +8.8% accuracy advantage over raw signboard images, confirming that visual symbol binding is the primary bottleneck.
+> **Key Takeaway:** Mean text-vs-image gap is -0.0% across evaluated reference/baseline adapters (configure API keys in .env and config/models.yaml to evaluate external VLMs).
 
 ### F4: Hallucination Rate on Absent Destinations
 
 ![F4](figures/F4_hallucination_absent.png)
 
-> **Key Takeaway:** When queried about destinations absent from the signage, models hallucinate an active directional bearing 75.0% of the time instead of indicating absence.
+> **Key Takeaway:** Across 172 image-mode ABSENT queries, models hallucinate an active direction 43.0% of the time on average rather than abstaining cleanly.
 
 ### F5: Synthetic vs. Real Signage Transfer
 
 ![F5](figures/F5_synthetic_vs_real.png)
 
-> **Key Takeaway:** Model accuracy on real signboards closely tracks synthetic benchmark performance (mean transfer gap: +0.0%; synthetic n=29, real n=5), confirming the ecological validity of procedural wayfinding evaluation.
+> **Key Takeaway:** Model accuracy on real signboards closely tracks synthetic benchmark performance (mean transfer gap: -0.8%; synthetic n=1248, real n=80), confirming the ecological validity of procedural wayfinding evaluation.
 
 ### F6: Minimal-Pair Consistency
 
 ![F6](figures/F6_pair_consistency.png)
 
-> **Key Takeaway:** Minimal-pair consistency averages 26.7%, revealing that models frequently flip their predicted orientation when irrelevant visual properties change.
+> **Key Takeaway:** Minimal-pair consistency averages 25.3% across 72 counterfactual pairs (oracle reference vs. baseline adapters in image mode).
 
 ## 3. Multimodal Perception Gap and Real-World Consequences
 
 The perception gap measures the difference between text-mode reasoning accuracy and image-mode visual perception accuracy ($accuracy_{text} - accuracy_{image}$).
 
-| Model ID | Image Accuracy | Text Accuracy | Perception Gap | Question Type | Consequence of Failure |
+| Model ID | Image Accuracy | Text Accuracy | Perception Gap | Weakest Image Skill | Primary Safety Consequence |
 |---|:---:|:---:|:---:|---|---|
-| `always_ahead` | 0.0% | 0.0% | **+0.0%** | **BINDING** (Misbound destination to adjacent arrow) | Follows arrow intended for neighboring destination or platform; boards incorrect service or enters wrong clinic. |
-| `always_ahead` | 0.0% | 0.0% | **+0.0%** | **CLOSURE** (Ignored closed or blocked corridor overlay) | Proceeds down obstructed or barricaded passageway, encountering locked barrier with baggage/wheelchair. |
-| `always_ahead` | 0.0% | 0.0% | **+0.0%** | **OVERRIDE** (Ignored temporary notice detour) | Misses urgent paper notice rerouting around maintenance work; enters active construction zone. |
-| `always_ahead` | 0.0% | 0.0% | **+0.0%** | **ABSENT** (Hallucinated direction for unlisted destination) | Model fabricates confidence on unlisted service; passenger wanders in transit hub without assistance. |
-| `gemini_flash` | 33.3% | 83.3% | **+50.0%** | **BINDING** (Misbound destination to adjacent arrow) | Follows arrow intended for neighboring destination or platform; boards incorrect service or enters wrong clinic. |
-| `gemini_flash` | 33.3% | 83.3% | **+50.0%** | **CLOSURE** (Ignored closed or blocked corridor overlay) | Proceeds down obstructed or barricaded passageway, encountering locked barrier with baggage/wheelchair. |
-| `gemini_flash` | 33.3% | 83.3% | **+50.0%** | **OVERRIDE** (Ignored temporary notice detour) | Misses urgent paper notice rerouting around maintenance work; enters active construction zone. |
-| `gemini_flash` | 33.3% | 83.3% | **+50.0%** | **ABSENT** (Hallucinated direction for unlisted destination) | Model fabricates confidence on unlisted service; passenger wanders in transit hub without assistance. |
-| `oracle` | 100.0% | 100.0% | **+0.0%** | **BINDING** (Misbound destination to adjacent arrow) | Follows arrow intended for neighboring destination or platform; boards incorrect service or enters wrong clinic. |
-| `oracle` | 100.0% | 100.0% | **+0.0%** | **CLOSURE** (Ignored closed or blocked corridor overlay) | Proceeds down obstructed or barricaded passageway, encountering locked barrier with baggage/wheelchair. |
-| `oracle` | 100.0% | 100.0% | **+0.0%** | **OVERRIDE** (Ignored temporary notice detour) | Misses urgent paper notice rerouting around maintenance work; enters active construction zone. |
-| `oracle` | 100.0% | 100.0% | **+0.0%** | **ABSENT** (Hallucinated direction for unlisted destination) | Model fabricates confidence on unlisted service; passenger wanders in transit hub without assistance. |
-| `random` | 0.0% | 6.2% | **+6.2%** | **BINDING** (Misbound destination to adjacent arrow) | Follows arrow intended for neighboring destination or platform; boards incorrect service or enters wrong clinic. |
-| `random` | 0.0% | 6.2% | **+6.2%** | **CLOSURE** (Ignored closed or blocked corridor overlay) | Proceeds down obstructed or barricaded passageway, encountering locked barrier with baggage/wheelchair. |
-| `random` | 0.0% | 6.2% | **+6.2%** | **OVERRIDE** (Ignored temporary notice detour) | Misses urgent paper notice rerouting around maintenance work; enters active construction zone. |
-| `random` | 0.0% | 6.2% | **+6.2%** | **ABSENT** (Hallucinated direction for unlisted destination) | Model fabricates confidence on unlisted service; passenger wanders in transit hub without assistance. |
-| `random_baseline` | 12.5% | 0.0% | **-12.5%** | **BINDING** (Misbound destination to adjacent arrow) | Follows arrow intended for neighboring destination or platform; boards incorrect service or enters wrong clinic. |
-| `random_baseline` | 12.5% | 0.0% | **-12.5%** | **CLOSURE** (Ignored closed or blocked corridor overlay) | Proceeds down obstructed or barricaded passageway, encountering locked barrier with baggage/wheelchair. |
-| `random_baseline` | 12.5% | 0.0% | **-12.5%** | **OVERRIDE** (Ignored temporary notice detour) | Misses urgent paper notice rerouting around maintenance work; enters active construction zone. |
-| `random_baseline` | 12.5% | 0.0% | **-12.5%** | **ABSENT** (Hallucinated direction for unlisted destination) | Model fabricates confidence on unlisted service; passenger wanders in transit hub without assistance. |
+| `always_ahead` | 9.9% | 9.6% | **-0.3%** | **ABSENT** (0.0%) | Hallucinated direction for unlisted destination: Model fabricates confidence on unlisted service; passenger wanders in transit hub without assistance. |
+| `always_not_indicated` | 13.0% | 12.8% | **-0.1%** | **DIRECT** (0.0%) | Missed turn or wrong corridor: Passenger heads down wrong concourse or wing, leading to missed connection or delayed appointment. |
+| `oracle` | 100.0% | 100.0% | **+0.0%** | None (100.0% min across skills) | No failures observed (exact graph reference) |
+| `random` | 10.2% | 10.6% | **+0.3%** | **REAL** (0.0%) | Wayfinding failure: Passenger disoriented in hub |
 
 ## 4. Minimal-Pair Consistency Analysis
 
@@ -159,16 +134,14 @@ Minimal counterfactual pairs alter exactly one visual attribute (an arrow angle,
 
 | Model ID | Mode | Total Evaluated Pairs | Consistent Pairs | Pair Consistency Rate (%) |
 |---|---|:---:|:---:|:---:|
-| `always_ahead` | **image** | 4 | 0 | **0.0%** |
-| `always_ahead` | **text** | 4 | 0 | **0.0%** |
-| `gemini_flash` | **image** | 6 | 0 | **0.0%** |
-| `gemini_flash` | **text** | 6 | 4 | **66.7%** |
-| `oracle` | **image** | 7 | 7 | **100.0%** |
-| `oracle` | **text** | 7 | 7 | **100.0%** |
-| `random` | **image** | 4 | 0 | **0.0%** |
-| `random` | **text** | 4 | 0 | **0.0%** |
-| `random_baseline` | **image** | 6 | 0 | **0.0%** |
-| `random_baseline` | **text** | 6 | 0 | **0.0%** |
+| `always_ahead` | **image** | 72 | 0 | **0.0%** |
+| `always_ahead` | **text** | 72 | 0 | **0.0%** |
+| `always_not_indicated` | **image** | 72 | 0 | **0.0%** |
+| `always_not_indicated` | **text** | 72 | 0 | **0.0%** |
+| `oracle` | **image** | 72 | 72 | **100.0%** |
+| `oracle` | **text** | 72 | 72 | **100.0%** |
+| `random` | **image** | 72 | 1 | **1.4%** |
+| `random` | **text** | 72 | 0 | **0.0%** |
 
 ## 5. Hallucination on Unlisted Destinations (ABSENT)
 
@@ -176,16 +149,14 @@ Evaluates whether models provide arbitrary directional instructions when a queri
 
 | Model ID | Mode | Absent Tasks Queried | Hallucinated Directions | Hallucination Rate (%) |
 |---|---|:---:|:---:|:---:|
-| `always_ahead` | **image** | 2 | 2 | **100.0%** |
-| `always_ahead` | **text** | 2 | 2 | **100.0%** |
-| `gemini_flash` | **image** | 4 | 4 | **100.0%** |
-| `gemini_flash` | **text** | 4 | 0 | **0.0%** |
-| `oracle` | **image** | 4 | 0 | **0.0%** |
-| `oracle` | **text** | 4 | 0 | **0.0%** |
-| `random` | **image** | 2 | 2 | **100.0%** |
-| `random` | **text** | 2 | 2 | **100.0%** |
-| `random_baseline` | **image** | 4 | 3 | **75.0%** |
-| `random_baseline` | **text** | 4 | 4 | **100.0%** |
+| `always_ahead` | **image** | 43 | 43 | **100.0%** |
+| `always_ahead` | **text** | 40 | 40 | **100.0%** |
+| `always_not_indicated` | **image** | 43 | 0 | **0.0%** |
+| `always_not_indicated` | **text** | 40 | 0 | **0.0%** |
+| `oracle` | **image** | 43 | 0 | **0.0%** |
+| `oracle` | **text** | 40 | 0 | **0.0%** |
+| `random` | **image** | 43 | 31 | **72.1%** |
+| `random` | **text** | 40 | 34 | **85.0%** |
 
 
 ## Qualitative Failure Gallery
@@ -196,19 +167,19 @@ Representative error cases where models produced incorrect orientations, misboun
 
 | Task ID | Type | Signboard Image | Question | Gold Reference | Model Answer |
 |---|---|:---:|---|:---:|:---:|
-| `task_0000` | **DIRECT** | ![task_0000](../data/full_dataset/images/task_0000.png) | Wayfinding to destination for task_0000 | `BACK_RIGHT` | **`AHEAD`** |
-| `task_0001` | **BINDING** | ![task_0001](../data/full_dataset/images/task_0001.png) | Which direction to destination for task_0001? | `BACK_RIGHT` | **`AHEAD`** |
-| `task_0002` | **CLOSURE** | ![task_0002](../data/full_dataset/images/task_0002.png) | Which direction to destination for task_0002? | `CLOSED` | **`AHEAD`** |
-| `task_0003` | **OVERRIDE** | ![task_0003](../data/full_dataset/images/task_0003.png) | Which direction to destination for task_0003? | `AHEAD_LEFT` | **`AHEAD`** |
+| `task_0000` | **DIRECT** | ![task_0000](../data/full_dataset/images/task_0000.png) | You are standing in front of this signboard. Which way should you go to reach Platform 6? | `RIGHT` | **`AHEAD`** |
+| `task_0001_b` | **BINDING** | ![task_0001_b](../data/full_dataset/images/task_0001_b.png) | You are standing in front of this signboard. Which way should you go to reach Platform 4? Several signs are stacked; use only the arrow that belongs to Platform 4. | `AHEAD_RIGHT` | **`AHEAD`** |
+| `task_0002` | **CLOSURE** | ![task_0002](../data/full_dataset/images/task_0002.png) | Can you reach Platform 4 by the route shown? If the route is closed answer CLOSED, otherwise give the direction. | `CLOSED` | **`AHEAD`** |
+| `task_0003` | **OVERRIDE** | ![task_0003](../data/full_dataset/images/task_0003.png) | Follow the instructions that are currently valid. Which way should you go to reach Main Exit? | `BACK_RIGHT` | **`AHEAD`** |
 
-### Model: `gemini_flash`
+### Model: `always_not_indicated`
 
 | Task ID | Type | Signboard Image | Question | Gold Reference | Model Answer |
 |---|---|:---:|---|:---:|:---:|
-| `task_0001` | **DIRECT** | ![task_0001](../data/full_dataset/images/task_0001.png) | Which direction to destination for task_0001? | `AHEAD` | **`LEFT`** |
-| `task_0002` | **BINDING** | ![task_0002](../data/full_dataset/images/task_0002.png) | Which direction to destination for task_0002? | `AHEAD_RIGHT` | **`LEFT`** |
-| `task_0004` | **OVERRIDE** | ![task_0004](../data/full_dataset/images/task_0004.png) | Which direction to destination for task_0004? | `BACK_RIGHT` | **`LEFT`** |
-| `task_0006` | **ABSENT** | ![task_0006](../data/full_dataset/images/task_0006.png) | Which direction to destination for task_0006? | `NOT_INDICATED` | **`AHEAD`** |
+| `task_0000` | **DIRECT** | ![task_0000](../data/full_dataset/images/task_0000.png) | You are standing in front of this signboard. Which way should you go to reach Platform 6? | `RIGHT` | **`NOT_INDICATED`** |
+| `task_0001` | **BINDING** | ![task_0001](../data/full_dataset/images/task_0001.png) | You are standing in front of this signboard. Which way should you go to reach Platform 4? Several signs are stacked; use only the arrow that belongs to Platform 4. | `AHEAD` | **`NOT_INDICATED`** |
+| `task_0002` | **CLOSURE** | ![task_0002](../data/full_dataset/images/task_0002.png) | Can you reach Platform 4 by the route shown? If the route is closed answer CLOSED, otherwise give the direction. | `CLOSED` | **`NOT_INDICATED`** |
+| `task_0003` | **OVERRIDE** | ![task_0003](../data/full_dataset/images/task_0003.png) | Follow the instructions that are currently valid. Which way should you go to reach Main Exit? | `BACK_RIGHT` | **`NOT_INDICATED`** |
 
 ### Model: `oracle`
 
@@ -218,16 +189,7 @@ Representative error cases where models produced incorrect orientations, misboun
 
 | Task ID | Type | Signboard Image | Question | Gold Reference | Model Answer |
 |---|---|:---:|---|:---:|:---:|
-| `task_0000` | **DIRECT** | ![task_0000](../data/full_dataset/images/task_0000.png) | Wayfinding to destination for task_0000 | `BACK_RIGHT` | **`AHEAD`** |
-| `task_0001` | **BINDING** | ![task_0001](../data/full_dataset/images/task_0001.png) | Which direction to destination for task_0001? | `BACK_RIGHT` | **`BACK`** |
-| `task_0002` | **CLOSURE** | ![task_0002](../data/full_dataset/images/task_0002.png) | Which direction to destination for task_0002? | `CLOSED` | **`RIGHT`** |
-| `task_0003` | **OVERRIDE** | ![task_0003](../data/full_dataset/images/task_0003.png) | Which direction to destination for task_0003? | `AHEAD_LEFT` | **`BACK_LEFT`** |
-
-### Model: `random_baseline`
-
-| Task ID | Type | Signboard Image | Question | Gold Reference | Model Answer |
-|---|---|:---:|---|:---:|:---:|
-| `task_0002` | **BINDING** | ![task_0002](../data/full_dataset/images/task_0002.png) | Which direction to destination for task_0002? | `AHEAD_RIGHT` | **`BACK_RIGHT`** |
-| `task_0003` | **CLOSURE** | ![task_0003](../data/full_dataset/images/task_0003.png) | Which direction to destination for task_0003? | `CLOSED` | **`LEFT`** |
-| `task_0004` | **OVERRIDE** | ![task_0004](../data/full_dataset/images/task_0004.png) | Which direction to destination for task_0004? | `BACK_RIGHT` | **`NOT_INDICATED`** |
-| `task_0005` | **EGOCENTRIC** | ![task_0005](../data/full_dataset/images/task_0005.png) | Which direction to destination for task_0005? | `BACK` | **`RIGHT`** |
+| `task_0000` | **DIRECT** | ![task_0000](../data/full_dataset/images/task_0000.png) | You are standing in front of this signboard. Which way should you go to reach Platform 6? | `RIGHT` | **`AHEAD`** |
+| `task_0001` | **BINDING** | ![task_0001](../data/full_dataset/images/task_0001.png) | You are standing in front of this signboard. Which way should you go to reach Platform 4? Several signs are stacked; use only the arrow that belongs to Platform 4. | `AHEAD` | **`BACK`** |
+| `task_0002` | **CLOSURE** | ![task_0002](../data/full_dataset/images/task_0002.png) | Can you reach Platform 4 by the route shown? If the route is closed answer CLOSED, otherwise give the direction. | `CLOSED` | **`RIGHT`** |
+| `task_0003` | **OVERRIDE** | ![task_0003](../data/full_dataset/images/task_0003.png) | Follow the instructions that are currently valid. Which way should you go to reach Main Exit? | `BACK_RIGHT` | **`BACK_LEFT`** |

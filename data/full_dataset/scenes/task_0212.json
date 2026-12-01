@@ -1,0 +1,86 @@
+{
+  "scene_id": "scene_hospital_j_corridor_east_closure_40681",
+  "venue_id": "hospital",
+  "junction_id": "j_corridor_east",
+  "heading": 270,
+  "entries": [
+    {
+      "dest_id": "d_radiology",
+      "label": {
+        "en": "Radiology",
+        "hi": "रेडियोलॉजी",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 45,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_canteen",
+      "label": {
+        "en": "Canteen",
+        "hi": "कैंटीन",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_pharmacy",
+      "label": {
+        "en": "Pharmacy",
+        "hi": "दवाखाना",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 0,
+      "status": "closed",
+      "source": "permanent"
+    }
+  ],
+  "distractors": [
+    {
+      "id": "distractor_1",
+      "kind": "number",
+      "content": "Zone 4B",
+      "position": [
+        0.2,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_2",
+      "kind": "icon",
+      "content": "drinking_water",
+      "position": [
+        0.44,
+        0.04
+      ]
+    }
+  ],
+  "knobs": {
+    "n_entries": 3,
+    "scripts": [
+      "en",
+      "hi",
+      "regional"
+    ],
+    "perspective_deg": 24.14,
+    "blur": 0.72,
+    "noise": 0.0511,
+    "lighting": 0.18,
+    "clutter": 2,
+    "occlusion": 0.097,
+    "jpeg_quality": 80,
+    "template": "board_list"
+  },
+  "closed_edges": [
+    [
+      "j_atrium",
+      "d_pharmacy"
+    ]
+  ]
+}

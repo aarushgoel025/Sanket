@@ -386,3 +386,105 @@ def test_generate_figures_and_reports(tmp_path: Path) -> None:
         fig_path = figures_dir / fig_name
         assert fig_path.exists(), f"Expected figure {fig_name} was not created"
         assert fig_path.stat().st_size > 1000
+
+
+def test_load_dataset_and_results_reads_difficulty_knobs(tmp_path: Path) -> None:
+    """Verify load_dataset_and_results extracts n_entries and other knobs from Task.difficulty."""
+    from sanket.analysis.metrics import load_dataset_and_results
+
+    tasks_file = tmp_path / "tasks.jsonl"
+    results_file = tmp_path / "results.jsonl"
+
+    tasks_records = [
+        {
+            "task_id": "t_low",
+            "gold": "AHEAD",
+            "qtype": "DIRECT",
+            "skill_tags": ["arrow_reading"],
+            "difficulty": {
+                "n_entries": 2,
+                "perspective_deg": 3.0,
+                "clutter": 0,
+                "template": "board_list",
+            },
+        },
+        {
+            "task_id": "t_high",
+            "gold": "RIGHT",
+            "qtype": "BINDING",
+            "skill_tags": ["arrow_reading", "multi_script"],
+            "difficulty": {
+                "n_entries": 7,
+                "perspective_deg": 22.0,
+                "clutter": 5,
+                "template": "board_gantry",
+            },
+        },
+    ]
+    tasks_file.write_text("\n".join(json.dumps(r) for r in tasks_records) + "\n", encoding="utf-8")
+
+    results_records = [
+        {
+            "task_id": tid,
+            "model_id": "oracle",
+            "mode": "image",
+            "prompt_version": "v1",
+            "gold": g,
+            "parsed_answer": g,
+            "correct": True,
+            "raw_text": f"ANSWER: {g}",
+            "latency_s": 0.01,
+            "timestamp": 1.0,
+            "qtype": qt,
+        }
+        for tid, g, qt in [("t_low", "AHEAD", "DIRECT"), ("t_high", "RIGHT", "BINDING")]
+    ]
+    results_file.write_text(
+        "\n".join(json.dumps(r) for r in results_records) + "\n", encoding="utf-8"
+    )
+
+    df = load_dataset_and_results(results_file, tasks_file)
+    by_id = df.set_index("task_id")
+    assert by_id.loc["t_low", "n_entries"] == 2
+    assert by_id.loc["t_low", "n_entries_bin"] == "2-3"
+    assert by_id.loc["t_low", "scripts"] == "en"
+    assert by_id.loc["t_high", "n_entries"] == 7
+    assert by_id.loc["t_high", "n_entries_bin"] == "6-8"
+    assert by_id.loc["t_high", "scripts"] == "en+hi"
+    assert by_id.loc["t_high", "template"] == "board_gantry"
+
+
+def test_dynamic_takeaways_and_curated_failures(mock_results_df: pd.DataFrame) -> None:
+    """Verify compute_figure_takeaways and select_curated_failures derive metrics dynamically."""
+    from sanket.analysis.failure_gallery import select_curated_failures
+    from sanket.analysis.heatmaps import compute_figure_takeaways
+
+    takeaways = compute_figure_takeaways(mock_results_df)
+    assert set(takeaways.keys()) == {"F1", "F2", "F3", "F4", "F5", "F6"}
+    assert "BINDING" in takeaways["F1"] or "ABSENT" in takeaways["F1"]
+    assert "+40.0%" in takeaways["F3"]
+    assert "50.0%" in takeaways["F4"]
+
+    failures = select_curated_failures(
+        mock_results_df,
+        tasks_map={
+            "t3": {
+                "task_id": "t3",
+                "question": "Which way to Platform 3?",
+                "image_path": "data/full_dataset/images/t3.png",
+            },
+            "t4": {
+                "task_id": "t4",
+                "question": "Which way to Pharmacy?",
+                "image_path": "data/full_dataset/images/t4.png",
+            },
+        },
+        consequences_map={
+            "BINDING": {"summary": "Misbound arrow", "impact": "Wrong platform"},
+            "ABSENT": {"summary": "Directional hallucination", "impact": "Lost passenger"},
+        },
+        max_cases=4,
+    )
+    assert len(failures) == 2
+    assert {f["task_id"] for f in failures} == {"t3", "t4"}
+    assert all(f["severity"] in {"LOW", "MEDIUM", "HIGH", "CRITICAL"} for f in failures)

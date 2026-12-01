@@ -1,6 +1,6 @@
 import click
-from click.testing import CliRunner
 import pytest
+from click.testing import CliRunner
 
 
 def test_bearing_param_type_valid_aliases():
@@ -40,6 +40,7 @@ def test_bearing_param_type_invalid_alias():
 
 def test_bearing_param_type_in_cli_command():
     """Verify integration of click.BEARING in a Click CLI command."""
+
     @click.command()
     @click.option("--direction", type=click.BEARING, required=True)
     def cmd(direction):

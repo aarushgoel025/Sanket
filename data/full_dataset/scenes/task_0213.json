@@ -1,0 +1,77 @@
+{
+  "scene_id": "scene_hospital_j_north_wing_override_22969",
+  "venue_id": "hospital",
+  "junction_id": "j_north_wing",
+  "heading": 135,
+  "entries": [
+    {
+      "dest_id": "d_radiology",
+      "label": {
+        "en": "Radiology",
+        "hi": "रेडियोलॉजी",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 225,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_opd",
+      "label": {
+        "en": "OPD",
+        "hi": "बाह्य रोगी विभाग",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 90,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_opd",
+      "label": {
+        "en": "OPD",
+        "hi": "बाह्य रोगी विभाग",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 45,
+      "status": "open",
+      "source": "temporary_notice"
+    }
+  ],
+  "distractors": [
+    {
+      "id": "distractor_1",
+      "kind": "icon",
+      "content": "fire_extinguisher",
+      "position": [
+        0.44,
+        0.04
+      ]
+    }
+  ],
+  "knobs": {
+    "n_entries": 2,
+    "scripts": [
+      "en",
+      "hi",
+      "regional"
+    ],
+    "perspective_deg": 3.31,
+    "blur": 2.09,
+    "noise": 0.0143,
+    "lighting": 0.01,
+    "clutter": 1,
+    "occlusion": 0.054,
+    "jpeg_quality": 92,
+    "template": "board_list"
+  },
+  "closed_edges": [
+    [
+      "j_north_wing",
+      "j_corridor_west"
+    ]
+  ]
+}

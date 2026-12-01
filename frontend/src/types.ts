@@ -125,6 +125,7 @@ export interface FindingFigure {
 
 export interface ModelMetric {
   model: string;
+  model_id?: string;
   mode: string;
   tasks: number;
   correct: number;
@@ -132,10 +133,27 @@ export interface ModelMetric {
   ci: string;
 }
 
+export interface FindingsSummaryKpis {
+  total_trials: number;
+  synthetic_tasks: number;
+  real_tasks: number;
+  evaluated_models: string[];
+  has_live_vlm: boolean;
+  perception_gap_pp: number;
+  perception_gap_note: string;
+  hallucination_rate_pct: number;
+  hallucination_note: string;
+  pair_consistency_pct: number;
+  pair_consistency_note: string;
+  oracle_acc_pct: number;
+  oracle_note: string;
+}
+
 export interface FindingsData {
   figures: FindingFigure[];
   model_metrics: ModelMetric[];
   perception_gap: Record<string, { image_acc: number; text_acc: number; gap_pp: number }>;
+  summary_kpis?: FindingsSummaryKpis;
 }
 
 export interface FailureCase {

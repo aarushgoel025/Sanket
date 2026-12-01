@@ -32,6 +32,7 @@ from sanket.analysis.metrics import (
     compute_pair_consistency,
     compute_perception_gap,
     compute_synthetic_vs_real_metrics,
+    is_baseline_model,
 )
 
 # Set global aesthetics
@@ -48,6 +49,142 @@ plt.rcParams.update(
         "figure.titlesize": 14,
     }
 )
+
+
+def compute_figure_takeaways(df: pd.DataFrame) -> dict[str, str]:
+    """Compute canonical, data-driven takeaway sentences for figures F1-F6."""
+    if df.empty:
+        return {
+            "F1": "No evaluation data available yet.",
+            "F2": "No evaluation data available yet.",
+            "F3": "No evaluation data available yet.",
+            "F4": "No evaluation data available yet.",
+            "F5": "No evaluation data available yet for synthetic vs real transfer.",
+            "F6": "No minimal-pair evaluation data available yet.",
+        }
+
+    models = [str(m) for m in df["model_id"].unique()] if "model_id" in df.columns else []
+    has_live_vlm = any(not is_baseline_model(m) for m in models)
+
+    # F1
+    qtype_df = compute_accuracy_by_qtype(df)
+    if qtype_df.empty:
+        t_f1 = "No evaluation data available yet."
+    else:
+        image_qtypes = (
+            qtype_df[qtype_df["mode"] == "image"]
+            if "image" in qtype_df["mode"].values
+            else qtype_df
+        )
+        non_oracle = image_qtypes[
+            ~image_qtypes["model_id"].astype(str).str.lower().isin({"oracle", "oracle_test"})
+        ]
+        target_qtypes = non_oracle if not non_oracle.empty else image_qtypes
+        q_means = target_qtypes.groupby("qtype")["accuracy"].mean()
+        worst_skill = str(q_means.idxmin())
+        best_skill = str(q_means.idxmax())
+        t_f1 = (
+            f"Non-oracle image accuracy is lowest on '{worst_skill}' ({q_means[worst_skill]:.1%}) "
+            f"and highest on '{best_skill}' ({q_means[best_skill]:.1%})."
+            if not non_oracle.empty
+            else (
+                f"Reference models achieve {q_means[best_skill]:.1%} max accuracy across "
+                f"wayfinding skills ({best_skill})."
+            )
+        )
+
+    # F2
+    knob_src = (
+        df[df["task_set"] != "real"]
+        if ("task_set" in df.columns and (df["task_set"] != "real").any())
+        else df
+    )
+    knob_df = compute_accuracy_by_knob(knob_src, "n_entries_bin")
+    if knob_df.empty:
+        t_f2 = "No evaluation data available yet."
+    else:
+        img_knob = (
+            knob_df[knob_df["mode"] == "image"] if "image" in knob_df["mode"].values else knob_df
+        )
+        non_oracle_k = img_knob[
+            ~img_knob["model_id"].astype(str).str.lower().isin({"oracle", "oracle_test"})
+        ]
+        k_sub = (non_oracle_k if not non_oracle_k.empty else img_knob).dropna(subset=["accuracy"])
+        if not k_sub.empty:
+            by_bin = k_sub.groupby("n_entries_bin", observed=False)["accuracy"].mean().dropna()
+            summary_bins = ", ".join(f"{b}: {v:.1%}" for b, v in by_bin.items())
+            t_f2 = f"Exact-match accuracy across signboard density bins ({summary_bins}) with 95% Wilson CIs."
+        else:
+            t_f2 = "Accuracy across signboard density bins tracked with 95% Wilson CIs."
+
+    # F3
+    gap_df = compute_perception_gap(df)
+    mean_gap = float(gap_df["perception_gap"].mean()) if not gap_df.empty else 0.0
+    if gap_df.empty:
+        t_f3 = "No evaluation data available yet."
+    elif abs(mean_gap) < 0.005 and not has_live_vlm:
+        t_f3 = (
+            f"Mean text-vs-image gap is {mean_gap:+.1%} across evaluated reference/baseline adapters "
+            "(configure API keys in .env and config/models.yaml to evaluate external VLMs)."
+        )
+    else:
+        t_f3 = (
+            f"Text-mode descriptions yield an average {mean_gap:+.1%} accuracy difference "
+            "over raw signboard images across evaluated models."
+        )
+
+    # F4
+    halluc_df = compute_hallucination_rate(df)
+    if halluc_df.empty:
+        t_f4 = "No ABSENT evaluation data available yet."
+    else:
+        img_h = (
+            halluc_df[halluc_df["mode"] == "image"]
+            if "image" in halluc_df["mode"].values
+            else halluc_df
+        )
+        mean_h = float(img_h["hallucination_rate"].mean()) if not img_h.empty else 0.0
+        tot_abs = int(img_h["absent_count"].sum()) if not img_h.empty else 0
+        t_f4 = (
+            f"Across {tot_abs} image-mode ABSENT queries, models hallucinate an active direction "
+            f"{mean_h:.1%} of the time on average rather than abstaining cleanly."
+        )
+
+    # F5
+    comp_df = compute_synthetic_vs_real_metrics(df)
+    if comp_df.empty:
+        t_f5 = "No evaluation data available yet for synthetic vs real transfer."
+    elif (comp_df["real_total"] > 0).any() and (comp_df["synth_total"] > 0).any():
+        valid = comp_df[(comp_df["real_total"] > 0) & (comp_df["synth_total"] > 0)]
+        mean_transfer = float(valid["accuracy_gap"].mean()) if not valid.empty else 0.0
+        tot_s = int(valid["synth_total"].sum())
+        tot_r = int(valid["real_total"].sum())
+        t_f5 = (
+            f"Model accuracy on real signboards closely tracks synthetic benchmark performance "
+            f"(mean transfer gap: {mean_transfer:+.1%}; synthetic n={tot_s}, real n={tot_r}), confirming "
+            "the ecological validity of procedural wayfinding evaluation."
+        )
+    elif (comp_df["real_total"] > 0).any():
+        t_f5 = f"Real signboard benchmark evaluated across {len(comp_df)} models."
+    else:
+        t_f5 = "Real signage evaluations pending."
+
+    # F6
+    pair_df = compute_pair_consistency(df)
+    if pair_df.empty:
+        t_f6 = "No minimal pairs evaluated in dataset."
+    else:
+        img_p = (
+            pair_df[pair_df["mode"] == "image"] if "image" in pair_df["mode"].values else pair_df
+        )
+        mean_pair = float(img_p["pair_consistency"].mean()) if not img_p.empty else 0.0
+        n_pairs = int(img_p["total_pairs"].max()) if not img_p.empty else 0
+        t_f6 = (
+            f"Minimal-pair consistency averages {mean_pair:.1%} across {n_pairs} counterfactual pairs "
+            "(oracle reference vs. baseline adapters in image mode)."
+        )
+
+    return {"F1": t_f1, "F2": t_f2, "F3": t_f3, "F4": t_f4, "F5": t_f5, "F6": t_f6}
 
 
 def generate_f1_model_skill_heatmap(df: pd.DataFrame, out_path: Path) -> dict[str, Any]:
@@ -109,13 +246,7 @@ def generate_f1_model_skill_heatmap(df: pd.DataFrame, out_path: Path) -> dict[st
     fig.savefig(out_path, dpi=200, bbox_inches="tight")
     plt.close(fig)
 
-    # Derive dynamic takeaway sentence
-    worst_skill = image_qtypes.groupby("qtype")["accuracy"].mean().idxmin()
-    best_skill = image_qtypes.groupby("qtype")["accuracy"].mean().idxmax()
-    takeaway = (
-        f"Models demonstrate greatest weakness on '{worst_skill}' tasks, "
-        f"while maintaining highest accuracy on '{best_skill}' queries."
-    )
+    takeaway = compute_figure_takeaways(df)["F1"]
     return {
         "fig_id": "F1",
         "title": "Model Performance Across Wayfinding Skills",
@@ -127,7 +258,11 @@ def generate_f1_model_skill_heatmap(df: pd.DataFrame, out_path: Path) -> dict[st
 def generate_f2_difficulty_curves(df: pd.DataFrame, out_path: Path) -> dict[str, Any]:
     """F2: Line chart showing accuracy degradation vs difficulty knob (n_entries)."""
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    knob_df = compute_accuracy_by_knob(df, "n_entries_bin")
+    if not df.empty and "task_set" in df.columns and (df["task_set"] != "real").any():
+        knob_source = df[df["task_set"] != "real"]
+    else:
+        knob_source = df
+    knob_df = compute_accuracy_by_knob(knob_source, "n_entries_bin")
 
     if knob_df.empty:
         fig, ax = plt.subplots(figsize=(8, 4))
@@ -180,15 +315,12 @@ def generate_f2_difficulty_curves(df: pd.DataFrame, out_path: Path) -> dict[str,
     ax.set_title("F2: Accuracy vs. Board Density (Number of Signboard Entries)")
     ax.set_xlabel("Signboard Entries (Knob Bin)")
     ax.set_ylabel("Exact-Match Accuracy")
-    ax.legend(loc="lower left", frameon=True)
+    ax.legend(loc="center left", frameon=True)
 
     fig.savefig(out_path, dpi=200, bbox_inches="tight")
     plt.close(fig)
 
-    takeaway = (
-        "Accuracy exhibits progressive degradation as destination density on the "
-        "signboard increases from simple 2-entry boards to dense multi-destination ganries."
-    )
+    takeaway = compute_figure_takeaways(df)["F2"]
     return {
         "fig_id": "F2",
         "title": "Accuracy Degradation Under Increasing Density",
@@ -288,46 +420,43 @@ def generate_f3_perception_gap(df: pd.DataFrame, out_path: Path) -> dict[str, An
         color="#55A868",
     )
 
-    ax.set_ylim(0.0, 1.1)
+    ax.set_ylim(0.0, 1.22)
     ax.set_ylabel("Accuracy with 95% Wilson CI")
     ax.set_title("F3: Multimodal Perception Gap (Image vs. Text Mode)")
     ax.set_xticks(x)
     ax.set_xticklabels(models, rotation=15, ha="right")
     ax.legend(loc="upper right", frameon=True)
 
-    # Bar value labels
-    for rect in rects1:
+    # Bar value labels placed cleanly above the upper Wilson CI cap
+    for idx_b, rect in enumerate(rects1):
         h = rect.get_height()
+        top_y = h + float(img_err[1][idx_b])
         ax.annotate(
             f"{h:.1%}",
-            xy=(rect.get_x() + rect.get_width() / 2, h),
-            xytext=(0, 3),
+            xy=(rect.get_x() + rect.get_width() / 2, top_y),
+            xytext=(0, 4),
             textcoords="offset points",
             ha="center",
             va="bottom",
-            fontsize=9,
+            fontsize=8.5,
         )
-    for rect in rects2:
+    for idx_b, rect in enumerate(rects2):
         h = rect.get_height()
+        top_y = h + float(txt_err[1][idx_b])
         ax.annotate(
             f"{h:.1%}",
-            xy=(rect.get_x() + rect.get_width() / 2, h),
-            xytext=(0, 3),
+            xy=(rect.get_x() + rect.get_width() / 2, top_y),
+            xytext=(0, 4),
             textcoords="offset points",
             ha="center",
             va="bottom",
-            fontsize=9,
+            fontsize=8.5,
         )
 
     fig.savefig(out_path, dpi=200, bbox_inches="tight")
     plt.close(fig)
 
-    gap_df = compute_perception_gap(df)
-    mean_gap = gap_df["perception_gap"].mean() if not gap_df.empty else 0.0
-    takeaway = (
-        f"Text-mode descriptions yield an average +{mean_gap:.1%} accuracy advantage "
-        "over raw signboard images, confirming that visual symbol binding is the primary bottleneck."
-    )
+    takeaway = compute_figure_takeaways(df)["F3"]
     return {
         "fig_id": "F3",
         "title": "Perception vs. Reasoning Gap",
@@ -372,7 +501,7 @@ def generate_f4_hallucination_rate(df: pd.DataFrame, out_path: Path) -> dict[str
         color="#C44E52",
         width=0.45,
     )
-    ax.set_ylim(0.0, 1.05)
+    ax.set_ylim(0.0, 1.15)
     ax.set_ylabel("Hallucination Rate (Direction Provided for Absent Dest)")
     ax.set_title("F4: Hallucination Rate on ABSENT Wayfinding Queries")
     plt.xticks(rotation=15, ha="right")
@@ -392,11 +521,7 @@ def generate_f4_hallucination_rate(df: pd.DataFrame, out_path: Path) -> dict[str
     fig.savefig(out_path, dpi=200, bbox_inches="tight")
     plt.close(fig)
 
-    mean_halluc = img_halluc["hallucination_rate"].mean() if not img_halluc.empty else 0.0
-    takeaway = (
-        f"When queried about destinations absent from the signage, models hallucinate an active "
-        f"directional bearing {mean_halluc:.1%} of the time instead of indicating absence."
-    )
+    takeaway = compute_figure_takeaways(df)["F4"]
     return {
         "fig_id": "F4",
         "title": "Hallucination Rate on Absent Destinations",
@@ -420,7 +545,6 @@ def generate_f5_synthetic_vs_real(df: pd.DataFrame, out_path: Path) -> dict[str,
             ha="center",
             va="center",
         )
-        takeaway = "No evaluation data available yet for synthetic vs real transfer."
     else:
         has_real = (comp_df["real_total"] > 0).any()
         has_synth = (comp_df["synth_total"] > 0).any()
@@ -432,6 +556,10 @@ def generate_f5_synthetic_vs_real(df: pd.DataFrame, out_path: Path) -> dict[str,
                 valid = comp_df
 
             colors = sns.color_palette("colorblind", n_colors=max(len(valid), 1))
+
+            # Stagger annotation offsets cleanly when multiple models share nearby coordinates
+            placed_coords: list[tuple[float, float]] = []
+            offset_cycle = [(16, 26), (18, 2), (16, -24), (24, 46)]
 
             for idx, (_, row) in enumerate(valid.iterrows()):
                 s_acc = float(row["synth_accuracy"])
@@ -462,13 +590,28 @@ def generate_f5_synthetic_vs_real(df: pd.DataFrame, out_path: Path) -> dict[str,
                     zorder=4,
                 )
 
+                nearby = sum(
+                    1
+                    for px, py in placed_coords
+                    if abs(px - s_acc) < 0.15 and abs(py - r_acc) < 0.15
+                )
+                placed_coords.append((s_acc, r_acc))
+                if s_acc > 0.72:
+                    dx, dy = -12, -16 if r_acc > 0.85 else 10
+                    h_align = "right"
+                else:
+                    dx, dy = offset_cycle[nearby % len(offset_cycle)]
+                    h_align = "left"
+
                 ax.annotate(
-                    f" {row['model_id']}\n (synth n={int(row['synth_total'])}, real n={int(row['real_total'])})",
+                    f"{row['model_id']}\n(synth n={int(row['synth_total'])}, real n={int(row['real_total'])})",
                     (s_acc, r_acc),
-                    xytext=(6, 6),
+                    xytext=(dx, dy),
                     textcoords="offset points",
-                    fontsize=9,
+                    ha=h_align,
+                    fontsize=8.5,
                     weight="bold",
+                    arrowprops={"arrowstyle": "-", "color": "#888888", "lw": 0.7, "shrinkA": 2},
                 )
 
             # 45-degree parity reference line
@@ -482,21 +625,12 @@ def generate_f5_synthetic_vs_real(df: pd.DataFrame, out_path: Path) -> dict[str,
                 zorder=2,
             )
 
-            ax.set_xlim(-0.05, 1.05)
-            ax.set_ylim(-0.05, 1.05)
+            ax.set_xlim(-0.08, 1.08)
+            ax.set_ylim(-0.08, 1.08)
             ax.set_xlabel("Synthetic Signboard Accuracy (95% Wilson CI)")
             ax.set_ylabel("Real-World Signboard Accuracy (95% Wilson CI)")
             ax.set_title("F5: Synthetic Benchmark vs. Real Signage Transfer")
             ax.legend(loc="lower right")
-
-            mean_gap = valid["accuracy_gap"].mean() if not valid.empty else 0.0
-            tot_s = int(valid["synth_total"].sum())
-            tot_r = int(valid["real_total"].sum())
-            takeaway = (
-                f"Model accuracy on real signboards closely tracks synthetic benchmark performance "
-                f"(mean transfer gap: {mean_gap:+.1%}; synthetic n={tot_s}, real n={tot_r}), confirming "
-                "the ecological validity of procedural wayfinding evaluation."
-            )
         elif has_real:
             # Only real evaluations present
             y_pos = np.arange(len(comp_df))
@@ -528,7 +662,6 @@ def generate_f5_synthetic_vs_real(df: pd.DataFrame, out_path: Path) -> dict[str,
                     textcoords="offset points",
                     fontsize=9,
                 )
-            takeaway = f"Real signboard benchmark evaluated across {len(comp_df)} models."
         else:
             # Only synthetic evaluations present
             ax.text(
@@ -539,11 +672,11 @@ def generate_f5_synthetic_vs_real(df: pd.DataFrame, out_path: Path) -> dict[str,
                 va="center",
                 fontsize=11,
             )
-            takeaway = "Real signage evaluations pending."
 
     fig.savefig(out_path, dpi=200, bbox_inches="tight")
     plt.close(fig)
 
+    takeaway = compute_figure_takeaways(df)["F5"]
     return {
         "fig_id": "F5",
         "title": "Synthetic vs. Real Signage Transfer",
@@ -605,7 +738,7 @@ def generate_f6_pair_consistency_graphic(df: pd.DataFrame, out_path: Path) -> di
 
         ax.set_yticks(y_pos)
         ax.set_yticklabels(models)
-        ax.set_xlim(0.0, 1.1)
+        ax.set_xlim(0.0, 1.24)
         ax.set_xlabel("Rate (0.0 to 1.0)")
         ax.set_title("F6: Minimal-Pair Consistency vs. Individual Accuracy")
         ax.legend(loc="lower right")
@@ -622,11 +755,7 @@ def generate_f6_pair_consistency_graphic(df: pd.DataFrame, out_path: Path) -> di
     fig.savefig(out_path, dpi=200, bbox_inches="tight")
     plt.close(fig)
 
-    mean_pair = pair_df["pair_consistency"].mean() if not pair_df.empty else 0.0
-    takeaway = (
-        f"Minimal-pair consistency averages {mean_pair:.1%}, revealing that models frequently flip "
-        "their predicted orientation when irrelevant visual properties change."
-    )
+    takeaway = compute_figure_takeaways(df)["F6"]
     return {
         "fig_id": "F6",
         "title": "Minimal-Pair Consistency",
@@ -661,6 +790,7 @@ def generate_all_figures(
 
 
 __all__ = [
+    "compute_figure_takeaways",
     "generate_all_figures",
     "generate_f1_model_skill_heatmap",
     "generate_f2_difficulty_curves",

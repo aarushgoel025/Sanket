@@ -1,0 +1,145 @@
+{
+  "scene_id": "scene_hospital_j_north_wing_binding_17698",
+  "venue_id": "hospital",
+  "junction_id": "j_north_wing",
+  "heading": 135,
+  "entries": [
+    {
+      "dest_id": "d_emergency",
+      "label": {
+        "en": "Emergency",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 90,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_opd",
+      "label": {
+        "en": "OPD",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 90,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_lab",
+      "label": {
+        "en": "Pathology Lab",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_canteen",
+      "label": {
+        "en": "Canteen",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 0,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_reception",
+      "label": {
+        "en": "Reception",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 45,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_lift",
+      "label": {
+        "en": "Lift",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 0,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_radiology",
+      "label": {
+        "en": "Radiology",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 225,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "distractors": [
+    {
+      "id": "distractor_1",
+      "kind": "icon",
+      "content": "fire_extinguisher",
+      "position": [
+        0.48,
+        0.92
+      ]
+    },
+    {
+      "id": "distractor_2",
+      "kind": "text",
+      "content": "Do not lean against glass",
+      "position": [
+        0.72,
+        0.92
+      ]
+    },
+    {
+      "id": "distractor_3",
+      "kind": "number",
+      "content": "Terminal 2",
+      "position": [
+        0.22,
+        0.92
+      ]
+    },
+    {
+      "id": "distractor_4",
+      "kind": "icon",
+      "content": "fire_extinguisher",
+      "position": [
+        0.35,
+        0.92
+      ]
+    }
+  ],
+  "knobs": {
+    "n_entries": 7,
+    "scripts": [
+      "en"
+    ],
+    "perspective_deg": 14.98,
+    "blur": 1.77,
+    "noise": 0.0453,
+    "lighting": 0.23,
+    "clutter": 4,
+    "occlusion": 0.023,
+    "jpeg_quality": 90,
+    "template": "board_gantry"
+  },
+  "closed_edges": []
+}

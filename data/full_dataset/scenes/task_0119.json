@@ -1,0 +1,62 @@
+{
+  "scene_id": "scene_hospital_j_corridor_west_absent_15214",
+  "venue_id": "hospital",
+  "junction_id": "j_corridor_west",
+  "heading": 315,
+  "entries": [
+    {
+      "dest_id": "d_reception",
+      "label": {
+        "en": "Reception",
+        "hi": "स्वागत कक्ष",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 135,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_opd",
+      "label": {
+        "en": "OPD",
+        "hi": "बाह्य रोगी विभाग",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 0,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_lift",
+      "label": {
+        "en": "Lift",
+        "hi": "लिफ्ट",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 135,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "distractors": [],
+  "knobs": {
+    "n_entries": 3,
+    "scripts": [
+      "en",
+      "hi",
+      "regional"
+    ],
+    "perspective_deg": 2.95,
+    "blur": 1.11,
+    "noise": 0.0244,
+    "lighting": 0.4,
+    "clutter": 0,
+    "occlusion": 0.027,
+    "jpeg_quality": 82,
+    "template": "board_list"
+  },
+  "closed_edges": []
+}

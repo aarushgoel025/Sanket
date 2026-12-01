@@ -1,0 +1,66 @@
+{
+  "scene_id": "scene_hospital_j_corridor_west_closure_50378",
+  "venue_id": "hospital",
+  "junction_id": "j_corridor_west",
+  "heading": 135,
+  "entries": [
+    {
+      "dest_id": "d_canteen",
+      "label": {
+        "en": "Canteen",
+        "hi": "कैंटीन",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 315,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_reception",
+      "label": {
+        "en": "Reception",
+        "hi": "स्वागत कक्ष",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 315,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_radiology",
+      "label": {
+        "en": "Radiology",
+        "hi": "रेडियोलॉजी",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 270,
+      "status": "closed",
+      "source": "permanent"
+    }
+  ],
+  "distractors": [],
+  "knobs": {
+    "n_entries": 3,
+    "scripts": [
+      "en",
+      "hi"
+    ],
+    "perspective_deg": 8.86,
+    "blur": 1.33,
+    "noise": 0.0452,
+    "lighting": 0.37,
+    "clutter": 0,
+    "occlusion": 0.1,
+    "jpeg_quality": 77,
+    "template": "board_list"
+  },
+  "closed_edges": [
+    [
+      "j_north_wing",
+      "d_radiology"
+    ]
+  ]
+}

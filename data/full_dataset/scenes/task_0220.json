@@ -1,0 +1,72 @@
+{
+  "scene_id": "scene_railway_station_j_concourse_egocentric_55425",
+  "venue_id": "railway_station",
+  "junction_id": "j_concourse",
+  "heading": 90,
+  "entries": [
+    {
+      "dest_id": "d_exit",
+      "label": {
+        "en": "Main Exit",
+        "hi": "निकास",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 0,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_p4",
+      "label": {
+        "en": "Platform 4",
+        "hi": "प्लेटफ़ॉर्म 4",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 270,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_p2",
+      "label": {
+        "en": "Platform 2",
+        "hi": "प्लेटफ़ॉर्म 2",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 270,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "distractors": [
+    {
+      "id": "distractor_1",
+      "kind": "number",
+      "content": "Zone 4B",
+      "position": [
+        0.84,
+        0.92
+      ]
+    }
+  ],
+  "knobs": {
+    "n_entries": 3,
+    "scripts": [
+      "en",
+      "hi",
+      "regional"
+    ],
+    "perspective_deg": 4.78,
+    "blur": 1.44,
+    "noise": 0.0283,
+    "lighting": 0.19,
+    "clutter": 1,
+    "occlusion": 0.099,
+    "jpeg_quality": 81,
+    "template": "board_gantry"
+  },
+  "closed_edges": []
+}

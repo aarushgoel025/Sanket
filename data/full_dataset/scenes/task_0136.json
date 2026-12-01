@@ -1,0 +1,86 @@
+{
+  "scene_id": "scene_railway_station_j_platform_end_egocentric_45134",
+  "venue_id": "railway_station",
+  "junction_id": "j_platform_end",
+  "heading": 270,
+  "entries": [
+    {
+      "dest_id": "d_lift",
+      "label": {
+        "en": "Lift",
+        "hi": "लिफ्ट",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 270,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_p2",
+      "label": {
+        "en": "Platform 2",
+        "hi": "प्लेटफ़ॉर्म 2",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 0,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "distractors": [
+    {
+      "id": "distractor_1",
+      "kind": "ad",
+      "content": "City Health Checkup - 20% Off",
+      "position": [
+        0.94,
+        0.92
+      ]
+    },
+    {
+      "id": "distractor_2",
+      "kind": "icon",
+      "content": "dustbin",
+      "position": [
+        0.1,
+        0.92
+      ]
+    },
+    {
+      "id": "distractor_3",
+      "kind": "icon",
+      "content": "fire_extinguisher",
+      "position": [
+        0.22,
+        0.92
+      ]
+    },
+    {
+      "id": "distractor_4",
+      "kind": "icon",
+      "content": "dustbin",
+      "position": [
+        0.72,
+        0.92
+      ]
+    }
+  ],
+  "knobs": {
+    "n_entries": 2,
+    "scripts": [
+      "en",
+      "hi"
+    ],
+    "perspective_deg": 17.94,
+    "blur": 0.71,
+    "noise": 0.0157,
+    "lighting": 0.03,
+    "clutter": 4,
+    "occlusion": 0.123,
+    "jpeg_quality": 76,
+    "template": "board_gantry"
+  },
+  "closed_edges": []
+}

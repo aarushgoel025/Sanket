@@ -353,3 +353,34 @@ def test_cli_build_command() -> None:
         assert (out_dir / "tasks.jsonl").exists()
         assert (out_dir / "rejected.jsonl").exists()
         assert (out_dir / "build_stats.json").exists()
+
+
+def test_pipeline_orthogonal_venues_and_no_orphan_images() -> None:
+    """Verify every question type spans both venues and no orphan PNGs remain on disk."""
+    with tempfile.TemporaryDirectory() as tmpdir:
+        out_dir = Path(tmpdir)
+        build_dataset(out_dir=out_dir, n_keep=12, total_tasks=24, master_seed=777)
+
+        tasks = [
+            Task.model_validate_json(line)
+            for line in (out_dir / "tasks.jsonl").read_text(encoding="utf-8").splitlines()
+            if line.strip()
+        ]
+        assert len(tasks) >= 12
+
+        venues_by_qtype: dict[str, set[str]] = defaultdict(set)
+        expected_images: set[str] = set()
+        for t in tasks:
+            expected_images.add(f"{t.task_id}.png")
+            scene_data = json.loads(
+                (out_dir / "scenes" / f"{t.task_id}.json").read_text(encoding="utf-8")
+            )
+            venues_by_qtype[t.qtype].add(scene_data["venue_id"])
+
+        for qtype in ("DIRECT", "BINDING", "CLOSURE", "OVERRIDE", "EGOCENTRIC", "ABSENT"):
+            assert venues_by_qtype[qtype] == {"railway_station", "hospital"}, (
+                f"Expected both venues for {qtype}, got {venues_by_qtype[qtype]}"
+            )
+
+        actual_images = {p.name for p in (out_dir / "images").glob("*.png")}
+        assert actual_images == expected_images

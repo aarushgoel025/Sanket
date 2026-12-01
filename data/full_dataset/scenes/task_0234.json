@@ -1,0 +1,67 @@
+{
+  "scene_id": "scene_hospital_j_north_wing_direct_61950",
+  "venue_id": "hospital",
+  "junction_id": "j_north_wing",
+  "heading": 0,
+  "entries": [
+    {
+      "dest_id": "d_reception",
+      "label": {
+        "en": "Reception",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_canteen",
+      "label": {
+        "en": "Canteen",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 135,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "distractors": [
+    {
+      "id": "distractor_1",
+      "kind": "text",
+      "content": "Luggage inspection mandatory",
+      "position": [
+        0.56,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_2",
+      "kind": "icon",
+      "content": "drinking_water",
+      "position": [
+        0.2,
+        0.04
+      ]
+    }
+  ],
+  "knobs": {
+    "n_entries": 2,
+    "scripts": [
+      "en"
+    ],
+    "perspective_deg": 10.75,
+    "blur": 0.34,
+    "noise": 0.058,
+    "lighting": 0.04,
+    "clutter": 2,
+    "occlusion": 0.085,
+    "jpeg_quality": 91,
+    "template": "board_list"
+  },
+  "closed_edges": []
+}

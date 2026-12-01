@@ -1,0 +1,16 @@
+{"details": "perceptual_near_duplicate: phash distance 4 <= 4 to task 'task_0045'", "qtype": "OVERRIDE", "reason": "duplicate", "seed": 1194879358, "task_id": "task_0051"}
+{"details": "perceptual_near_duplicate: phash distance 4 <= 4 to task 'task_0039'", "qtype": "OVERRIDE", "reason": "duplicate", "seed": 3946636076, "task_id": "task_0069"}
+{"details": "perceptual_near_duplicate: phash distance 4 <= 4 to task 'task_0085'", "qtype": "EGOCENTRIC", "reason": "duplicate", "seed": 2874557399, "task_id": "task_0094"}
+{"details": "perceptual_near_duplicate: phash distance 4 <= 4 to task 'task_0039'", "qtype": "OVERRIDE", "reason": "duplicate", "seed": 1776785334, "task_id": "task_0165"}
+{"details": "perceptual_near_duplicate: phash distance 2 <= 4 to task 'task_0009'", "qtype": "OVERRIDE", "reason": "duplicate", "seed": 269858928, "task_id": "task_0171"}
+{"details": "perceptual_near_duplicate: phash distance 4 <= 4 to task 'task_0187'", "qtype": "BINDING", "reason": "duplicate", "seed": 307317454, "task_id": "task_0199"}
+{"details": "perceptual_near_duplicate: phash distance 4 <= 4 to task 'task_0128'", "qtype": "DIRECT", "reason": "duplicate", "seed": 2851925922, "task_id": "task_0216"}
+{"details": "perceptual_near_duplicate: phash distance 4 <= 4 to task 'task_0136'", "qtype": "EGOCENTRIC", "reason": "duplicate", "seed": 329777543, "task_id": "task_0262"}
+{"details": "perceptual_near_duplicate: phash distance 4 <= 4 to task 'task_0231'", "qtype": "OVERRIDE", "reason": "duplicate", "seed": 3205784535, "task_id": "task_0291"}
+{"details": "perceptual_near_duplicate: phash distance 4 <= 4 to task 'task_0075'", "qtype": "OVERRIDE", "reason": "duplicate", "seed": 1052764125, "task_id": "task_0321"}
+{"details": "perceptual_near_duplicate: phash distance 2 <= 4 to task 'task_0016'", "qtype": "EGOCENTRIC", "reason": "duplicate", "seed": 1143427181, "task_id": "task_0352"}
+{"details": "perceptual_near_duplicate: phash distance 4 <= 4 to task 'task_0233'", "qtype": "BINDING", "reason": "duplicate", "seed": 1035740113, "task_id": "task_0409"}
+{"details": "perceptual_near_duplicate: phash distance 2 <= 4 to task 'task_0260'", "qtype": "EGOCENTRIC", "reason": "duplicate", "seed": 1372716971, "task_id": "task_0418"}
+{"details": "perceptual_near_duplicate: phash distance 4 <= 4 to task 'task_0231'", "qtype": "OVERRIDE", "reason": "duplicate", "seed": 1546180163, "task_id": "task_0423"}
+{"details": "perceptual_near_duplicate: phash distance 4 <= 4 to task 'task_0231'", "qtype": "OVERRIDE", "reason": "duplicate", "seed": 2452287886, "task_id": "task_0447"}
+{"details": "perceptual_near_duplicate: phash distance 4 <= 4 to task 'task_0275'", "qtype": "BINDING", "reason": "duplicate", "seed": 3094138267, "task_id": "task_0451"}

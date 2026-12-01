@@ -1,0 +1,66 @@
+{
+  "scene_id": "scene_hospital_j_corridor_east_closure_90978",
+  "venue_id": "hospital",
+  "junction_id": "j_corridor_east",
+  "heading": 180,
+  "entries": [
+    {
+      "dest_id": "d_pharmacy",
+      "label": {
+        "en": "Pharmacy",
+        "hi": "दवाखाना",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 90,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_exit",
+      "label": {
+        "en": "Main Exit",
+        "hi": "निकास",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 90,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_reception",
+      "label": {
+        "en": "Reception",
+        "hi": "स्वागत कक्ष",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 90,
+      "status": "closed",
+      "source": "permanent"
+    }
+  ],
+  "distractors": [],
+  "knobs": {
+    "n_entries": 3,
+    "scripts": [
+      "en",
+      "hi"
+    ],
+    "perspective_deg": 6.83,
+    "blur": 2.02,
+    "noise": 0.0597,
+    "lighting": 0.36,
+    "clutter": 0,
+    "occlusion": 0.048,
+    "jpeg_quality": 64,
+    "template": "board_list"
+  },
+  "closed_edges": [
+    [
+      "j_atrium",
+      "d_reception"
+    ]
+  ]
+}

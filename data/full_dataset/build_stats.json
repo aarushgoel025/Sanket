@@ -1,11 +1,17 @@
 {
-  "total_generated": 30,
-  "total_kept": 24,
-  "total_rejected": 6,
-  "rejection_reasons": {
-    "ambiguous_route": 2,
-    "duplicate": 2,
-    "blind_test_fail": 1,
-    "imbalanced": 1
-  }
+  "master_seed": 1234,
+  "pairs_built": 72,
+  "per_type_counts": {
+    "ABSENT": 40,
+    "BINDING": 72,
+    "CLOSURE": 40,
+    "DIRECT": 80,
+    "EGOCENTRIC": 40,
+    "OVERRIDE": 40
+  },
+  "rejected_by_reason": {
+    "duplicate": 16
+  },
+  "total_generated": 480,
+  "total_kept": 312
 }

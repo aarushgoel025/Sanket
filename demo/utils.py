@@ -53,12 +53,15 @@ def get_venue_map() -> dict[str, Venue]:
 
 
 def load_tasks(tasks_path: Path | str | None = None) -> list[Task]:
-    """Load benchmark tasks from JSONL file with fallbacks."""
+    """Load benchmark tasks from JSONL file with fallbacks.
+
+    Prefers the scaled full dataset when available, falling back to committed samples.
+    """
     if tasks_path is None or not Path(tasks_path).exists():
-        if SAMPLE_TASKS_FILE.exists():
-            tasks_path = SAMPLE_TASKS_FILE
-        elif FULL_TASKS_FILE.exists():
+        if FULL_TASKS_FILE.exists() and FULL_TASKS_FILE.stat().st_size > 0:
             tasks_path = FULL_TASKS_FILE
+        elif SAMPLE_TASKS_FILE.exists():
+            tasks_path = SAMPLE_TASKS_FILE
         else:
             return []
 

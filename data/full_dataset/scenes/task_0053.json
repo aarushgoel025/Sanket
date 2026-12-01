@@ -1,0 +1,60 @@
+{
+  "scene_id": "scene_railway_station_j_exit_hall_absent_76047",
+  "venue_id": "railway_station",
+  "junction_id": "j_exit_hall",
+  "heading": 135,
+  "entries": [
+    {
+      "dest_id": "d_p6",
+      "label": {
+        "en": "Platform 6",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 225,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_p3",
+      "label": {
+        "en": "Platform 3",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 135,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_waiting",
+      "label": {
+        "en": "Waiting Hall",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 135,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "distractors": [],
+  "knobs": {
+    "n_entries": 3,
+    "scripts": [
+      "en"
+    ],
+    "perspective_deg": 4.41,
+    "blur": 1.73,
+    "noise": 0.057,
+    "lighting": 0.16,
+    "clutter": 0,
+    "occlusion": 0.062,
+    "jpeg_quality": 82,
+    "template": "board_list"
+  },
+  "closed_edges": []
+}

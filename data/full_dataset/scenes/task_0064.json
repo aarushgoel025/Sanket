@@ -1,0 +1,76 @@
+{
+  "scene_id": "scene_railway_station_j_exit_hall_egocentric_13877",
+  "venue_id": "railway_station",
+  "junction_id": "j_exit_hall",
+  "heading": 45,
+  "entries": [
+    {
+      "dest_id": "d_p1",
+      "label": {
+        "en": "Platform 1",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 225,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_exit",
+      "label": {
+        "en": "Main Exit",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 90,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "distractors": [
+    {
+      "id": "distractor_1",
+      "kind": "text",
+      "content": "Silence zone",
+      "position": [
+        0.92,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_2",
+      "kind": "icon",
+      "content": "escalator",
+      "position": [
+        0.2,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_3",
+      "kind": "text",
+      "content": "Do not lean against glass",
+      "position": [
+        0.56,
+        0.04
+      ]
+    }
+  ],
+  "knobs": {
+    "n_entries": 2,
+    "scripts": [
+      "en"
+    ],
+    "perspective_deg": 11.85,
+    "blur": 1.5,
+    "noise": 0.0304,
+    "lighting": 0.29,
+    "clutter": 3,
+    "occlusion": 0.095,
+    "jpeg_quality": 80,
+    "template": "board_list"
+  },
+  "closed_edges": []
+}

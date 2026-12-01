@@ -1,7 +1,7 @@
 # Feature Request: Add Directional Octant Bearing Parameter Type (`BEARING`)
 
 ## Problem Context
-CLI tools used in robotics, navigation, directional signage synthesis, and spatial wayfinding often require accepting orientation bearings and directional heading parameters from users (e.g., `--heading AHEAD`, `--bearing 135`, `--turn BACK_RIGHT`).
+CLI tools used in robotics, navigation, directional signage synthesis, and spatial wayfinding benchmarks (such as **Sanket**, where CLI evaluation commands filter benchmark runs via `--direction AHEAD_RIGHT` or `--direction 45`) often require accepting orientation bearings and directional heading parameters from users (e.g., `--heading AHEAD`, `--bearing 135`, `--turn BACK_RIGHT`).
 
 Currently, developers must manually construct custom `click.Choice` types and validate degree conversions separately, which lacks support for dual input formats (integer degree multiples of 45° vs. canonical octant alias strings) and leads to inconsistent error reporting.
 

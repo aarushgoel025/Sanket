@@ -75,12 +75,12 @@ def test_strip_exif_directory(tmp_path: Path):
 
 
 def test_sample_real_tasks_integrity():
-    """Verify the 5 committed sample real tasks pass check_real_tasks_file cleanly."""
+    """Verify committed real-world signboard tasks pass check_real_tasks_file cleanly."""
     real_tasks_file = Path("data/real_photos/real_tasks.jsonl")
     assert real_tasks_file.exists(), "data/real_photos/real_tasks.jsonl must exist"
 
     tasks = check_real_tasks_file(real_tasks_file)
-    assert len(tasks) == 5
+    assert len(tasks) >= 15
 
     for t in tasks:
         assert t.task_id.startswith("R")
@@ -146,6 +146,11 @@ def test_evaluate_runner_real_set(tmp_path: Path):
     real_tasks_file = Path("data/real_photos/real_tasks.jsonl")
     results_file = tmp_path / "test_real_results.jsonl"
 
+    tasks = check_real_tasks_file(real_tasks_file)
+    n_tasks = len(tasks)
+    expected_ahead_ids = {t.task_id for t in tasks if t.gold == "AHEAD"}
+    assert len(expected_ahead_ids) >= 1
+
     oracle = OracleAdapter()
     always = AlwaysAdapter(option="AHEAD")
 
@@ -158,21 +163,20 @@ def test_evaluate_runner_real_set(tmp_path: Path):
         task_set="real",
     )
 
-    assert len(results) == 10  # 5 tasks x 2 models x 1 mode (image only)
+    assert len(results) == n_tasks * 2  # n_tasks x 2 models x 1 mode (image only)
     assert all(r.mode == "image" for r in results)
     assert all(r.task_set == "real" for r in results)
 
     # Oracle must have 100% accuracy on real tasks
     oracle_res = [r for r in results if r.model_id == "oracle"]
-    assert len(oracle_res) == 5
+    assert len(oracle_res) == n_tasks
     assert all(r.correct for r in oracle_res)
 
-    # AlwaysAdapter('AHEAD') should match exactly tasks where gold is AHEAD (R002)
+    # AlwaysAdapter('AHEAD') should match exactly tasks where gold is AHEAD
     always_res = [r for r in results if r.model_id == "always_ahead"]
-    assert len(always_res) == 5
-    ahead_tasks = [r for r in always_res if r.correct]
-    assert len(ahead_tasks) == 1
-    assert ahead_tasks[0].task_id == "R002"
+    assert len(always_res) == n_tasks
+    ahead_tasks = {r.task_id for r in always_res if r.correct}
+    assert ahead_tasks == expected_ahead_ids
 
 
 def test_compute_synthetic_vs_real_metrics_and_f5(tmp_path: Path):
@@ -310,4 +314,4 @@ def test_cli_eval_set_real(tmp_path: Path):
     assert "Running evaluation on" in result.stdout
     assert "set: real" in result.stdout
     assert "Figure F5 produced" in result.stdout
-    assert Path("reports/figures/F5_synthetic_vs_real.png").exists()
+    assert (tmp_path / "figures" / "F5_synthetic_vs_real.png").exists()

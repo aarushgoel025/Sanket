@@ -4,7 +4,7 @@
 > **Innodata AI Hackathon Official Submission Package**  
 > Complete evaluation artifacts, deliverables matrix, and execution guides are documented in **[`SUBMISSION.md`](SUBMISSION.md)**:
 > - **Track 1 (Automated Task Generation & Harbor Packaging):** Pinned containerized Harbor v0.25.x task package for `pallets/click` @ `2d3a933f04a9803cd58a7f72ad47826d13cf9f3d` under [`tasks/click-octant-bearing/`](tasks/click-octant-bearing/) (passes `harbor lint` with 0 findings).
-> - **Track 2 (Visual Problem & Multimodal Model Evaluation):** Ground truth by construction, 6 question categories, 285 passing unit tests, verification receipts, and live interactive demo on `http://localhost:8501`.
+> - **Track 2 (Visual Problem & Multimodal Model Evaluation):** Ground truth by construction across 312 verified synthetic tasks + 20 real-world signage photographs, 6 diagnostic question categories, 290 passing unit tests, verification receipts, and live interactive demo on `http://localhost:8501`.
 
 **A verified multimodal benchmark factory for wayfinding and directional signage.**  
 *(Sanket / संकेत is the Hindi word for "sign", "signal", or "indicator".)*
@@ -31,7 +31,7 @@ Follow these steps on a clean machine to go from checkout to running the interac
 ### 1. Clone & Setup
 
 ```bash
-git clone <your-repo-url> sanket
+git clone https://github.com/aarushgoel025/Sanket.git sanket
 cd sanket
 
 # Copy environment configuration
@@ -66,27 +66,33 @@ make build
 # Evaluate configured models in image and text modes (cached, resumable)
 make eval
 
+# Optional: slice evaluation by octant bearing (uses Click BEARING parameter type)
+python -m sanket.cli eval --direction AHEAD_RIGHT
+
 # Evaluate real-world signboard photo benchmark
 make eval-real
 
 # Generate validation and findings markdown reports and publication figures F1-F6
 make report
 
-# Launch the interactive Streamlit demo app on http://localhost:8501
+# Launch the primary React + FastAPI web application on http://localhost:8501
 make demo
+
+# Optional: launch legacy offline Streamlit viewer (`demo/app.py`)
+make demo-streamlit
 ```
 
 ---
 
 ## Docker Deployment
 
-The application is containerized with Python 3.11-slim, Playwright headless Chromium, and local open fonts:
+The application is containerized with Python 3.11-slim, Playwright headless Chromium, Node 20 compiled React UI, and local open fonts:
 
 ```bash
 # Build Docker image
 docker build -t sanket .
 
-# Run demo container (serves Streamlit on port 8501)
+# Run demo container (serves FastAPI + React UI on port 8501)
 docker run -p 8501:8501 sanket
 ```
 
@@ -182,40 +188,43 @@ Hand-labelled real photo tasks located in `data/real_photos/real_tasks.jsonl`:
 
 ## Validation Summary
 
-Generated via `make report` directly from verified benchmark dataset files (`data/full_dataset/tasks.jsonl` and `data/human_audit.csv`):
+Generated via `make report` directly from verified benchmark dataset files (`data/full_dataset/tasks.jsonl`, `data/human_audit.csv`, and `data/real_photos/real_tasks.jsonl`):
 
 | Verification Gate | Required Invariant | Measured Result | Pass Rate | Status |
 |---|---|:---:|:---:|:---:|
-| **Dual-Path Solver Agreement** | `solver_answer == independent_answer` | 24/24 | 100.0% | **PASSED** |
-| **DOM Render Fidelity** | Arrow angles & labels match DOM bounding box spec | 24/24 | 100.0% | **PASSED** |
-| **Target Evidence Visibility** | Occlusion $\le 10\%$, evidence within viewport | 24/24 | 100.0% | **PASSED** |
-| **Language Prior Rejection** | Zero-image guessing accuracy $\le 25\%$ | 24/25 | 96.0% | **PASSED** |
-| **Human Audit Concordance** | Manual spot-check audit across sample tasks | 23/23 | 100.0% | **PASSED** |
-| **Question Type Balance** | 6 question types evenly represented | 4 / type (16.7% each) | 100.0% | **PASSED** |
-| **Directional Option Balance** | Directional frequencies $\le 25\%$ ceiling | Invariant Maintained | 100.0% | **PASSED** |
-| **Real Image Privacy & Cleanliness** | EXIF metadata completely stripped | 0 Exif Chunks | 100.0% | **PASSED** |
+| **Dual-Path Solver Agreement** | `solver_answer == independent_answer` | 312/312 | 100.0% | **PASSED** |
+| **DOM Render Fidelity** | Arrow angles & labels match DOM bounding box spec | 312/312 | 100.0% | **PASSED** |
+| **Target Evidence Visibility** | Occlusion $\le 0.05$ on evidence; within viewport | 312/312 | 100.0% | **PASSED** |
+| **Language Prior Rejection** | Zero-image guessing accuracy $\le 25\%$ | 312/312 | 100.0% | **PASSED** |
+| **Dual-Reviewer Spot-Check Audit** | Team audit across sample tasks (`data/human_audit.csv`) | 23/23 | 100.0% | **PASSED** |
+| **Venue & Skill Distribution** | Orthogonal railway (`158`) + hospital (`154`) across 6 skills | 40–80 / type | 100.0% | **PASSED** |
+| **Directional Option Balance** | Canonical options $\le 25\%$ ceiling (`6.7%`–`12.8%`) | 10/10 balanced | 100.0% | **PASSED** |
+| **Real Image Privacy & Cleanliness** | 20 CC0/CC photos EXIF-stripped (`R001`–`R020`) | 0 EXIF chunks | 100.0% | **PASSED** |
 
 ---
 
 ## Findings Summary
 
-Empirical findings generated via `make report` from model benchmark evaluations (`reports/results.jsonl`):
+Empirical findings generated via `make report` from `reports/results.jsonl` (`2,576` total trials across `312` synthetic tasks × `image`/`text` + `20` real photos × `image`):
 
-### Overall Model Performance
+> [!NOTE]
+> The committed results cover the 4 deterministic reference/baseline adapters (`oracle`, `random`, `always_ahead`, `always_not_indicated`). To benchmark live external VLMs (`gemini_flash`, `or_vision`, `qwen_vl`), configure `model_id` in `config/models.yaml`, place API credentials in `.env` (see `.env.example`), and run `make eval && make eval-real && make report`.
 
-| Model | Image Mode Accuracy | 95% Wilson CI | Text Mode Accuracy | 95% Wilson CI | Perception Gap ($\Delta$) |
+### Overall Adapter & Baseline Performance (`reports/findings_report.md`)
+
+| Model / Adapter | Image Mode Accuracy | 95% Wilson CI | Text Mode Accuracy | 95% Wilson CI | ABSENT Hallucination (Image) |
 |---|:---:|:---:|:---:|:---:|:---:|
-| **Oracle** (Ground-Truth Sanity) | **100.0%** (34/34) | [89.8%, 100.0%] | **100.0%** (29/29) | [88.3%, 100.0%] | 0.0 pp |
-| **Gemini 1.5 Flash** | **33.3%** (8/24) | [18.0%, 53.3%] | **83.3%** (20/24) | [64.1%, 93.3%] | **+50.0 pp** |
-| **Random Baseline** | **12.5%** (3/24) | [4.3%, 31.0%] | **0.0%** (0/24) | [0.0%, 13.8%] | -12.5 pp |
-| **Always AHEAD** | **0.0%** (0/16) | [0.0%, 19.4%] | **0.0%** (0/16) | [0.0%, 19.4%] | 0.0 pp |
+| **Oracle** (Ground-Truth Reference) | **100.0%** (332/332) | [98.9%, 100.0%] | **100.0%** (312/312) | [98.8%, 100.0%] | **0.0%** (0/43) |
+| **Always NOT_INDICATED** | **13.0%** (43/332) | [9.8%, 17.0%] | **12.8%** (40/312) | [9.6%, 17.0%] | **0.0%** (0/43) |
+| **Random Baseline** | **10.2%** (34/332) | [7.4%, 14.0%] | **10.6%** (33/312) | [7.6%, 14.5%] | **72.1%** (31/43) |
+| **Always AHEAD** | **9.9%** (33/332) | [7.2%, 13.6%] | **9.6%** (30/312) | [6.8%, 13.4%] | **100.0%** (43/43) |
 
-### Key Empirical Takeaways
+### Key Takeaways From Verified Runs
 
-1. **Massive Perception Gap (+50.0 percentage points)**: On identical wayfinding scenarios, Gemini 1.5 Flash achieves 83.3% accuracy when fed structured scene text, but drops to 33.3% when reading the rendered image. The bottleneck is spatial visual perception (arrow-text binding, small rotation angles), not topological reasoning.
-2. **High Hallucination Rate on ABSENT Tasks (100.0%)**: When asked for unlisted destinations, Gemini 1.5 Flash hallucinated a directional heading on 4 out of 4 tasks (0% accuracy on ABSENT), rather than recognizing `NOT_INDICATED`.
-3. **Fragile Minimal-Pair Consistency (0.0%)**: Under single atomic visual counterfactuals (e.g. rotating one arrow 45° or adding a closure notice), Gemini 1.5 Flash got both pair halves correct 0.0% of the time (0/4 pairs), indicating fragile visual grounding.
-4. **Synthetic-to-Real Transfer**: The evaluation harness successfully evaluated real-world hand-labelled station photographs (`data/real_photos/`), with Oracle scoring 100.0% (5/5) across real signage.
+1. **Graph Reference Verification (`100.0%`)**: `oracle` achieves `332/332` exact match across all `312` synthetic tasks (`image` + `text`) and `20` real-world signboard photos, plus `72/72` (`100.0%`) minimal-pair consistency, confirming end-to-end parser, scorer, and reference integrity.
+2. **Hard Baselines Confirm No Majority-Class Shortcut**: Always guessing `AHEAD` achieves `9.9%` (`33/332`) and guessing uniformly at random achieves `10.2%` (`34/332`), matching theoretical chance across the 10-option contract and scoring `0.0%` (`0/72`) / `1.4%` (`1/72`) on counterfactual pairs.
+3. **Abstention vs. Directional Hallucination Trade-Off**: `always_ahead` hallucinates an active direction on `100.0%` (`43/43`) of image-mode `ABSENT` queries (`0.0%` on `CLOSURE`), while `always_not_indicated` achieves `0.0%` hallucination at `0.0%` accuracy on directional and closure tasks.
+4. **Synthetic-to-Real Distribution Alignment (`-0.8%` Mean Transfer Gap)**: Across the 4 evaluated adapters (`1,248` synthetic image trials at `33.3%` vs. `80` real image trials at `32.5%`), the real-photo suite mirrors synthetic option balance and difficulty (`32.5%` `oracle`/`always_*`/`random` aggregate vs. `33.3%` synthetic).
 
 ---
 
@@ -265,7 +274,7 @@ The reporting pipeline produces publication-quality charts saved to `reports/fig
    ```bash
    python -m sanket.cli eval --models my_vlm
    ```
-5. **View Results**: Regenerate reports (`make report`) or inspect interactively in the Streamlit demo (`make demo`).
+5. **View Results**: Regenerate reports (`make report`) or inspect interactively in the web app (`make demo`).
 
 ---
 
@@ -288,27 +297,31 @@ sanket/
 │   ├── real_photos/         # Hand-labelled real signboard photos (EXIF stripped)
 │   └── cache/               # SQLite evaluation response cache (gitignored)
 ├── demo/
-│   ├── app.py               # Streamlit demo: Generate, Ask Model, Reveal Proof
-│   └── pages/               # Multi-page findings (F1-F6) & minimal pairs
+│   ├── app.py               # Secondary offline Streamlit viewer
+│   └── pages/               # Streamlit multi-page findings & minimal pairs
+├── frontend/                # Primary React + TypeScript + Tailwind interactive web UI
 ├── reports/
 │   ├── validation_report.md # Dataset integrity and receipt verification report
 │   ├── findings_report.md   # Model benchmark findings and failure gallery
 │   └── figures/             # Output PNG charts (F1 to F6)
 ├── sanket/
 │   ├── analysis/            # Metrics, heatmaps, failure gallery, report compiler
+│   ├── api/                 # FastAPI backend server serving UI & endpoints
 │   ├── evaluate/            # Resumable runner, parser, scorer, prompts, adapters
 │   ├── generator/           # Scene builder, Jinja2/Playwright renderer, augmentations
 │   ├── graph/               # Orientation and graph shortest-path solver (human-owned)
 │   ├── pipeline/            # Build pipeline, deduplication, minimal pairs
-│   ├── questions/           # Question templates and canonical option contracts
-│   ├── cli.py               # Typer CLI (build, eval, pilot, report)
+│   ├── questions/           # Question templates, option contracts, & BEARING param type
+│   ├── cli.py               # Typer CLI (build, eval --direction, pilot, report)
 │   └── schema.py            # Pydantic data models (single source of truth)
 ├── scripts/
 │   ├── smoke_test.py        # 6-task end-to-end smoke test
 │   ├── run_pilot.sh         # Shell script orchestrating pilot pipeline
 │   ├── strip_exif.py        # EXIF removal script for real photos
 │   └── check_real_tasks.py  # Integrity verifier for real tasks
-├── tests/                   # Pytest test suite (276 unit & integration tests)
+├── tasks/
+│   └── click-octant-bearing/ # Track 1 Harbor v0.25.x task package (pallets/click)
+├── tests/                   # Pytest test suite
 ├── Dockerfile               # Reproducible container definition
 ├── Makefile                 # Standard project targets
 └── README.md                # Project documentation

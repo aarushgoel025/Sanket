@@ -1,0 +1,62 @@
+{
+  "scene_id": "scene_railway_station_j_platform_end_egocentric_28059",
+  "venue_id": "railway_station",
+  "junction_id": "j_platform_end",
+  "heading": 90,
+  "entries": [
+    {
+      "dest_id": "d_toilets",
+      "label": {
+        "en": "Toilets",
+        "hi": "शौचालय",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 90,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_p3",
+      "label": {
+        "en": "Platform 3",
+        "hi": "प्लेटफ़ॉर्म 3",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_p4",
+      "label": {
+        "en": "Platform 4",
+        "hi": "प्लेटफ़ॉर्म 4",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "distractors": [],
+  "knobs": {
+    "n_entries": 3,
+    "scripts": [
+      "en",
+      "hi",
+      "regional"
+    ],
+    "perspective_deg": 17.76,
+    "blur": 1.32,
+    "noise": 0.0566,
+    "lighting": 0.05,
+    "clutter": 0,
+    "occlusion": 0.017,
+    "jpeg_quality": 92,
+    "template": "board_list"
+  },
+  "closed_edges": []
+}
