@@ -19,7 +19,7 @@ from tenacity import (
     wait_exponential,
 )
 
-from sanket.config import ModelsConfig, load_models_config
+from sanket.config import ModelsConfig, load_models_config, resolve_data_path
 from sanket.evaluate.adapters import (
     AlwaysAdapter,
     BaseAdapter,
@@ -52,19 +52,40 @@ def is_rate_limit_error(exc: BaseException) -> bool:
     )
 
 
+def is_transient_error(exc: BaseException) -> bool:
+    """Determine whether an exception is retryable (rate limit, 5xx overload, or socket drop)."""
+    if is_rate_limit_error(exc):
+        return True
+    msg = str(exc).lower()
+    return any(
+        tok in msg
+        for tok in (
+            "502",
+            "503",
+            "504",
+            "unavailable",
+            "timed out",
+            "timeout",
+            "10053",
+            "connection aborted",
+            "remoteprotocolerror",
+        )
+    )
+
+
 def execute_with_retry(
     adapter: BaseAdapter,
     task: Task,
     mode: str,
     prompt_version: str,
-    max_retries: int = 3,
+    max_retries: int = 4,
     min_wait: float = 2.0,
     max_wait: float = 30.0,
 ) -> RawResponse:
-    """Execute model query with exponential backoff on rate limits."""
+    """Execute model query with exponential backoff on transient failures and rate limits."""
 
     @retry(
-        retry=retry_if_exception(is_rate_limit_error),
+        retry=retry_if_exception(is_transient_error),
         wait=wait_exponential(multiplier=1.0, min=min_wait, max=max_wait),
         stop=stop_after_attempt(max_retries),
         reraise=True,
@@ -141,14 +162,26 @@ def run_evaluation(
             for line in f:
                 if line.strip():
                     t_dict = json.loads(line)
-                    # Resolve relative image paths against task file parent directory
-                    raw_img = Path(t_dict.get("image_path", ""))
-                    if not raw_img.is_absolute() and not raw_img.exists():
-                        candidate = t_path.parent / raw_img
-                        if candidate.exists():
-                            t_dict["image_path"] = str(candidate)
-                        elif (t_path.parent / "images" / raw_img.name).exists():
-                            t_dict["image_path"] = str(t_path.parent / "images" / raw_img.name)
+                    # Resolve relative image and scene paths cleanly across OS path formats
+                    raw_img_val = t_dict.get("image_path", "")
+                    if raw_img_val:
+                        resolved_img = resolve_data_path(
+                            raw_img_val,
+                            extra_bases=(t_path.parent,),
+                            subdir="images",
+                        )
+                        if resolved_img.exists():
+                            t_dict["image_path"] = resolved_img.as_posix()
+
+                    raw_sc_val = t_dict.get("scene_path", "")
+                    if raw_sc_val:
+                        resolved_sc = resolve_data_path(
+                            raw_sc_val,
+                            extra_bases=(t_path.parent,),
+                            subdir="scenes",
+                        )
+                        if resolved_sc.exists():
+                            t_dict["scene_path"] = resolved_sc.as_posix()
 
                     is_real = task_set.lower() == "real" or str(
                         t_dict.get("task_id", "")
@@ -384,4 +417,10 @@ def run_evaluation(
     return all_results, metrics
 
 
-__all__ = ["DEFAULT_RESULTS_FILE", "execute_with_retry", "is_rate_limit_error", "run_evaluation"]
+__all__ = [
+    "DEFAULT_RESULTS_FILE",
+    "execute_with_retry",
+    "is_rate_limit_error",
+    "is_transient_error",
+    "run_evaluation",
+]

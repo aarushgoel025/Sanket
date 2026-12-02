@@ -1,42 +1,18 @@
 {
-  "scene_id": "scene_railway_station_j_fob_binding_80645",
+  "scene_id": "scene_railway_station_j_fob_egocentric_12939",
   "venue_id": "railway_station",
   "junction_id": "j_fob",
   "heading": 135,
   "entries": [
     {
-      "dest_id": "d_p5",
+      "dest_id": "d_toilets",
       "label": {
-        "en": "Platform 5",
-        "hi": "प्लेटफ़ॉर्म 5",
+        "en": "Toilets",
+        "hi": "शौचालय",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 315,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_p6",
-      "label": {
-        "en": "Platform 6",
-        "hi": "प्लेटफ़ॉर्म 6",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 315,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_p2",
-      "label": {
-        "en": "Platform 2",
-        "hi": "प्लेटफ़ॉर्म 2",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 180,
+      "arrow_angle": 45,
       "status": "open",
       "source": "permanent"
     },
@@ -53,14 +29,14 @@
       "source": "permanent"
     },
     {
-      "dest_id": "d_p3",
+      "dest_id": "d_p4",
       "label": {
-        "en": "Platform 3",
-        "hi": "प्लेटफ़ॉर्म 3",
+        "en": "Platform 4",
+        "hi": "प्लेटफ़ॉर्म 4",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 225,
+      "arrow_angle": 270,
       "status": "open",
       "source": "permanent"
     }
@@ -68,52 +44,52 @@
   "distractors": [
     {
       "id": "distractor_1",
-      "kind": "ad",
-      "content": "Sanket Water - 100% Pure & Safe",
+      "kind": "icon",
+      "content": "wifi",
       "position": [
-        0.56,
-        0.04
+        0.35,
+        0.92
       ]
     },
     {
       "id": "distractor_2",
       "kind": "icon",
-      "content": "cctv_in_operation",
+      "content": "escalator",
       "position": [
-        0.92,
-        0.04
+        0.22,
+        0.92
       ]
     },
     {
       "id": "distractor_3",
       "kind": "ad",
-      "content": "Kashi Souvenirs & Book Depot",
+      "content": "City Health Checkup - 20% Off",
       "position": [
-        0.2,
-        0.04
+        0.1,
+        0.92
       ]
     },
     {
       "id": "distractor_4",
-      "kind": "number",
-      "content": "Helpline: 139",
+      "kind": "ad",
+      "content": "Sanket Water - 100% Pure & Safe",
       "position": [
-        0.32,
-        0.04
+        0.48,
+        0.92
       ]
     },
     {
       "id": "distractor_5",
-      "kind": "ad",
-      "content": "Metro Cafe - Fresh Coffee & Tea",
+      "kind": "icon",
+      "content": "cctv_in_operation",
       "position": [
-        0.08,
-        0.04
+        0.6,
+        0.92
       ]
     }
   ],
   "knobs": {
-    "n_entries": 5,
+    "n_entries": 3,
     "scripts": [
       "en",
       "hi"
@@ -125,7 +101,12 @@
     "clutter": 5,
     "occlusion": 0.131,
     "jpeg_quality": 76,
-    "template": "board_grid"
+    "template": "board_gantry"
   },
-  "closed_edges": []
+  "closed_edges": [],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

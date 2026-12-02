@@ -1,0 +1,217 @@
+id: airport_terminal
+name: "Indira Terminal 3 International"
+kind: airport
+
+nodes:
+  - id: j_check_in
+    kind: junction
+    label:
+      en: "Check-In Atrium"
+      hi: "चेक-इन कक्ष"
+      regional: "உள்நுழைவு கூடம்"
+      regional_script: Tamil
+
+  - id: j_security_hub
+    kind: junction
+    label:
+      en: "Security Transfer Hub"
+      hi: "सुरक्षा जांच केंद्र"
+      regional: "பாதுகாப்பு சோதனை மையம்"
+      regional_script: Tamil
+
+  - id: j_pier_north
+    kind: junction
+    label:
+      en: "North Boarding Pier"
+      hi: "उत्तरी बोर्डिंग पियर"
+      regional: "வடக்கு புறப்பாடு பகுதி"
+      regional_script: Tamil
+
+  - id: j_pier_south
+    kind: junction
+    label:
+      en: "South Boarding Pier"
+      hi: "दक्षिणी बोर्डिंग पियर"
+      regional: "தெற்கு புறப்பாடு பகுதி"
+      regional_script: Tamil
+
+  - id: d_gates_a1
+    kind: destination
+    category: gate
+    label:
+      en: "Gates A1-A5"
+      hi: "गेट A1-A5"
+      regional: "வாயில்கள் A1-A5"
+      regional_script: Tamil
+
+  - id: d_gates_a6
+    kind: destination
+    category: gate
+    label:
+      en: "Gates A6-A10"
+      hi: "गेट A6-A10"
+      regional: "வாயில்கள் A6-A10"
+      regional_script: Tamil
+
+  - id: d_gates_b1
+    kind: destination
+    category: gate
+    label:
+      en: "Gates B1-B5"
+      hi: "गेट B1-B5"
+      regional: "வாயில்கள் B1-B5"
+      regional_script: Tamil
+
+  - id: d_gates_b6
+    kind: destination
+    category: gate
+    label:
+      en: "Gates B6-B10"
+      hi: "गेट B6-B10"
+      regional: "வாயில்கள் B6-B10"
+      regional_script: Tamil
+
+  - id: d_baggage
+    kind: destination
+    category: arrival
+    label:
+      en: "Baggage Claim"
+      hi: "सामान प्राप्ति"
+      regional: "பொருட்கள் பெறுமிடம்"
+      regional_script: Tamil
+
+  - id: d_immigration
+    kind: destination
+    category: border
+    label:
+      en: "Immigration"
+      hi: "आव्रजन कक्ष"
+      regional: "குடியேற்றப் பிரிவு"
+      regional_script: Tamil
+
+  - id: d_lounge
+    kind: destination
+    category: amenity
+    label:
+      en: "Executive Lounge"
+      hi: "विश्राम लाउंज"
+      regional: "சிறப்பு ஓய்வறை"
+      regional_script: Tamil
+
+  - id: d_forex
+    kind: destination
+    category: service
+    label:
+      en: "Currency Exchange"
+      hi: "मुद्रा विनिमय"
+      regional: "நாணய மாற்று மையம்"
+      regional_script: Tamil
+
+  - id: d_express
+    kind: destination
+    category: transit
+    label:
+      en: "Airport Express"
+      hi: "एयरपोर्ट एक्सप्रेस"
+      regional: "விமான நிலைய எக்ஸ்பிரஸ்"
+      regional_script: Tamil
+
+  - id: d_customs_exit
+    kind: destination
+    category: exit
+    label:
+      en: "Customs Exit"
+      hi: "कस्टम निकास"
+      regional: "சுங்க வெளியேற்றம்"
+      regional_script: Tamil
+
+edges:
+  - a: j_check_in
+    b: j_security_hub
+    bearing_ab: 0
+    length: 37.0
+    status: open
+
+  - a: j_security_hub
+    b: j_pier_north
+    bearing_ab: 315
+    length: 43.0
+    status: open
+
+  - a: j_security_hub
+    b: j_pier_south
+    bearing_ab: 45
+    length: 49.0
+    status: open
+
+  - a: j_check_in
+    b: j_pier_south
+    bearing_ab: 90
+    length: 68.0
+    status: open
+
+  - a: j_pier_north
+    b: j_pier_south
+    bearing_ab: 90
+    length: 57.0
+    status: open
+
+  - a: j_check_in
+    b: d_baggage
+    bearing_ab: 180
+    length: 19.0
+    status: open
+
+  - a: j_check_in
+    b: d_customs_exit
+    bearing_ab: 225
+    length: 23.0
+    status: open
+
+  - a: j_check_in
+    b: d_express
+    bearing_ab: 270
+    length: 26.0
+    status: open
+
+  - a: j_check_in
+    b: d_forex
+    bearing_ab: 135
+    length: 17.0
+    status: open
+
+  - a: j_security_hub
+    b: d_immigration
+    bearing_ab: 0
+    length: 21.0
+    status: open
+
+  - a: j_security_hub
+    b: d_lounge
+    bearing_ab: 225
+    length: 24.0
+    status: open
+
+  - a: j_pier_north
+    b: d_gates_a1
+    bearing_ab: 270
+    length: 29.0
+    status: open
+
+  - a: j_pier_north
+    b: d_gates_a6
+    bearing_ab: 0
+    length: 34.0
+    status: open
+
+  - a: j_pier_south
+    b: d_gates_b1
+    bearing_ab: 45
+    length: 31.0
+    status: open
+
+  - a: j_pier_south
+    b: d_gates_b6
+    bearing_ab: 135
+    length: 36.0
+    status: open

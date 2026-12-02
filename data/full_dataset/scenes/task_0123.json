@@ -1,42 +1,54 @@
 {
-  "scene_id": "scene_railway_station_j_platform_end_override_99619",
-  "venue_id": "railway_station",
-  "junction_id": "j_platform_end",
-  "heading": 0,
+  "scene_id": "scene_hospital_j_atrium_egocentric_99619",
+  "venue_id": "hospital",
+  "junction_id": "j_atrium",
+  "heading": 135,
   "entries": [
-    {
-      "dest_id": "d_p3",
-      "label": {
-        "en": "Platform 3",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 270,
-      "status": "open",
-      "source": "permanent"
-    },
     {
       "dest_id": "d_lift",
       "label": {
         "en": "Lift",
-        "hi": null,
+        "hi": "लिफ्ट",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 180,
+      "arrow_angle": 315,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_p2",
+      "dest_id": "d_canteen",
       "label": {
-        "en": "Platform 2",
-        "hi": null,
+        "en": "Canteen",
+        "hi": "कैंटीन",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 180,
+      "arrow_angle": 315,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_opd",
+      "label": {
+        "en": "OPD",
+        "hi": "बाह्य रोगी विभाग",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 135,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_radiology",
+      "label": {
+        "en": "Radiology",
+        "hi": "रेडियोलॉजी",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 225,
       "status": "open",
       "source": "permanent"
     },
@@ -44,68 +56,72 @@
       "dest_id": "d_exit",
       "label": {
         "en": "Main Exit",
-        "hi": null,
+        "hi": "निकास",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 180,
+      "arrow_angle": 90,
       "status": "open",
       "source": "permanent"
-    },
-    {
-      "dest_id": "d_toilets",
-      "label": {
-        "en": "Toilets",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 180,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_p3",
-      "label": {
-        "en": "Platform 3",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 180,
-      "status": "open",
-      "source": "temporary_notice"
     }
   ],
   "distractors": [
     {
       "id": "distractor_1",
       "kind": "text",
-      "content": "Queue here",
+      "content": "Luggage inspection mandatory",
       "position": [
-        0.08,
-        0.04
+        0.6,
+        0.92
+      ]
+    },
+    {
+      "id": "distractor_2",
+      "kind": "number",
+      "content": "Zone 4B",
+      "position": [
+        0.84,
+        0.92
+      ]
+    },
+    {
+      "id": "distractor_3",
+      "kind": "text",
+      "content": "Keep premises clean",
+      "position": [
+        0.1,
+        0.92
+      ]
+    },
+    {
+      "id": "distractor_4",
+      "kind": "icon",
+      "content": "dustbin",
+      "position": [
+        0.48,
+        0.92
       ]
     }
   ],
   "knobs": {
     "n_entries": 5,
     "scripts": [
-      "en"
+      "en",
+      "hi"
     ],
-    "perspective_deg": 14.93,
-    "blur": 0.1,
-    "noise": 0.0199,
-    "lighting": 0.14,
-    "clutter": 1,
+    "perspective_deg": 0.96,
+    "blur": 0.83,
+    "noise": 0.0203,
+    "lighting": 0.34,
+    "clutter": 4,
     "occlusion": 0.035,
-    "jpeg_quality": 90,
-    "template": "board_list"
+    "jpeg_quality": 94,
+    "template": "board_gantry"
   },
-  "closed_edges": [
-    [
-      "j_platform_end",
-      "j_fob"
-    ]
-  ]
+  "closed_edges": [],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

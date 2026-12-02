@@ -1,54 +1,78 @@
 {
-  "scene_id": "scene_railway_station_j_platform_end_absent_25878",
-  "venue_id": "railway_station",
-  "junction_id": "j_platform_end",
+  "scene_id": "scene_airport_terminal_j_check_in_binding_25878",
+  "venue_id": "airport_terminal",
+  "junction_id": "j_check_in",
   "heading": 45,
   "entries": [
     {
-      "dest_id": "d_toilets",
+      "dest_id": "d_gates_a6",
       "label": {
-        "en": "Toilets",
-        "hi": null,
+        "en": "Gates A6-A10",
+        "hi": "गेट A6-A10",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 135,
+      "arrow_angle": 315,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_p3",
+      "dest_id": "d_lounge",
       "label": {
-        "en": "Platform 3",
-        "hi": null,
+        "en": "Executive Lounge",
+        "hi": "विश्राम लाउंज",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 225,
+      "arrow_angle": 315,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_p1",
+      "dest_id": "d_gates_a1",
       "label": {
-        "en": "Platform 1",
-        "hi": null,
+        "en": "Gates A1-A5",
+        "hi": "गेट A1-A5",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 225,
+      "arrow_angle": 315,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_waiting",
+      "dest_id": "d_customs_exit",
       "label": {
-        "en": "Waiting Hall",
-        "hi": null,
+        "en": "Customs Exit",
+        "hi": "कस्टम निकास",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 135,
+      "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_gates_b6",
+      "label": {
+        "en": "Gates B6-B10",
+        "hi": "गेट B6-B10",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 45,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_gates_b1",
+      "label": {
+        "en": "Gates B1-B5",
+        "hi": "गेट B1-B5",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 45,
       "status": "open",
       "source": "permanent"
     }
@@ -56,72 +80,41 @@
   "distractors": [
     {
       "id": "distractor_1",
-      "kind": "text",
-      "content": "Do not lean against glass",
+      "kind": "ad",
+      "content": "City Health Checkup - 20% Off",
       "position": [
-        0.44,
+        0.56,
         0.04
       ]
     },
     {
       "id": "distractor_2",
       "kind": "number",
-      "content": "Bay 07",
-      "position": [
-        0.08,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_3",
-      "kind": "number",
       "content": "Terminal 2",
       "position": [
-        0.2,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_4",
-      "kind": "number",
-      "content": "Bay 07",
-      "position": [
-        0.32,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_5",
-      "kind": "number",
-      "content": "Sign ID: #402",
-      "position": [
-        0.92,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_6",
-      "kind": "icon",
-      "content": "drinking_water",
-      "position": [
-        0.68,
+        0.8,
         0.04
       ]
     }
   ],
   "knobs": {
-    "n_entries": 4,
+    "n_entries": 6,
     "scripts": [
-      "en"
+      "hi"
     ],
-    "perspective_deg": 8.19,
-    "blur": 2.35,
-    "noise": 0.0484,
-    "lighting": 0.08,
-    "clutter": 6,
+    "perspective_deg": 23.53,
+    "blur": 2.02,
+    "noise": 0.0116,
+    "lighting": 0.09,
+    "clutter": 2,
     "occlusion": 0.056,
-    "jpeg_quality": 67,
-    "template": "board_list"
+    "jpeg_quality": 89,
+    "template": "board_grid"
   },
-  "closed_edges": []
+  "closed_edges": [],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

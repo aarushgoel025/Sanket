@@ -1,40 +1,16 @@
 {
-  "scene_id": "scene_hospital_j_corridor_east_closure_37805",
+  "scene_id": "scene_hospital_j_atrium_binding_26832",
   "venue_id": "hospital",
-  "junction_id": "j_corridor_east",
-  "heading": 45,
+  "junction_id": "j_atrium",
+  "heading": 135,
   "entries": [
     {
       "dest_id": "d_lab",
       "label": {
         "en": "Pathology Lab",
         "hi": "जांच प्रयोगशाला",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 270,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_lift",
-      "label": {
-        "en": "Lift",
-        "hi": "लिफ्ट",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 0,
-      "status": "closed",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_emergency",
-      "label": {
-        "en": "Emergency",
-        "hi": "आपातकालीन",
-        "regional": null,
-        "regional_script": null
+        "regional": "ஆய்வகம்",
+        "regional_script": "Tamil"
       },
       "arrow_angle": 225,
       "status": "open",
@@ -45,20 +21,32 @@
       "label": {
         "en": "Pharmacy",
         "hi": "दवाखाना",
-        "regional": null,
-        "regional_script": null
+        "regional": "மருந்தகம்",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 225,
+      "arrow_angle": 0,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_exit",
+      "dest_id": "d_opd",
       "label": {
-        "en": "Main Exit",
-        "hi": "निकास",
-        "regional": null,
-        "regional_script": null
+        "en": "OPD",
+        "hi": "बाह्य रोगी विभाग",
+        "regional": "புறநோயாளி பிரிவு",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 135,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_radiology",
+      "label": {
+        "en": "Radiology",
+        "hi": "रेडियोलॉजी",
+        "regional": "கதிரியக்கவியல்",
+        "regional_script": "Tamil"
       },
       "arrow_angle": 225,
       "status": "open",
@@ -69,22 +57,10 @@
       "label": {
         "en": "Reception",
         "hi": "स्वागत कक्ष",
-        "regional": null,
-        "regional_script": null
+        "regional": "வரவேற்பு",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 225,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_radiology",
-      "label": {
-        "en": "Radiology",
-        "hi": "रेडियोलॉजी",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 270,
+      "arrow_angle": 45,
       "status": "open",
       "source": "permanent"
     },
@@ -93,80 +69,58 @@
       "label": {
         "en": "Canteen",
         "hi": "कैंटीन",
-        "regional": null,
-        "regional_script": null
+        "regional": "உணவகம்",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 45,
+      "arrow_angle": 315,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_emergency",
+      "label": {
+        "en": "Emergency",
+        "hi": "आपातकालीन",
+        "regional": "அவசர சிகிச்சை",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 135,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_exit",
+      "label": {
+        "en": "Main Exit",
+        "hi": "निकास",
+        "regional": "முதன்மை வெளியேற்றம்",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 90,
       "status": "open",
       "source": "permanent"
     }
   ],
-  "distractors": [
-    {
-      "id": "distractor_1",
-      "kind": "icon",
-      "content": "dustbin",
-      "position": [
-        0.32,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_2",
-      "kind": "icon",
-      "content": "escalator",
-      "position": [
-        0.8,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_3",
-      "kind": "ad",
-      "content": "Chai & Snacks - Platform 1",
-      "position": [
-        0.56,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_4",
-      "kind": "text",
-      "content": "Luggage inspection mandatory",
-      "position": [
-        0.2,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_5",
-      "kind": "icon",
-      "content": "cctv_in_operation",
-      "position": [
-        0.44,
-        0.04
-      ]
-    }
-  ],
+  "distractors": [],
   "knobs": {
     "n_entries": 8,
     "scripts": [
-      "en",
-      "hi"
+      "hi",
+      "regional"
     ],
-    "perspective_deg": 3.34,
-    "blur": 0.69,
-    "noise": 0.0102,
-    "lighting": 0.19,
-    "clutter": 5,
+    "perspective_deg": 6.92,
+    "blur": 0.42,
+    "noise": 0.0292,
+    "lighting": 0.36,
+    "clutter": 0,
     "occlusion": 0.061,
-    "jpeg_quality": 92,
-    "template": "board_list"
+    "jpeg_quality": 74,
+    "template": "board_grid"
   },
-  "closed_edges": [
-    [
-      "j_corridor_east",
-      "d_lift"
-    ]
-  ]
+  "closed_edges": [],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

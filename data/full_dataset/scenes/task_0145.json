@@ -1,78 +1,66 @@
 {
-  "scene_id": "scene_railway_station_j_concourse_binding_57045",
-  "venue_id": "railway_station",
-  "junction_id": "j_concourse",
-  "heading": 315,
+  "scene_id": "scene_airport_terminal_j_security_hub_absent_57045",
+  "venue_id": "airport_terminal",
+  "junction_id": "j_security_hub",
+  "heading": 0,
   "entries": [
     {
-      "dest_id": "d_p3",
+      "dest_id": "d_forex",
       "label": {
-        "en": "Platform 3",
+        "en": "Currency Exchange",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_immigration",
+      "label": {
+        "en": "Immigration",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 0,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_gates_a6",
+      "label": {
+        "en": "Gates A6-A10",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 315,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_baggage",
+      "label": {
+        "en": "Baggage Claim",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_gates_b6",
+      "label": {
+        "en": "Gates B6-B10",
         "hi": null,
         "regional": null,
         "regional_script": null
       },
       "arrow_angle": 45,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_p2",
-      "label": {
-        "en": "Platform 2",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 45,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_p6",
-      "label": {
-        "en": "Platform 6",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 135,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_p1",
-      "label": {
-        "en": "Platform 1",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 45,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_p4",
-      "label": {
-        "en": "Platform 4",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 45,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_p5",
-      "label": {
-        "en": "Platform 5",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 135,
       "status": "open",
       "source": "permanent"
     }
@@ -80,45 +68,59 @@
   "distractors": [
     {
       "id": "distractor_1",
-      "kind": "icon",
-      "content": "drinking_water",
+      "kind": "text",
+      "content": "Queue here",
       "position": [
-        0.68,
+        0.56,
         0.04
       ]
     },
     {
       "id": "distractor_2",
-      "kind": "text",
-      "content": "Queue here",
-      "position": [
-        0.08,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_3",
       "kind": "ad",
       "content": "Sanket Water - 100% Pure & Safe",
       "position": [
         0.44,
         0.04
       ]
+    },
+    {
+      "id": "distractor_3",
+      "kind": "number",
+      "content": "Zone 4B",
+      "position": [
+        0.08,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_4",
+      "kind": "icon",
+      "content": "wifi",
+      "position": [
+        0.2,
+        0.04
+      ]
     }
   ],
   "knobs": {
-    "n_entries": 6,
+    "n_entries": 5,
     "scripts": [
       "en"
     ],
-    "perspective_deg": 23.1,
-    "blur": 0.97,
-    "noise": 0.0182,
-    "lighting": 0.34,
-    "clutter": 3,
+    "perspective_deg": 11.87,
+    "blur": 2.31,
+    "noise": 0.0233,
+    "lighting": 0.12,
+    "clutter": 4,
     "occlusion": 0.096,
-    "jpeg_quality": 87,
-    "template": "board_grid"
+    "jpeg_quality": 90,
+    "template": "board_list"
   },
-  "closed_edges": []
+  "closed_edges": [],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

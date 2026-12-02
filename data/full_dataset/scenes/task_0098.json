@@ -1,14 +1,14 @@
 {
-  "scene_id": "scene_railway_station_j_concourse_closure_12490",
-  "venue_id": "railway_station",
-  "junction_id": "j_concourse",
+  "scene_id": "scene_metro_interchange_j_blue_concourse_direct_12490",
+  "venue_id": "metro_interchange",
+  "junction_id": "j_blue_concourse",
   "heading": 135,
   "entries": [
     {
-      "dest_id": "d_exit",
+      "dest_id": "d_blue_east",
       "label": {
-        "en": "Main Exit",
-        "hi": null,
+        "en": "Blue Line Eastbound",
+        "hi": "ब्लू लाइन पूर्व दिशा",
         "regional": null,
         "regional_script": null
       },
@@ -17,50 +17,50 @@
       "source": "permanent"
     },
     {
-      "dest_id": "d_p2",
+      "dest_id": "d_elevator",
       "label": {
-        "en": "Platform 2",
-        "hi": null,
+        "en": "Station Lift",
+        "hi": "स्टेशन लिफ्ट",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 225,
-      "status": "closed",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_p6",
-      "label": {
-        "en": "Platform 6",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 315,
+      "arrow_angle": 135,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_toilets",
+      "dest_id": "d_magenta_north",
       "label": {
-        "en": "Toilets",
-        "hi": null,
+        "en": "Magenta Line Northbound",
+        "hi": "मैजेंटा लाइन उत्तर दिशा",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 90,
+      "arrow_angle": 135,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_lift",
+      "dest_id": "d_restroom",
       "label": {
-        "en": "Lift",
-        "hi": null,
+        "en": "Restrooms",
+        "hi": "प्रसाधन कक्ष",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 180,
+      "arrow_angle": 135,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_blue_west",
+      "label": {
+        "en": "Blue Line Westbound",
+        "hi": "ब्लू लाइन पश्चिम दिशा",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 0,
       "status": "open",
       "source": "permanent"
     }
@@ -124,7 +124,8 @@
   "knobs": {
     "n_entries": 5,
     "scripts": [
-      "en"
+      "en",
+      "hi"
     ],
     "perspective_deg": 21.27,
     "blur": 0.01,
@@ -135,10 +136,10 @@
     "jpeg_quality": 93,
     "template": "board_list"
   },
-  "closed_edges": [
-    [
-      "j_fob",
-      "d_p2"
-    ]
-  ]
+  "closed_edges": [],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

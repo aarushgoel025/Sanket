@@ -1,131 +1,91 @@
 {
-  "scene_id": "scene_hospital_j_atrium_egocentric_41512",
-  "venue_id": "hospital",
-  "junction_id": "j_atrium",
-  "heading": 135,
+  "scene_id": "scene_metro_interchange_j_blue_concourse_direct_68912",
+  "venue_id": "metro_interchange",
+  "junction_id": "j_blue_concourse",
+  "heading": 45,
   "entries": [
     {
-      "dest_id": "d_pharmacy",
+      "dest_id": "d_blue_west",
       "label": {
-        "en": "Pharmacy",
-        "hi": "दवाखाना",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 0,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_lift",
-      "label": {
-        "en": "Lift",
-        "hi": "लिफ्ट",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 315,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_exit",
-      "label": {
-        "en": "Main Exit",
-        "hi": "निकास",
-        "regional": null,
-        "regional_script": null
+        "en": "Blue Line Westbound",
+        "hi": "ब्लू लाइन पश्चिम दिशा",
+        "regional": "நீல வழித்தடம் மேற்கு",
+        "regional_script": "Tamil"
       },
       "arrow_angle": 90,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_opd",
+      "dest_id": "d_gate2",
       "label": {
-        "en": "OPD",
-        "hi": "बाह्य रोगी विभाग",
-        "regional": null,
-        "regional_script": null
+        "en": "Gate 2 Bus Bay",
+        "hi": "गेट 2 बस बे",
+        "regional": "வாயில் 2 பேருந்து நிறுத்தம்",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 135,
+      "arrow_angle": 180,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_reception",
+      "dest_id": "d_magenta_north",
       "label": {
-        "en": "Reception",
-        "hi": "स्वागत कक्ष",
-        "regional": null,
-        "regional_script": null
+        "en": "Magenta Line Northbound",
+        "hi": "मैजेंटा लाइन उत्तर दिशा",
+        "regional": "மெஜந்தா வழித்தடம் வடக்கு",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 45,
+      "arrow_angle": 225,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_tvm",
+      "label": {
+        "en": "Ticket Vending",
+        "hi": "टिकट मशीन",
+        "regional": "பயணச்சீட்டு இயந்திரம்",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_magenta_south",
+      "label": {
+        "en": "Magenta Line Southbound",
+        "hi": "मैजेंटा लाइन दक्षिण दिशा",
+        "regional": "மெஜந்தா வழித்தடம் தெற்கு",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 225,
       "status": "open",
       "source": "permanent"
     }
   ],
-  "distractors": [
-    {
-      "id": "distractor_1",
-      "kind": "ad",
-      "content": "Chai & Snacks - Platform 1",
-      "position": [
-        0.8,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_2",
-      "kind": "icon",
-      "content": "fire_extinguisher",
-      "position": [
-        0.32,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_3",
-      "kind": "text",
-      "content": "Luggage inspection mandatory",
-      "position": [
-        0.44,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_4",
-      "kind": "text",
-      "content": "Silence zone",
-      "position": [
-        0.56,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_5",
-      "kind": "ad",
-      "content": "City Health Checkup - 20% Off",
-      "position": [
-        0.08,
-        0.04
-      ]
-    }
-  ],
+  "distractors": [],
   "knobs": {
     "n_entries": 5,
     "scripts": [
       "en",
-      "hi"
+      "hi",
+      "regional"
     ],
-    "perspective_deg": 11.84,
-    "blur": 0.83,
-    "noise": 0.0551,
-    "lighting": 0.12,
-    "clutter": 5,
+    "perspective_deg": 18.66,
+    "blur": 1.18,
+    "noise": 0.0198,
+    "lighting": 0.37,
+    "clutter": 0,
     "occlusion": 0.135,
-    "jpeg_quality": 60,
+    "jpeg_quality": 70,
     "template": "board_list"
   },
-  "closed_edges": []
+  "closed_edges": [],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

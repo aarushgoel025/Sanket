@@ -1,14 +1,26 @@
 {
-  "scene_id": "scene_railway_station_j_fob_closure_62793",
-  "venue_id": "railway_station",
-  "junction_id": "j_fob",
-  "heading": 225,
+  "scene_id": "scene_metro_interchange_j_interchange_hub_egocentric_14995",
+  "venue_id": "metro_interchange",
+  "junction_id": "j_interchange_hub",
+  "heading": 90,
   "entries": [
     {
-      "dest_id": "d_waiting",
+      "dest_id": "d_blue_west",
       "label": {
-        "en": "Waiting Hall",
-        "hi": "प्रतीक्षालय",
+        "en": "Blue Line Westbound",
+        "hi": "ब्लू लाइन पश्चिम दिशा",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 0,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_restroom",
+      "label": {
+        "en": "Restrooms",
+        "hi": "प्रसाधन कक्ष",
         "regional": null,
         "regional_script": null
       },
@@ -17,70 +29,46 @@
       "source": "permanent"
     },
     {
-      "dest_id": "d_p6",
+      "dest_id": "d_gate1",
       "label": {
-        "en": "Platform 6",
-        "hi": "प्लेटफ़ॉर्म 6",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 225,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_p1",
-      "label": {
-        "en": "Platform 1",
-        "hi": "प्लेटफ़ॉर्म 1",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 45,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_p5",
-      "label": {
-        "en": "Platform 5",
-        "hi": "प्लेटफ़ॉर्म 5",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 225,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_ticket",
-      "label": {
-        "en": "Ticket Counter",
-        "hi": "टिकट खिड़की",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 315,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_p2",
-      "label": {
-        "en": "Platform 2",
-        "hi": "प्लेटफ़ॉर्म 2",
+        "en": "Gate 1 City Exit",
+        "hi": "गेट 1 शहर निकास",
         "regional": null,
         "regional_script": null
       },
       "arrow_angle": 90,
-      "status": "closed",
+      "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_p3",
+      "dest_id": "d_gate2",
       "label": {
-        "en": "Platform 3",
-        "hi": "प्लेटफ़ॉर्म 3",
+        "en": "Gate 2 Bus Bay",
+        "hi": "गेट 2 बस बे",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 90,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_blue_east",
+      "label": {
+        "en": "Blue Line Eastbound",
+        "hi": "ब्लू लाइन पूर्व दिशा",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 0,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_elevator",
+      "label": {
+        "en": "Station Lift",
+        "hi": "स्टेशन लिफ्ट",
         "regional": null,
         "regional_script": null
       },
@@ -89,14 +77,26 @@
       "source": "permanent"
     },
     {
-      "dest_id": "d_lift",
+      "dest_id": "d_tvm",
       "label": {
-        "en": "Lift",
-        "hi": "लिफ्ट",
+        "en": "Ticket Vending",
+        "hi": "टिकट मशीन",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 315,
+      "arrow_angle": 90,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_helpdesk",
+      "label": {
+        "en": "Customer Care",
+        "hi": "ग्राहक सेवा केंद्र",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 90,
       "status": "open",
       "source": "permanent"
     }
@@ -104,10 +104,37 @@
   "distractors": [
     {
       "id": "distractor_1",
-      "kind": "ad",
-      "content": "City Transit Card - Tap & Go",
+      "kind": "number",
+      "content": "Sign ID: #402",
       "position": [
-        0.08,
+        0.2,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_2",
+      "kind": "icon",
+      "content": "fire_extinguisher",
+      "position": [
+        0.56,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_3",
+      "kind": "icon",
+      "content": "cctv_in_operation",
+      "position": [
+        0.92,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_4",
+      "kind": "ad",
+      "content": "Metro Cafe - Fresh Coffee & Tea",
+      "position": [
+        0.32,
         0.04
       ]
     }
@@ -115,23 +142,21 @@
   "knobs": {
     "n_entries": 8,
     "scripts": [
-      "en",
-      "hi",
-      "regional"
+      "hi"
     ],
-    "perspective_deg": 17.39,
-    "blur": 1.78,
-    "noise": 0.018,
-    "lighting": 0.27,
-    "clutter": 1,
+    "perspective_deg": 17.82,
+    "blur": 0.75,
+    "noise": 0.0401,
+    "lighting": 0.15,
+    "clutter": 4,
     "occlusion": 0.114,
-    "jpeg_quality": 73,
+    "jpeg_quality": 84,
     "template": "board_list"
   },
-  "closed_edges": [
-    [
-      "j_fob",
-      "d_p2"
-    ]
-  ]
+  "closed_edges": [],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

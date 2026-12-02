@@ -1,50 +1,14 @@
 {
-  "scene_id": "scene_hospital_j_corridor_west_binding_14799",
-  "venue_id": "hospital",
-  "junction_id": "j_corridor_west",
+  "scene_id": "scene_airport_terminal_j_pier_south_binding_55967",
+  "venue_id": "airport_terminal",
+  "junction_id": "j_pier_south",
   "heading": 270,
   "entries": [
     {
-      "dest_id": "d_radiology",
+      "dest_id": "d_customs_exit",
       "label": {
-        "en": "Radiology",
-        "hi": "रेडियोलॉजी",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 135,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_lab",
-      "label": {
-        "en": "Pathology Lab",
-        "hi": "जांच प्रयोगशाला",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 135,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_exit",
-      "label": {
-        "en": "Main Exit",
-        "hi": "निकास",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 180,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_emergency",
-      "label": {
-        "en": "Emergency",
-        "hi": "आपातकालीन",
+        "en": "Customs Exit",
+        "hi": "कस्टम निकास",
         "regional": null,
         "regional_script": null
       },
@@ -53,14 +17,50 @@
       "source": "permanent"
     },
     {
-      "dest_id": "d_lift",
+      "dest_id": "d_gates_b6",
       "label": {
-        "en": "Lift",
-        "hi": "लिफ्ट",
+        "en": "Gates B6-B10",
+        "hi": "गेट B6-B10",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 180,
+      "arrow_angle": 225,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_gates_a6",
+      "label": {
+        "en": "Gates A6-A10",
+        "hi": "गेट A6-A10",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 0,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_gates_a1",
+      "label": {
+        "en": "Gates A1-A5",
+        "hi": "गेट A1-A5",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 0,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_gates_b1",
+      "label": {
+        "en": "Gates B1-B5",
+        "hi": "गेट B1-B5",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 135,
       "status": "open",
       "source": "permanent"
     }
@@ -68,28 +68,28 @@
   "distractors": [
     {
       "id": "distractor_1",
-      "kind": "icon",
-      "content": "first_aid",
+      "kind": "number",
+      "content": "Emergency: 112",
       "position": [
-        0.44,
+        0.08,
         0.04
       ]
     },
     {
       "id": "distractor_2",
-      "kind": "number",
-      "content": "Gate 18",
+      "kind": "ad",
+      "content": "City Health Checkup - 20% Off",
       "position": [
-        0.2,
+        0.56,
         0.04
       ]
     },
     {
       "id": "distractor_3",
       "kind": "number",
-      "content": "Pillar 14",
+      "content": "Sign ID: #402",
       "position": [
-        0.08,
+        0.8,
         0.04
       ]
     }
@@ -109,5 +109,10 @@
     "jpeg_quality": 69,
     "template": "board_grid"
   },
-  "closed_edges": []
+  "closed_edges": [],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

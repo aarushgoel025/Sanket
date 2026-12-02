@@ -1,26 +1,26 @@
 {
-  "scene_id": "scene_railway_station_j_fob_absent_29596",
-  "venue_id": "railway_station",
-  "junction_id": "j_fob",
-  "heading": 90,
+  "scene_id": "scene_hospital_j_north_wing_multi_hop_92434",
+  "venue_id": "hospital",
+  "junction_id": "j_north_wing",
+  "heading": 45,
   "entries": [
     {
-      "dest_id": "d_p5",
+      "dest_id": "d_lab",
       "label": {
-        "en": "Platform 5",
-        "hi": "प्लेटफ़ॉर्म 5",
+        "en": "Pathology Lab",
+        "hi": "जांच प्रयोगशाला",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 0,
+      "arrow_angle": 270,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_waiting",
+      "dest_id": "d_lift",
       "label": {
-        "en": "Waiting Hall",
-        "hi": "प्रतीक्षालय",
+        "en": "Lift",
+        "hi": "लिफ्ट",
         "regional": null,
         "regional_script": null
       },
@@ -29,71 +29,23 @@
       "source": "permanent"
     },
     {
-      "dest_id": "d_p3",
+      "dest_id": "d_opd",
       "label": {
-        "en": "Platform 3",
-        "hi": "प्लेटफ़ॉर्म 3",
+        "en": "OPD",
+        "hi": "बाह्य रोगी विभाग",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 270,
+      "arrow_angle": 180,
       "status": "open",
       "source": "permanent"
     }
   ],
-  "distractors": [
-    {
-      "id": "distractor_1",
-      "kind": "icon",
-      "content": "no_smoking",
-      "position": [
-        0.56,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_2",
-      "kind": "text",
-      "content": "Silence zone",
-      "position": [
-        0.68,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_3",
-      "kind": "icon",
-      "content": "drinking_water",
-      "position": [
-        0.92,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_4",
-      "kind": "icon",
-      "content": "drinking_water",
-      "position": [
-        0.8,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_5",
-      "kind": "text",
-      "content": "Silence zone",
-      "position": [
-        0.2,
-        0.04
-      ]
-    }
-  ],
+  "distractors": [],
   "knobs": {
     "n_entries": 3,
     "scripts": [
-      "en",
-      "hi",
-      "regional"
+      "hi"
     ],
     "perspective_deg": 7.34,
     "blur": 2.36,
@@ -102,7 +54,74 @@
     "clutter": 5,
     "occlusion": 0.045,
     "jpeg_quality": 77,
-    "template": "board_list"
+    "template": "board_multihop"
   },
-  "closed_edges": []
+  "closed_edges": [],
+  "board1_entries": [
+    {
+      "dest_id": "j_atrium",
+      "label": {
+        "en": "Central Atrium (To Emergency)",
+        "hi": "केंद्रीय आलिंद (आपातकालीन हेतु)",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 0,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "j_north_wing",
+      "label": {
+        "en": "Diagnostic Wing Hub (To Pathology Lab)",
+        "hi": "जांच विंग केंद्र (जांच प्रयोगशाला हेतु)",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 315,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "branch_entries": [
+    {
+      "dest_id": "d_emergency",
+      "label": {
+        "en": "Emergency",
+        "hi": "आपातकालीन",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_radiology",
+      "label": {
+        "en": "Radiology",
+        "hi": "रेडियोलॉजी",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 270,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_exit",
+      "label": {
+        "en": "Main Exit",
+        "hi": "निकास",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 135,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "hop1_junction_name": "West Wing Corridor",
+  "active_board_name": "Diagnostic Wing Hub",
+  "branch_board_name": "Central Atrium"
 }

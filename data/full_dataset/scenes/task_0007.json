@@ -1,18 +1,18 @@
 {
-  "scene_id": "scene_hospital_j_corridor_west_binding_48480",
+  "scene_id": "scene_hospital_j_atrium_direct_48480",
   "venue_id": "hospital",
-  "junction_id": "j_corridor_west",
-  "heading": 315,
+  "junction_id": "j_atrium",
+  "heading": 180,
   "entries": [
     {
-      "dest_id": "d_canteen",
+      "dest_id": "d_pharmacy",
       "label": {
-        "en": "Canteen",
-        "hi": "कैंटीन",
-        "regional": null,
-        "regional_script": null
+        "en": "Pharmacy",
+        "hi": "दवाखाना",
+        "regional": "மருந்தகம்",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 135,
+      "arrow_angle": 315,
       "status": "open",
       "source": "permanent"
     },
@@ -21,22 +21,10 @@
       "label": {
         "en": "Main Exit",
         "hi": "निकास",
-        "regional": null,
-        "regional_script": null
+        "regional": "முதன்மை வெளியேற்றம்",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 135,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_lift",
-      "label": {
-        "en": "Lift",
-        "hi": "लिफ्ट",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 135,
+      "arrow_angle": 45,
       "status": "open",
       "source": "permanent"
     },
@@ -45,34 +33,10 @@
       "label": {
         "en": "Radiology",
         "hi": "रेडियोलॉजी",
-        "regional": null,
-        "regional_script": null
+        "regional": "கதிரியக்கவியல்",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 90,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_pharmacy",
-      "label": {
-        "en": "Pharmacy",
-        "hi": "दवाखाना",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 135,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_lab",
-      "label": {
-        "en": "Pathology Lab",
-        "hi": "जांच प्रयोगशाला",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 90,
+      "arrow_angle": 180,
       "status": "open",
       "source": "permanent"
     },
@@ -81,10 +45,22 @@
       "label": {
         "en": "Reception",
         "hi": "स्वागत कक्ष",
-        "regional": null,
-        "regional_script": null
+        "regional": "வரவேற்பு",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 135,
+      "arrow_angle": 0,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_opd",
+      "label": {
+        "en": "OPD",
+        "hi": "बाह्य रोगी विभाग",
+        "regional": "புறநோயாளி பிரிவு",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 90,
       "status": "open",
       "source": "permanent"
     },
@@ -93,10 +69,34 @@
       "label": {
         "en": "Emergency",
         "hi": "आपातकालीन",
-        "regional": null,
-        "regional_script": null
+        "regional": "அவசர சிகிச்சை",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 315,
+      "arrow_angle": 90,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_lift",
+      "label": {
+        "en": "Lift",
+        "hi": "लिफ्ट",
+        "regional": "மின்தூக்கி",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 270,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_lab",
+      "label": {
+        "en": "Pathology Lab",
+        "hi": "जांच प्रयोगशाला",
+        "regional": "ஆய்வகம்",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 180,
       "status": "open",
       "source": "permanent"
     }
@@ -107,8 +107,8 @@
       "kind": "icon",
       "content": "wifi",
       "position": [
-        0.48,
-        0.92
+        0.44,
+        0.04
       ]
     },
     {
@@ -116,8 +116,8 @@
       "kind": "text",
       "content": "Do not lean against glass",
       "position": [
-        0.6,
-        0.92
+        0.56,
+        0.04
       ]
     },
     {
@@ -125,8 +125,8 @@
       "kind": "icon",
       "content": "dustbin",
       "position": [
-        0.1,
-        0.92
+        0.08,
+        0.04
       ]
     },
     {
@@ -134,8 +134,8 @@
       "kind": "icon",
       "content": "fire_extinguisher",
       "position": [
-        0.84,
-        0.92
+        0.8,
+        0.04
       ]
     },
     {
@@ -143,8 +143,8 @@
       "kind": "number",
       "content": "Zone 4B",
       "position": [
-        0.72,
-        0.92
+        0.68,
+        0.04
       ]
     }
   ],
@@ -155,14 +155,19 @@
       "hi",
       "regional"
     ],
-    "perspective_deg": 12.3,
-    "blur": 0.67,
-    "noise": 0.049,
-    "lighting": 0.31,
+    "perspective_deg": 18.09,
+    "blur": 1.23,
+    "noise": 0.016,
+    "lighting": 0.33,
     "clutter": 5,
     "occlusion": 0.075,
-    "jpeg_quality": 60,
-    "template": "board_gantry"
+    "jpeg_quality": 87,
+    "template": "board_list"
   },
-  "closed_edges": []
+  "closed_edges": [],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

@@ -1,0 +1,106 @@
+{
+  "scene_id": "scene_hospital_j_corridor_east_binding_62113",
+  "venue_id": "hospital",
+  "junction_id": "j_corridor_east",
+  "heading": 45,
+  "entries": [
+    {
+      "dest_id": "d_lab",
+      "label": {
+        "en": "Pathology Lab",
+        "hi": "जांच प्रयोगशाला",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 315,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_radiology",
+      "label": {
+        "en": "Radiology",
+        "hi": "रेडियोलॉजी",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 270,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_canteen",
+      "label": {
+        "en": "Canteen",
+        "hi": "कैंटीन",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 45,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_opd",
+      "label": {
+        "en": "OPD",
+        "hi": "बाह्य रोगी विभाग",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 225,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "distractors": [
+    {
+      "id": "distractor_1",
+      "kind": "text",
+      "content": "Do not lean against glass",
+      "position": [
+        0.35,
+        0.92
+      ]
+    },
+    {
+      "id": "distractor_2",
+      "kind": "icon",
+      "content": "escalator",
+      "position": [
+        0.72,
+        0.92
+      ]
+    },
+    {
+      "id": "distractor_3",
+      "kind": "icon",
+      "content": "first_aid",
+      "position": [
+        0.22,
+        0.92
+      ]
+    }
+  ],
+  "knobs": {
+    "n_entries": 4,
+    "scripts": [
+      "en",
+      "hi"
+    ],
+    "perspective_deg": 11.85,
+    "blur": 1.5,
+    "noise": 0.0304,
+    "lighting": 0.29,
+    "clutter": 3,
+    "occlusion": 0.095,
+    "jpeg_quality": 80,
+    "template": "board_gantry"
+  },
+  "closed_edges": [],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
+}

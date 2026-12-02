@@ -1,5 +1,5 @@
 {
-  "scene_id": "scene_hospital_j_corridor_east_direct_75792",
+  "scene_id": "scene_hospital_j_corridor_east_override_75792",
   "venue_id": "hospital",
   "junction_id": "j_corridor_east",
   "heading": 135,
@@ -60,7 +60,7 @@
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 180,
+      "arrow_angle": 135,
       "status": "open",
       "source": "permanent"
     },
@@ -99,6 +99,18 @@
       "arrow_angle": 135,
       "status": "open",
       "source": "permanent"
+    },
+    {
+      "dest_id": "d_radiology",
+      "label": {
+        "en": "Radiology",
+        "hi": "रेडियोलॉजी",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 135,
+      "status": "open",
+      "source": "temporary_notice"
     }
   ],
   "distractors": [
@@ -142,9 +154,7 @@
   "knobs": {
     "n_entries": 8,
     "scripts": [
-      "en",
-      "hi",
-      "regional"
+      "hi"
     ],
     "perspective_deg": 7.92,
     "blur": 0.01,
@@ -155,5 +165,15 @@
     "jpeg_quality": 80,
     "template": "board_list"
   },
-  "closed_edges": []
+  "closed_edges": [
+    [
+      "j_corridor_east",
+      "j_north_wing"
+    ]
+  ],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

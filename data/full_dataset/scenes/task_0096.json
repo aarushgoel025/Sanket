@@ -1,26 +1,26 @@
 {
-  "scene_id": "scene_railway_station_j_exit_hall_direct_39912",
-  "venue_id": "railway_station",
-  "junction_id": "j_exit_hall",
+  "scene_id": "scene_hospital_j_corridor_east_absent_39912",
+  "venue_id": "hospital",
+  "junction_id": "j_corridor_east",
   "heading": 315,
   "entries": [
     {
-      "dest_id": "d_exit",
+      "dest_id": "d_radiology",
       "label": {
-        "en": "Main Exit",
-        "hi": "निकास",
+        "en": "Radiology",
+        "hi": "रेडियोलॉजी",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 180,
+      "arrow_angle": 0,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_ticket",
+      "dest_id": "d_pharmacy",
       "label": {
-        "en": "Ticket Counter",
-        "hi": "टिकट खिड़की",
+        "en": "Pharmacy",
+        "hi": "दवाखाना",
         "regional": null,
         "regional_script": null
       },
@@ -29,38 +29,38 @@
       "source": "permanent"
     },
     {
-      "dest_id": "d_p6",
+      "dest_id": "d_opd",
       "label": {
-        "en": "Platform 6",
-        "hi": "प्लेटफ़ॉर्म 6",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 45,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_p5",
-      "label": {
-        "en": "Platform 5",
-        "hi": "प्लेटफ़ॉर्म 5",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 45,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_waiting",
-      "label": {
-        "en": "Waiting Hall",
-        "hi": "प्रतीक्षालय",
+        "en": "OPD",
+        "hi": "बाह्य रोगी विभाग",
         "regional": null,
         "regional_script": null
       },
       "arrow_angle": 315,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_canteen",
+      "label": {
+        "en": "Canteen",
+        "hi": "कैंटीन",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 135,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_lift",
+      "label": {
+        "en": "Lift",
+        "hi": "लिफ्ट",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 90,
       "status": "open",
       "source": "permanent"
     }
@@ -118,5 +118,10 @@
     "jpeg_quality": 60,
     "template": "board_list"
   },
-  "closed_edges": []
+  "closed_edges": [],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

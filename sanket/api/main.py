@@ -146,7 +146,7 @@ class AskRequest(BaseModel):
     task_id: str
     model_name: str = "oracle"
     mode: str = "image"
-    prompt_version: str = "v1"
+    prompt_version: str = "v2"
 
 
 # -----------------------------------------------------------------------------
@@ -423,8 +423,8 @@ def generate_new_task(req: GenerateRequest) -> dict[str, Any]:
         rng=np.random.default_rng(req.seed),
         task_id=task_id,
         seed=req.seed,
-        image_path=str(final_png.relative_to(REPO_ROOT)),
-        scene_path=str(scene_path.relative_to(REPO_ROOT)),
+        image_path=final_png.relative_to(REPO_ROOT).as_posix(),
+        scene_path=scene_path.relative_to(REPO_ROOT).as_posix(),
     )
 
     # Solver gold answer vs independent answer & visibility check
@@ -522,6 +522,15 @@ _DISPLAY_MODEL_NAMES = {
     "random_baseline": "Random Baseline",
     "always_ahead": "Always AHEAD",
     "always_not_indicated": "Always NOT_INDICATED",
+    "gemini-2.5-flash": "Gemini 2.5 Flash",
+    "gemini-3.1-flash-lite": "Gemini 3.1 Flash-Lite",
+    "amazon/nova-lite-v1": "Amazon Nova Lite",
+    "qwen/qwen3.7-flash": "Qwen 3.7 Flash",
+    "z-ai/glm-5.3-flash": "GLM 5.3 Flash",
+    "ministral-14b-2512": "Mistral 14B Vision",
+    "nvidia/nemotron-3.5-super-vl:free": "NVIDIA Nemotron 3.5 VL",
+    "openai/gpt-4o-mini": "GPT-4o Mini",
+    "qwen/qwen3-vl-30b-a3b-instruct": "Qwen3-VL 30B",
 }
 
 

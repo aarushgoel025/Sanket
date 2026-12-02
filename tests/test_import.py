@@ -29,6 +29,7 @@ MODULES = [
     "sanket.verify.blind_test",
     "sanket.verify.pairs",
     "sanket.verify.dedupe",
+    "sanket.verify.pixel_verify",
     "sanket.verify.receipt",
     "sanket.pipeline",
     "sanket.pipeline.build_dataset",

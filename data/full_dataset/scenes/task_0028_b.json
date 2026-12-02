@@ -1,0 +1,138 @@
+{
+  "scene_id": "scene_airport_terminal_j_check_in_direct_93886",
+  "venue_id": "airport_terminal",
+  "junction_id": "j_check_in",
+  "heading": 0,
+  "entries": [
+    {
+      "dest_id": "d_immigration",
+      "label": {
+        "en": "Immigration",
+        "hi": "आव्रजन कक्ष",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 0,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_express",
+      "label": {
+        "en": "Airport Express",
+        "hi": "एयरपोर्ट एक्सप्रेस",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 315,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_lounge",
+      "label": {
+        "en": "Executive Lounge",
+        "hi": "विश्राम लाउंज",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 0,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_baggage",
+      "label": {
+        "en": "Baggage Claim",
+        "hi": "सामान प्राप्ति",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_gates_a6",
+      "label": {
+        "en": "Gates A6-A10",
+        "hi": "गेट A6-A10",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 0,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_customs_exit",
+      "label": {
+        "en": "Customs Exit",
+        "hi": "कस्टम निकास",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 225,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "distractors": [
+    {
+      "id": "distractor_1",
+      "kind": "ad",
+      "content": "Sanket Water - 100% Pure & Safe",
+      "position": [
+        0.68,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_2",
+      "kind": "number",
+      "content": "Emergency: 112",
+      "position": [
+        0.2,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_3",
+      "kind": "ad",
+      "content": "City Health Checkup - 20% Off",
+      "position": [
+        0.8,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_4",
+      "kind": "ad",
+      "content": "City Transit Card - Tap & Go",
+      "position": [
+        0.92,
+        0.04
+      ]
+    }
+  ],
+  "knobs": {
+    "n_entries": 6,
+    "scripts": [
+      "hi"
+    ],
+    "perspective_deg": 15.34,
+    "blur": 0.67,
+    "noise": 0.0476,
+    "lighting": 0.27,
+    "clutter": 4,
+    "occlusion": 0.045,
+    "jpeg_quality": 63,
+    "template": "board_list"
+  },
+  "closed_edges": [],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
+}

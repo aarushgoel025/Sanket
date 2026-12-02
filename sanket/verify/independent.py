@@ -1,11 +1,46 @@
 """Independent ground-truth answer resolution [HUMAN-OWNED].
 
 Derives an independent answer directly from the Scene entries and Task parameters
-without importing or consulting graph/solver.py or venue layout graphs.
+using self-contained trigonometric vector projection without importing graph/solver.py
+or graph/orientation.py.
 """
 
-from sanket.graph.orientation import apply_turn, to_octant
-from sanket.schema import Answer, Scene, Task
+import math
+
+from sanket.schema import Answer, Octant, Scene, Task
+
+_VECTOR_OCTANTS: tuple[tuple[int, int, Octant], ...] = (
+    (0, -1, "AHEAD"),
+    (1, -1, "AHEAD_RIGHT"),
+    (1, 0, "RIGHT"),
+    (1, 1, "BACK_RIGHT"),
+    (0, 1, "BACK"),
+    (-1, 1, "BACK_LEFT"),
+    (-1, 0, "LEFT"),
+    (-1, -1, "AHEAD_LEFT"),
+)
+
+
+def _independent_octant(arrow_angle_deg: float, turn_cw_deg: float | None = None) -> Octant:
+    """Resolve viewer-frame direction via 2D unit-vector rotation and atan2 binning."""
+    effective_cw = float(arrow_angle_deg) - float(turn_cw_deg or 0.0)
+    rad = math.radians(effective_cw)
+    # Screen coordinates: up is -y (0 deg), right is +x (90 deg)
+    vx = math.sin(rad)
+    vy = -math.cos(rad)
+
+    best_octant: Octant = "AHEAD"
+    best_dot = -2.0
+    for dx, dy, name in _VECTOR_OCTANTS:
+        mag = math.hypot(dx, dy)
+        dot = (vx * (dx / mag)) + (vy * (dy / mag))
+        if dot > best_dot:
+            best_dot = dot
+            best_octant = name
+
+    if best_dot < math.cos(math.radians(22.5)):
+        raise ValueError(f"Angle {arrow_angle_deg} is not aligned to a 45-degree octant")
+    return best_octant
 
 
 def independent_answer(scene: Scene, task: Task) -> Answer:
@@ -48,12 +83,8 @@ def independent_answer(scene: Scene, task: Task) -> Answer:
     if active_entry.status == "closed":
         return "CLOSED"
 
-    # Directional arrow reading with egocentric rotation support
-    rel = active_entry.arrow_angle
-    if task.turn_cw is not None:
-        rel = apply_turn(rel, task.turn_cw)
-
-    return to_octant(rel)
+    # Directional arrow reading using standalone vector rotation (independent of orientation.py)
+    return _independent_octant(active_entry.arrow_angle, task.turn_cw)
 
 
 __all__ = ["independent_answer"]

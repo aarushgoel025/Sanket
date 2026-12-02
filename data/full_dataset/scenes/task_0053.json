@@ -1,60 +1,77 @@
 {
-  "scene_id": "scene_railway_station_j_exit_hall_absent_76047",
+  "scene_id": "scene_railway_station_j_exit_hall_egocentric_25664",
   "venue_id": "railway_station",
   "junction_id": "j_exit_hall",
-  "heading": 135,
+  "heading": 45,
   "entries": [
     {
-      "dest_id": "d_p6",
+      "dest_id": "d_p2",
       "label": {
-        "en": "Platform 6",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
+        "en": "Platform 2",
+        "hi": "प्लेटफ़ॉर्म 2",
+        "regional": "நடைமேடை 2",
+        "regional_script": "Tamil"
       },
       "arrow_angle": 225,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_p3",
+      "dest_id": "d_p5",
       "label": {
-        "en": "Platform 3",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
+        "en": "Platform 5",
+        "hi": "प्लेटफ़ॉर्म 5",
+        "regional": "நடைமேடை 5",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 135,
+      "arrow_angle": 315,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_waiting",
+      "dest_id": "d_ticket",
       "label": {
-        "en": "Waiting Hall",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
+        "en": "Ticket Counter",
+        "hi": "टिकट खिड़की",
+        "regional": "பயணச்சீட்டு முகப்பு",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 135,
+      "arrow_angle": 225,
       "status": "open",
       "source": "permanent"
     }
   ],
-  "distractors": [],
+  "distractors": [
+    {
+      "id": "distractor_1",
+      "kind": "text",
+      "content": "Queue here",
+      "position": [
+        0.72,
+        0.92
+      ]
+    }
+  ],
   "knobs": {
     "n_entries": 3,
     "scripts": [
-      "en"
+      "en",
+      "hi",
+      "regional"
     ],
-    "perspective_deg": 4.41,
-    "blur": 1.73,
-    "noise": 0.057,
-    "lighting": 0.16,
-    "clutter": 0,
+    "perspective_deg": 17.3,
+    "blur": 2.38,
+    "noise": 0.0237,
+    "lighting": 0.25,
+    "clutter": 1,
     "occlusion": 0.062,
-    "jpeg_quality": 82,
-    "template": "board_list"
+    "jpeg_quality": 72,
+    "template": "board_gantry"
   },
-  "closed_edges": []
+  "closed_edges": [],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

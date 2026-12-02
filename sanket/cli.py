@@ -31,10 +31,29 @@ def build(
     total: Annotated[int | None, typer.Option("--total", help="Total tasks to generate")] = None,
     seed: Annotated[int | None, typer.Option("--seed", help="Master seed override")] = None,
     config: Annotated[Path | None, typer.Option("--config", help="Path to config file")] = None,
+    live_blind: Annotated[
+        bool,
+        typer.Option(
+            "--live-blind", help="Use live configured blind_model LLM instead of offline random"
+        ),
+    ] = False,
+    all_venues: Annotated[
+        bool,
+        typer.Option("--all-venues", help="Sample across all configured venues in config/venues/"),
+    ] = False,
+    multihop: Annotated[
+        bool,
+        typer.Option("--multihop", help="Include 2-board MULTI_HOP graph navigation tasks"),
+    ] = False,
 ) -> None:
     """Build dataset from venues, render scenes, verify and filter tasks."""
-    from sanket.pipeline.build_dataset import build_dataset
+    from dotenv import load_dotenv
 
+    from sanket.pipeline.build_dataset import QUESTION_TYPES, build_dataset
+
+    load_dotenv(override=False)
+
+    qtypes = [*QUESTION_TYPES, "MULTI_HOP"] if multihop else None
     typer.echo(f"Building dataset into '{out}' (target keep: {n or 'config default'})...")
     stats = build_dataset(
         out_dir=out,
@@ -42,11 +61,15 @@ def build(
         total_tasks=total,
         master_seed=seed,
         config_path=config,
+        live_blind=live_blind,
+        all_venues=all_venues,
+        question_types=qtypes,
     )
     typer.echo(
-        f"Build complete: kept {stats['total_kept']} tasks out of {stats['total_generated']} generated."
+        f"Build complete: kept {stats['total_kept']} tasks out of {stats['total_generated']} generated "
+        f"({stats.get('tasks_per_min', 0)} tasks/min)."
     )
-    typer.echo(f"Pairs built: {stats['pairs_built']}")
+    typer.echo(f"Pairs built: {stats['pairs_built']} | Blind filter: {stats.get('blind_adapter')}")
 
 
 @app.command()
@@ -89,10 +112,24 @@ def eval(
         Path | None,
         typer.Option("--config", help="Path to models.yaml"),
     ] = None,
+    prompt_version: Annotated[
+        str | None,
+        typer.Option(
+            "--prompt-version",
+            help="Prompt template version for cache key isolation (defaults to default.yaml).",
+        ),
+    ] = None,
 ) -> None:
     """Evaluate multimodal models in image and text modes with caching and rate limiting."""
+    from dotenv import load_dotenv
+
+    from sanket.config import load_default_config
     from sanket.evaluate.runner import run_evaluation
     from sanket.schema import Task
+
+    load_dotenv(override=False)
+
+    effective_prompt_version = prompt_version or load_default_config().prompt_version
 
     # Resolve tasks path
     resolved_tasks: Path
@@ -123,13 +160,24 @@ def eval(
                 continue
             task_obj = Task.model_validate_json(line)
             if task_obj.gold == target_octant:
-                raw_img = Path(task_obj.image_path)
-                if not raw_img.is_absolute() and not raw_img.exists():
-                    cand = resolved_tasks.parent / raw_img
-                    if cand.exists():
-                        task_obj.image_path = str(cand)
-                    elif (resolved_tasks.parent / "images" / raw_img.name).exists():
-                        task_obj.image_path = str(resolved_tasks.parent / "images" / raw_img.name)
+                from sanket.config import resolve_data_path
+
+                if task_obj.image_path:
+                    resolved_img = resolve_data_path(
+                        task_obj.image_path,
+                        extra_bases=(resolved_tasks.parent,),
+                        subdir="images",
+                    )
+                    if resolved_img.exists():
+                        task_obj.image_path = resolved_img.as_posix()
+                if task_obj.scene_path:
+                    resolved_sc = resolve_data_path(
+                        task_obj.scene_path,
+                        extra_bases=(resolved_tasks.parent,),
+                        subdir="scenes",
+                    )
+                    if resolved_sc.exists():
+                        task_obj.scene_path = resolved_sc.as_posix()
                 filtered_list.append(task_obj)
         typer.echo(
             f"Direction filter active: {target_octant} ({direction}°) -> {len(filtered_list)} matching tasks"
@@ -142,12 +190,15 @@ def eval(
     effective_modes = ["image"] if set_choice.lower() == "real" else (modes or ["image", "text"])
 
     typer.echo(f"Running evaluation on '{resolved_tasks}' (set: {set_choice})...")
-    typer.echo(f"Modes: {effective_modes} | Models: {models or 'all enabled'}")
+    typer.echo(
+        f"Modes: {effective_modes} | Models: {models or 'all enabled'} | Prompt: {effective_prompt_version}"
+    )
 
     _results, metrics = run_evaluation(
         tasks=eval_tasks_input,
         models=models,
         modes=effective_modes,
+        prompt_version=effective_prompt_version,
         results_file=out,
         limit=limit,
         models_config_path=config,
@@ -181,7 +232,7 @@ def eval(
     if metrics.get("pair_consistency") is not None:
         typer.echo(f"Counterfactual Pair Consistency: {metrics['pair_consistency'] * 100:.2f}%")
     if metrics.get("perception_gap") is not None:
-        typer.echo(f"Perception Gap (image - text): {metrics['perception_gap'] * 100:.2f}%")
+        typer.echo(f"Perception Gap (text - image): {metrics['perception_gap'] * 100:.2f}%")
 
     typer.echo(f"\nResults appended to: {out}")
 
@@ -312,6 +363,81 @@ def report(
     typer.echo(f"Validation report generated: {val_file}")
     typer.echo(f"Findings report generated:   {find_file}")
     typer.echo(f"Figures exported to:         {reports_dir / 'figures'}")
+
+
+@app.command()
+def export(
+    tasks: Annotated[
+        Path,
+        typer.Option("--tasks", "-t", help="Path to verified tasks.jsonl dataset"),
+    ] = Path("data/full_dataset/tasks.jsonl"),
+    out: Annotated[
+        Path,
+        typer.Option("--out", "-o", help="Output JSONL export file path"),
+    ] = Path("data/full_dataset/rlvr_export.jsonl"),
+    fmt: Annotated[
+        str,
+        typer.Option("--format", "-f", help="Export schema format: 'rlvr' or 'inspect'"),
+    ] = "rlvr",
+) -> None:
+    """Export verified benchmark tasks into RLVR post-training or eval-harness JSONL."""
+    import json
+
+    from sanket.schema import Task
+
+    if not tasks.exists():
+        typer.echo(f"Error: Tasks file not found at '{tasks}'.", err=True)
+        raise typer.Exit(code=1)
+
+    fmt_norm = fmt.strip().lower()
+    if fmt_norm not in ("rlvr", "inspect"):
+        typer.echo(f"Error: Unsupported export format '{fmt}'. Use 'rlvr' or 'inspect'.", err=True)
+        raise typer.Exit(code=1)
+
+    out.parent.mkdir(parents=True, exist_ok=True)
+    exported = 0
+    with open(out, "w", encoding="utf-8") as fout:
+        for line in tasks.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            t = Task.model_validate_json(line)
+            if fmt_norm == "rlvr":
+                record = {
+                    "id": t.task_id,
+                    "prompt": t.question,
+                    "image": Path(t.image_path.replace("\\", "/")).as_posix(),
+                    "options": t.options,
+                    "ground_truth": t.gold,
+                    "reward_spec": {
+                        "type": "deterministic_exact_match",
+                        "format": "ANSWER: <OPTION>",
+                        "verified_by_construction": bool(t.receipt and t.receipt.agree),
+                    },
+                    "metadata": {
+                        "qtype": t.qtype,
+                        "skill_tags": t.skill_tags,
+                        "difficulty": t.difficulty,
+                        "pair_id": t.pair_id,
+                        "pair_role": t.pair_role,
+                    },
+                }
+            else:
+                record = {
+                    "id": t.task_id,
+                    "input": t.question,
+                    "choices": t.options,
+                    "target": t.gold,
+                    "metadata": {
+                        "image": Path(t.image_path.replace("\\", "/")).as_posix(),
+                        "qtype": t.qtype,
+                        "skill_tags": t.skill_tags,
+                        "difficulty": t.difficulty,
+                    },
+                }
+            fout.write(json.dumps(record, ensure_ascii=False) + "\n")
+            exported += 1
+
+    typer.echo(f"Exported {exported} verified tasks ({fmt_norm} format) to '{out}'.")
 
 
 if __name__ == "__main__":

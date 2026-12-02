@@ -165,7 +165,7 @@ def _default_consequence(qtype: str, consequences_map: dict[str, dict[str, Any]]
 
     if q_upper in {"CLOSURE", "OVERRIDE"}:
         severity = "CRITICAL"
-    elif q_upper in {"BINDING", "EGOCENTRIC", "REAL"}:
+    elif q_upper in {"BINDING", "EGOCENTRIC", "MULTI_HOP", "REAL"}:
         severity = "HIGH"
     else:
         severity = "MEDIUM"
@@ -245,7 +245,8 @@ def select_curated_failures(
         tid = str(case.get("task_id", ""))
         qt = str(case.get("qtype", "DIRECT"))
         gold = str(case.get("gold", "UNKNOWN"))
-        pred = str(case.get("parsed_answer") or "UNPARSEABLE")
+        raw_pred = case.get("parsed_answer")
+        pred = "UNPARSEABLE" if raw_pred is None or pd.isna(raw_pred) else str(raw_pred)
         model_id = str(case.get("model_id", ""))
         mode = str(case.get("mode", "image"))
         task_info = t_map.get(tid, {})

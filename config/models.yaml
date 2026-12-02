@@ -1,18 +1,63 @@
 models:
   - name: gemini_flash
     adapter: gemini
-    model_id: REPLACE_WITH_MODEL_ID
-    rpm: 10
+    model_id: "gemini-2.5-flash"
+    api_key_env: "GEMINI_API_KEY"
+    rpm: 15
     enabled: true
-  - name: or_vision
+  - name: gemini_31_lite
+    adapter: gemini
+    model_id: "gemini-3.1-flash-lite"
+    api_key_env: "GEMINI_API_KEY"
+    rpm: 15
+    enabled: true
+  - name: nova_lite
     adapter: openai_compat
     base_url: "https://openrouter.ai/api/v1"
-    model_id: REPLACE_WITH_MODEL_ID
-    rpm: 10
+    api_key_env: "OPENROUTER_API_KEY"
+    model_id: "amazon/nova-lite-v1"
+    rpm: 20
     enabled: true
+  - name: qwen_flash
+    adapter: openai_compat
+    base_url: "https://openrouter.ai/api/v1"
+    api_key_env: "OPENROUTER_API_KEY"
+    model_id: "qwen/qwen3.7-flash"
+    rpm: 20
+    enabled: true
+  - name: glm_flash
+    adapter: openai_compat
+    base_url: "https://openrouter.ai/api/v1"
+    api_key_env: "OPENROUTER_API_KEY"
+    model_id: "z-ai/glm-5.3-flash"
+    rpm: 20
+    enabled: true
+  - name: mistral_vision
+    adapter: openai_compat
+    base_url: "https://api.mistral.ai/v1"
+    api_key_env: "MISTRAL_API_KEY"
+    model_id: "ministral-14b-2512"
+    rpm: 1.8
+    enabled: true
+  - name: nemotron_vl
+    adapter: openai_compat
+    base_url: "https://openrouter.ai/api/v1"
+    api_key_env: "OPENROUTER_API_KEY"
+    model_id: "nvidia/nemotron-3.5-super-vl:free"
+    rpm: 12
+    enabled: true
+  - name: gpt4o_mini
+    adapter: openai_compat
+    base_url: "https://openrouter.ai/api/v1"
+    api_key_env: "OPENROUTER_API_KEY"
+    model_id: "openai/gpt-4o-mini"
+    rpm: 20
+    enabled: false
   - name: qwen_vl
-    adapter: hf_qwen
-    model_id: REPLACE_WITH_MODEL_ID
-    rpm: 10
+    adapter: openai_compat
+    base_url: "https://openrouter.ai/api/v1"
+    api_key_env: "OPENROUTER_API_KEY"
+    model_id: "qwen/qwen3-vl-30b-a3b-instruct"
+    rpm: 20
     enabled: false
 blind_model: gemini_flash

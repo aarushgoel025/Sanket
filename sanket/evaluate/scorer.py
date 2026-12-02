@@ -66,7 +66,7 @@ def compute_metrics(results: list[EvaluationResult]) -> dict[str, Any]:
     - Accuracy broken down by evaluation mode (image vs text)
     - Hallucination rate (directional choice when gold is NOT_INDICATED)
     - Counterfactual pair consistency (both pair members correct)
-    - Perception gap (image mode accuracy minus text mode accuracy)
+    - Perception gap (text mode accuracy minus image mode accuracy)
 
     Args:
         results: List of evaluated task results.
@@ -147,9 +147,9 @@ def compute_metrics(results: list[EvaluationResult]) -> dict[str, Any]:
     else:
         pair_consistency = None
 
-    # Perception gap: image accuracy - text accuracy
+    # Perception gap: text accuracy - image accuracy (matches analysis/metrics.py)
     if "image" in by_mode and "text" in by_mode:
-        perception_gap = round(by_mode["image"]["accuracy"] - by_mode["text"]["accuracy"], 4)
+        perception_gap = round(by_mode["text"]["accuracy"] - by_mode["image"]["accuracy"], 4)
     else:
         perception_gap = None
 

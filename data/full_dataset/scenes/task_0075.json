@@ -1,49 +1,25 @@
 {
-  "scene_id": "scene_railway_station_j_platform_end_override_92646",
-  "venue_id": "railway_station",
-  "junction_id": "j_platform_end",
+  "scene_id": "scene_metro_interchange_j_magenta_concourse_absent_11912",
+  "venue_id": "metro_interchange",
+  "junction_id": "j_magenta_concourse",
   "heading": 90,
   "entries": [
     {
-      "dest_id": "d_exit",
+      "dest_id": "d_magenta_north",
       "label": {
-        "en": "Main Exit",
+        "en": "Magenta Line Northbound",
         "hi": null,
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 90,
+      "arrow_angle": 270,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_p4",
+      "dest_id": "d_magenta_south",
       "label": {
-        "en": "Platform 4",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 180,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_lift",
-      "label": {
-        "en": "Lift",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 90,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_ticket",
-      "label": {
-        "en": "Ticket Counter",
+        "en": "Magenta Line Southbound",
         "hi": null,
         "regional": null,
         "regional_script": null
@@ -53,9 +29,9 @@
       "source": "permanent"
     },
     {
-      "dest_id": "d_p6",
+      "dest_id": "d_blue_east",
       "label": {
-        "en": "Platform 6",
+        "en": "Blue Line Eastbound",
         "hi": null,
         "regional": null,
         "regional_script": null
@@ -65,47 +41,59 @@
       "source": "permanent"
     },
     {
-      "dest_id": "d_waiting",
+      "dest_id": "d_restroom",
       "label": {
-        "en": "Waiting Hall",
+        "en": "Restrooms",
         "hi": null,
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 180,
+      "arrow_angle": 45,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_p2",
+      "dest_id": "d_helpdesk",
       "label": {
-        "en": "Platform 2",
+        "en": "Customer Care",
         "hi": null,
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 180,
+      "arrow_angle": 45,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_lift",
+      "dest_id": "d_blue_west",
       "label": {
-        "en": "Lift",
+        "en": "Blue Line Westbound",
         "hi": null,
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 180,
+      "arrow_angle": 0,
       "status": "open",
-      "source": "temporary_notice"
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_gate2",
+      "label": {
+        "en": "Gate 2 Bus Bay",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 45,
+      "status": "open",
+      "source": "permanent"
     }
   ],
   "distractors": [
     {
       "id": "distractor_1",
-      "kind": "ad",
-      "content": "City Transit Card - Tap & Go",
+      "kind": "icon",
+      "content": "first_aid",
       "position": [
         0.92,
         0.04
@@ -114,7 +102,7 @@
     {
       "id": "distractor_2",
       "kind": "number",
-      "content": "Bay 07",
+      "content": "Pillar 14",
       "position": [
         0.08,
         0.04
@@ -135,10 +123,10 @@
     "jpeg_quality": 72,
     "template": "board_list"
   },
-  "closed_edges": [
-    [
-      "j_exit_hall",
-      "j_concourse"
-    ]
-  ]
+  "closed_edges": [],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

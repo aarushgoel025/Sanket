@@ -1,14 +1,14 @@
 {
-  "scene_id": "scene_hospital_j_north_wing_closure_77316",
-  "venue_id": "hospital",
-  "junction_id": "j_north_wing",
+  "scene_id": "scene_airport_terminal_j_security_hub_direct_77316",
+  "venue_id": "airport_terminal",
+  "junction_id": "j_security_hub",
   "heading": 225,
   "entries": [
     {
-      "dest_id": "d_exit",
+      "dest_id": "d_express",
       "label": {
-        "en": "Main Exit",
-        "hi": "निकास",
+        "en": "Airport Express",
+        "hi": "एयरपोर्ट एक्सप्रेस",
         "regional": null,
         "regional_script": null
       },
@@ -17,15 +17,15 @@
       "source": "permanent"
     },
     {
-      "dest_id": "d_radiology",
+      "dest_id": "d_immigration",
       "label": {
-        "en": "Radiology",
-        "hi": "रेडियोलॉजी",
+        "en": "Immigration",
+        "hi": "आव्रजन कक्ष",
         "regional": null,
         "regional_script": null
       },
       "arrow_angle": 135,
-      "status": "closed",
+      "status": "open",
       "source": "permanent"
     }
   ],
@@ -45,10 +45,10 @@
     "jpeg_quality": 83,
     "template": "board_list"
   },
-  "closed_edges": [
-    [
-      "j_north_wing",
-      "d_radiology"
-    ]
-  ]
+  "closed_edges": [],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

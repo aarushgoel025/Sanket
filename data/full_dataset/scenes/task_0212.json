@@ -1,42 +1,42 @@
 {
-  "scene_id": "scene_hospital_j_corridor_east_closure_40681",
-  "venue_id": "hospital",
-  "junction_id": "j_corridor_east",
+  "scene_id": "scene_metro_interchange_j_gate_hall_closure_40681",
+  "venue_id": "metro_interchange",
+  "junction_id": "j_gate_hall",
   "heading": 270,
   "entries": [
     {
-      "dest_id": "d_radiology",
+      "dest_id": "d_magenta_south",
       "label": {
-        "en": "Radiology",
-        "hi": "रेडियोलॉजी",
-        "regional": null,
-        "regional_script": null
+        "en": "Magenta Line Southbound",
+        "hi": "मैजेंटा लाइन दक्षिण दिशा",
+        "regional": "மெஜந்தா வழித்தடம் தெற்கு",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 45,
+      "arrow_angle": 90,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_canteen",
+      "dest_id": "d_blue_east",
       "label": {
-        "en": "Canteen",
-        "hi": "कैंटीन",
-        "regional": null,
-        "regional_script": null
+        "en": "Blue Line Eastbound",
+        "hi": "ब्लू लाइन पूर्व दिशा",
+        "regional": "நீல வழித்தடம் கிழக்கு",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 180,
+      "arrow_angle": 135,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_pharmacy",
+      "dest_id": "d_magenta_north",
       "label": {
-        "en": "Pharmacy",
-        "hi": "दवाखाना",
-        "regional": null,
-        "regional_script": null
+        "en": "Magenta Line Northbound",
+        "hi": "मैजेंटा लाइन उत्तर दिशा",
+        "regional": "மெஜந்தா வழித்தடம் வடக்கு",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 0,
+      "arrow_angle": 90,
       "status": "closed",
       "source": "permanent"
     }
@@ -64,7 +64,6 @@
   "knobs": {
     "n_entries": 3,
     "scripts": [
-      "en",
       "hi",
       "regional"
     ],
@@ -79,8 +78,13 @@
   },
   "closed_edges": [
     [
-      "j_atrium",
-      "d_pharmacy"
+      "j_magenta_concourse",
+      "d_magenta_north"
     ]
-  ]
+  ],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

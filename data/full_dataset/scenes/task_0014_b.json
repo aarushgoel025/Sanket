@@ -1,0 +1,120 @@
+{
+  "scene_id": "scene_metro_interchange_j_blue_concourse_direct_31428",
+  "venue_id": "metro_interchange",
+  "junction_id": "j_blue_concourse",
+  "heading": 315,
+  "entries": [
+    {
+      "dest_id": "d_gate2",
+      "label": {
+        "en": "Gate 2 Bus Bay",
+        "hi": "गेट 2 बस बे",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 270,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_tvm",
+      "label": {
+        "en": "Ticket Vending",
+        "hi": "टिकट मशीन",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 270,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_magenta_south",
+      "label": {
+        "en": "Magenta Line Southbound",
+        "hi": "मैजेंटा लाइन दक्षिण दिशा",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 315,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_restroom",
+      "label": {
+        "en": "Restrooms",
+        "hi": "प्रसाधन कक्ष",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 0,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_gate1",
+      "label": {
+        "en": "Gate 1 City Exit",
+        "hi": "गेट 1 शहर निकास",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 270,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_blue_west",
+      "label": {
+        "en": "Blue Line Westbound",
+        "hi": "ब्लू लाइन पश्चिम दिशा",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "distractors": [
+    {
+      "id": "distractor_1",
+      "kind": "ad",
+      "content": "Metro Cafe - Fresh Coffee & Tea",
+      "position": [
+        0.92,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_2",
+      "kind": "number",
+      "content": "Helpline: 139",
+      "position": [
+        0.68,
+        0.04
+      ]
+    }
+  ],
+  "knobs": {
+    "n_entries": 6,
+    "scripts": [
+      "hi"
+    ],
+    "perspective_deg": 0.62,
+    "blur": 0.56,
+    "noise": 0.0581,
+    "lighting": 0.24,
+    "clutter": 2,
+    "occlusion": 0.017,
+    "jpeg_quality": 92,
+    "template": "board_list"
+  },
+  "closed_edges": [],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
+}

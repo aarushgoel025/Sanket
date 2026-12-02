@@ -19,7 +19,13 @@ export const ModelEvaluator: React.FC<ModelEvaluatorProps> = ({ taskId }) => {
     { id: "oracle", label: "Oracle (Ground Truth Verifier)", badge: "Instant" },
     { id: "random_baseline", label: "Random Baseline (~10% Chance)", badge: "Baseline" },
     { id: "always_ahead", label: "Always AHEAD (Heuristic)", badge: "Bias Test" },
-    { id: "gemini_flash", label: "Gemini 1.5 Flash (Vision-Language)", badge: "VLM" },
+    { id: "gemini_flash", label: "Gemini 2.5 Flash (Google AI)", badge: "VLM" },
+    { id: "gemini_31_lite", label: "Gemini 3.1 Flash-Lite (Google AI)", badge: "VLM" },
+    { id: "nova_lite", label: "Amazon Nova Lite (OpenRouter)", badge: "VLM" },
+    { id: "qwen_flash", label: "Qwen 3.7 Flash (OpenRouter)", badge: "VLM" },
+    { id: "glm_flash", label: "GLM 5.3 Flash (OpenRouter)", badge: "VLM" },
+    { id: "mistral_vision", label: "Mistral 14B Vision (Mistral AI)", badge: "VLM" },
+    { id: "nemotron_vl", label: "NVIDIA Nemotron 3.5 VL (Free)", badge: "VLM" },
   ];
 
   const handleAsk = async () => {
@@ -33,7 +39,7 @@ export const ModelEvaluator: React.FC<ModelEvaluatorProps> = ({ taskId }) => {
           task_id: taskId,
           model_name: model,
           mode: mode,
-          prompt_version: "v1",
+          prompt_version: "v2",
         }),
       });
 

@@ -42,6 +42,10 @@ def test_parse_all_canonical_options(option: str) -> None:
         ("ANSWER: **AHEAD**", "AHEAD"),
         ("**ANSWER: CLOSED**", "CLOSED"),
         ("**Answer**: **NOT_INDICATED**", "NOT_INDICATED"),
+        # Harmless trailing punctuation on final answer line
+        ("ANSWER: LEFT.", "LEFT"),
+        ("**ANSWER: AHEAD_RIGHT.**", "AHEAD_RIGHT"),
+        ("ANSWER: NOT INDICATED!", "NOT_INDICATED"),
         # Multiline responses with reasoning before answer
         (
             "Based on the concourse layout, follow the arrow.\nANSWER: RIGHT",

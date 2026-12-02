@@ -1,9 +1,21 @@
 {
-  "scene_id": "scene_railway_station_j_fob_absent_48485",
+  "scene_id": "scene_railway_station_j_exit_hall_egocentric_48485",
   "venue_id": "railway_station",
-  "junction_id": "j_fob",
-  "heading": 90,
+  "junction_id": "j_exit_hall",
+  "heading": 180,
   "entries": [
+    {
+      "dest_id": "d_p5",
+      "label": {
+        "en": "Platform 5",
+        "hi": "प्लेटफ़ॉर्म 5",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
+    },
     {
       "dest_id": "d_p4",
       "label": {
@@ -12,7 +24,7 @@
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 315,
+      "arrow_angle": 90,
       "status": "open",
       "source": "permanent"
     },
@@ -24,19 +36,7 @@
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 0,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_p2",
-      "label": {
-        "en": "Platform 2",
-        "hi": "प्लेटफ़ॉर्म 2",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 225,
+      "arrow_angle": 180,
       "status": "open",
       "source": "permanent"
     },
@@ -48,15 +48,15 @@
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 270,
+      "arrow_angle": 90,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_waiting",
+      "dest_id": "d_p2",
       "label": {
-        "en": "Waiting Hall",
-        "hi": "प्रतीक्षालय",
+        "en": "Platform 2",
+        "hi": "प्लेटफ़ॉर्म 2",
         "regional": null,
         "regional_script": null
       },
@@ -125,17 +125,21 @@
     "n_entries": 5,
     "scripts": [
       "en",
-      "hi",
-      "regional"
+      "hi"
     ],
-    "perspective_deg": 23.07,
-    "blur": 0.15,
-    "noise": 0.0571,
-    "lighting": 0.25,
+    "perspective_deg": 1.5,
+    "blur": 2.38,
+    "noise": 0.0373,
+    "lighting": 0.18,
     "clutter": 6,
     "occlusion": 0.11,
-    "jpeg_quality": 76,
+    "jpeg_quality": 85,
     "template": "board_list"
   },
-  "closed_edges": []
+  "closed_edges": [],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

@@ -1,18 +1,18 @@
 {
-  "scene_id": "scene_railway_station_j_fob_binding_75243",
-  "venue_id": "railway_station",
-  "junction_id": "j_fob",
-  "heading": 0,
+  "scene_id": "scene_hospital_j_atrium_closure_77055",
+  "venue_id": "hospital",
+  "junction_id": "j_atrium",
+  "heading": 180,
   "entries": [
     {
-      "dest_id": "d_p3",
+      "dest_id": "d_lift",
       "label": {
-        "en": "Platform 3",
-        "hi": "प्लेटफ़ॉर्म 3",
+        "en": "Lift",
+        "hi": "लिफ्ट",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 0,
+      "arrow_angle": 270,
       "status": "open",
       "source": "permanent"
     },
@@ -24,15 +24,15 @@
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 180,
+      "arrow_angle": 45,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_p6",
+      "dest_id": "d_emergency",
       "label": {
-        "en": "Platform 6",
-        "hi": "प्लेटफ़ॉर्म 6",
+        "en": "Emergency",
+        "hi": "आपातकालीन",
         "regional": null,
         "regional_script": null
       },
@@ -41,10 +41,10 @@
       "source": "permanent"
     },
     {
-      "dest_id": "d_p5",
+      "dest_id": "d_opd",
       "label": {
-        "en": "Platform 5",
-        "hi": "प्लेटफ़ॉर्म 5",
+        "en": "OPD",
+        "hi": "बाह्य रोगी विभाग",
         "regional": null,
         "regional_script": null
       },
@@ -53,10 +53,22 @@
       "source": "permanent"
     },
     {
-      "dest_id": "d_p2",
+      "dest_id": "d_reception",
       "label": {
-        "en": "Platform 2",
-        "hi": "प्लेटफ़ॉर्म 2",
+        "en": "Reception",
+        "hi": "स्वागत कक्ष",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 0,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_pharmacy",
+      "label": {
+        "en": "Pharmacy",
+        "hi": "दवाखाना",
         "regional": null,
         "regional_script": null
       },
@@ -65,94 +77,37 @@
       "source": "permanent"
     },
     {
-      "dest_id": "d_p1",
+      "dest_id": "d_radiology",
       "label": {
-        "en": "Platform 1",
-        "hi": "प्लेटफ़ॉर्म 1",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 270,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_p4",
-      "label": {
-        "en": "Platform 4",
-        "hi": "प्लेटफ़ॉर्म 4",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 45,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_waiting",
-      "label": {
-        "en": "Waiting Hall",
-        "hi": "प्रतीक्षालय",
+        "en": "Radiology",
+        "hi": "रेडियोलॉजी",
         "regional": null,
         "regional_script": null
       },
       "arrow_angle": 180,
       "status": "open",
       "source": "permanent"
+    },
+    {
+      "dest_id": "d_canteen",
+      "label": {
+        "en": "Canteen",
+        "hi": "कैंटीन",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 270,
+      "status": "closed",
+      "source": "permanent"
     }
   ],
   "distractors": [
     {
       "id": "distractor_1",
-      "kind": "number",
-      "content": "Bay 07",
-      "position": [
-        0.2,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_2",
       "kind": "ad",
-      "content": "Chai & Snacks - Platform 1",
-      "position": [
-        0.08,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_3",
-      "kind": "icon",
-      "content": "wifi",
-      "position": [
-        0.44,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_4",
-      "kind": "number",
-      "content": "Sign ID: #402",
+      "content": "Metro Cafe - Fresh Coffee & Tea",
       "position": [
         0.56,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_5",
-      "kind": "icon",
-      "content": "escalator",
-      "position": [
-        0.32,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_6",
-      "kind": "text",
-      "content": "Silence zone",
-      "position": [
-        0.92,
         0.04
       ]
     }
@@ -163,14 +118,24 @@
       "en",
       "hi"
     ],
-    "perspective_deg": 17.88,
-    "blur": 1.93,
-    "noise": 0.0369,
-    "lighting": 0.2,
-    "clutter": 6,
+    "perspective_deg": 23.77,
+    "blur": 1.79,
+    "noise": 0.0464,
+    "lighting": 0.25,
+    "clutter": 1,
     "occlusion": 0.139,
-    "jpeg_quality": 65,
-    "template": "board_grid"
+    "jpeg_quality": 78,
+    "template": "board_list"
   },
-  "closed_edges": []
+  "closed_edges": [
+    [
+      "j_corridor_east",
+      "d_canteen"
+    ]
+  ],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

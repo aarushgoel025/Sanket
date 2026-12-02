@@ -1,0 +1,102 @@
+{
+  "scene_id": "scene_metro_interchange_j_magenta_concourse_absent_96732",
+  "venue_id": "metro_interchange",
+  "junction_id": "j_magenta_concourse",
+  "heading": 225,
+  "entries": [
+    {
+      "dest_id": "d_tvm",
+      "label": {
+        "en": "Ticket Vending",
+        "hi": "टिकट मशीन",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 270,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_magenta_south",
+      "label": {
+        "en": "Magenta Line Southbound",
+        "hi": "मैजेंटा लाइन दक्षिण दिशा",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 45,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_helpdesk",
+      "label": {
+        "en": "Customer Care",
+        "hi": "ग्राहक सेवा केंद्र",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 270,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_elevator",
+      "label": {
+        "en": "Station Lift",
+        "hi": "स्टेशन लिफ्ट",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 270,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_gate1",
+      "label": {
+        "en": "Gate 1 City Exit",
+        "hi": "गेट 1 शहर निकास",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 270,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_restroom",
+      "label": {
+        "en": "Restrooms",
+        "hi": "प्रसाधन कक्ष",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 270,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "distractors": [],
+  "knobs": {
+    "n_entries": 6,
+    "scripts": [
+      "en",
+      "hi"
+    ],
+    "perspective_deg": 16.65,
+    "blur": 2.18,
+    "noise": 0.0581,
+    "lighting": 0.18,
+    "clutter": 0,
+    "occlusion": 0.097,
+    "jpeg_quality": 84,
+    "template": "board_list"
+  },
+  "closed_edges": [],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
+}

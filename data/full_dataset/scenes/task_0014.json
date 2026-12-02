@@ -1,26 +1,38 @@
 {
-  "scene_id": "scene_railway_station_j_concourse_closure_31428",
-  "venue_id": "railway_station",
-  "junction_id": "j_concourse",
+  "scene_id": "scene_metro_interchange_j_blue_concourse_direct_31428",
+  "venue_id": "metro_interchange",
+  "junction_id": "j_blue_concourse",
   "heading": 315,
   "entries": [
     {
-      "dest_id": "d_p4",
+      "dest_id": "d_gate2",
       "label": {
-        "en": "Platform 4",
-        "hi": "प्लेटफ़ॉर्म 4",
+        "en": "Gate 2 Bus Bay",
+        "hi": "गेट 2 बस बे",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 45,
+      "arrow_angle": 270,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_waiting",
+      "dest_id": "d_tvm",
       "label": {
-        "en": "Waiting Hall",
-        "hi": "प्रतीक्षालय",
+        "en": "Ticket Vending",
+        "hi": "टिकट मशीन",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 270,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_magenta_south",
+      "label": {
+        "en": "Magenta Line Southbound",
+        "hi": "मैजेंटा लाइन दक्षिण दिशा",
         "regional": null,
         "regional_script": null
       },
@@ -29,50 +41,38 @@
       "source": "permanent"
     },
     {
-      "dest_id": "d_p3",
+      "dest_id": "d_restroom",
       "label": {
-        "en": "Platform 3",
-        "hi": "प्लेटफ़ॉर्म 3",
+        "en": "Restrooms",
+        "hi": "प्रसाधन कक्ष",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 45,
+      "arrow_angle": 315,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_toilets",
+      "dest_id": "d_gate1",
       "label": {
-        "en": "Toilets",
-        "hi": "शौचालय",
+        "en": "Gate 1 City Exit",
+        "hi": "गेट 1 शहर निकास",
         "regional": null,
         "regional_script": null
       },
       "arrow_angle": 270,
-      "status": "closed",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_p2",
-      "label": {
-        "en": "Platform 2",
-        "hi": "प्लेटफ़ॉर्म 2",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 45,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_lift",
+      "dest_id": "d_blue_west",
       "label": {
-        "en": "Lift",
-        "hi": "लिफ्ट",
+        "en": "Blue Line Westbound",
+        "hi": "ब्लू लाइन पश्चिम दिशा",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 0,
+      "arrow_angle": 180,
       "status": "open",
       "source": "permanent"
     }
@@ -100,9 +100,7 @@
   "knobs": {
     "n_entries": 6,
     "scripts": [
-      "en",
-      "hi",
-      "regional"
+      "hi"
     ],
     "perspective_deg": 0.62,
     "blur": 0.56,
@@ -113,10 +111,10 @@
     "jpeg_quality": 92,
     "template": "board_list"
   },
-  "closed_edges": [
-    [
-      "j_concourse",
-      "d_toilets"
-    ]
-  ]
+  "closed_edges": [],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

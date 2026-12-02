@@ -1,88 +1,88 @@
 {
-  "scene_id": "scene_railway_station_j_platform_end_absent_44755",
-  "venue_id": "railway_station",
-  "junction_id": "j_platform_end",
+  "scene_id": "scene_hospital_j_north_wing_closure_91743",
+  "venue_id": "hospital",
+  "junction_id": "j_north_wing",
   "heading": 270,
   "entries": [
     {
-      "dest_id": "d_p6",
+      "dest_id": "d_exit",
       "label": {
-        "en": "Platform 6",
-        "hi": "प्लेटफ़ॉर्म 6",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 180,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_p3",
-      "label": {
-        "en": "Platform 3",
-        "hi": "प्लेटफ़ॉर्म 3",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 0,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_p2",
-      "label": {
-        "en": "Platform 2",
-        "hi": "प्लेटफ़ॉर्म 2",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 0,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_p1",
-      "label": {
-        "en": "Platform 1",
-        "hi": "प्लेटफ़ॉर्म 1",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 0,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_toilets",
-      "label": {
-        "en": "Toilets",
-        "hi": "शौचालय",
-        "regional": null,
-        "regional_script": null
+        "en": "Main Exit",
+        "hi": "निकास",
+        "regional": "முதன்மை வெளியேற்றம்",
+        "regional_script": "Tamil"
       },
       "arrow_angle": 270,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_waiting",
+      "dest_id": "d_lift",
       "label": {
-        "en": "Waiting Hall",
-        "hi": "प्रतीक्षालय",
-        "regional": null,
-        "regional_script": null
+        "en": "Lift",
+        "hi": "लिफ्ट",
+        "regional": "மின்தூக்கி",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 270,
+      "arrow_angle": 225,
+      "status": "closed",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_opd",
+      "label": {
+        "en": "OPD",
+        "hi": "बाह्य रोगी विभाग",
+        "regional": "புறநோயாளி பிரிவு",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 315,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_ticket",
+      "dest_id": "d_lab",
       "label": {
-        "en": "Ticket Counter",
-        "hi": "टिकट खिड़की",
-        "regional": null,
-        "regional_script": null
+        "en": "Pathology Lab",
+        "hi": "जांच प्रयोगशाला",
+        "regional": "ஆய்வகம்",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 45,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_radiology",
+      "label": {
+        "en": "Radiology",
+        "hi": "रेडियोलॉजी",
+        "regional": "கதிரியக்கவியல்",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 90,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_emergency",
+      "label": {
+        "en": "Emergency",
+        "hi": "आपातकालीन",
+        "regional": "அவசர சிகிச்சை",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 315,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_reception",
+      "label": {
+        "en": "Reception",
+        "hi": "स्वागत कक्ष",
+        "regional": "வரவேற்பு",
+        "regional_script": "Tamil"
       },
       "arrow_angle": 270,
       "status": "open",
@@ -92,15 +92,24 @@
   "distractors": [
     {
       "id": "distractor_1",
-      "kind": "number",
-      "content": "Bay 07",
+      "kind": "ad",
+      "content": "Kashi Souvenirs & Book Depot",
       "position": [
-        0.56,
+        0.92,
         0.04
       ]
     },
     {
       "id": "distractor_2",
+      "kind": "number",
+      "content": "Bay 07",
+      "position": [
+        0.8,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_3",
       "kind": "ad",
       "content": "Kashi Souvenirs & Book Depot",
       "position": [
@@ -109,16 +118,16 @@
       ]
     },
     {
-      "id": "distractor_3",
+      "id": "distractor_4",
       "kind": "ad",
       "content": "City Transit Card - Tap & Go",
       "position": [
-        0.68,
+        0.56,
         0.04
       ]
     },
     {
-      "id": "distractor_4",
+      "id": "distractor_5",
       "kind": "text",
       "content": "Mind the gap",
       "position": [
@@ -127,20 +136,11 @@
       ]
     },
     {
-      "id": "distractor_5",
+      "id": "distractor_6",
       "kind": "icon",
       "content": "fire_extinguisher",
       "position": [
         0.44,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_6",
-      "kind": "ad",
-      "content": "Chai & Snacks - Platform 1",
-      "position": [
-        0.92,
         0.04
       ]
     }
@@ -149,7 +149,8 @@
     "n_entries": 7,
     "scripts": [
       "en",
-      "hi"
+      "hi",
+      "regional"
     ],
     "perspective_deg": 11.39,
     "blur": 0.04,
@@ -160,5 +161,15 @@
     "jpeg_quality": 77,
     "template": "board_list"
   },
-  "closed_edges": []
+  "closed_edges": [
+    [
+      "j_corridor_east",
+      "d_lift"
+    ]
+  ],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

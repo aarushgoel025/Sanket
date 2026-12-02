@@ -1,62 +1,14 @@
 {
-  "scene_id": "scene_railway_station_j_concourse_override_49384",
-  "venue_id": "railway_station",
-  "junction_id": "j_concourse",
+  "scene_id": "scene_airport_terminal_j_check_in_override_49384",
+  "venue_id": "airport_terminal",
+  "junction_id": "j_check_in",
   "heading": 225,
   "entries": [
     {
-      "dest_id": "d_waiting",
+      "dest_id": "d_lounge",
       "label": {
-        "en": "Waiting Hall",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 45,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_p2",
-      "label": {
-        "en": "Platform 2",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 135,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_p3",
-      "label": {
-        "en": "Platform 3",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 135,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_toilets",
-      "label": {
-        "en": "Toilets",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 0,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_exit",
-      "label": {
-        "en": "Main Exit",
-        "hi": null,
+        "en": "Executive Lounge",
+        "hi": "विश्राम लाउंज",
         "regional": null,
         "regional_script": null
       },
@@ -65,14 +17,62 @@
       "source": "permanent"
     },
     {
-      "dest_id": "d_exit",
+      "dest_id": "d_customs_exit",
       "label": {
-        "en": "Main Exit",
-        "hi": null,
+        "en": "Customs Exit",
+        "hi": "कस्टम निकास",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 0,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_forex",
+      "label": {
+        "en": "Currency Exchange",
+        "hi": "मुद्रा विनिमय",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 270,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_immigration",
+      "label": {
+        "en": "Immigration",
+        "hi": "आव्रजन कक्ष",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 225,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_gates_a1",
+      "label": {
+        "en": "Gates A1-A5",
+        "hi": "गेट A1-A5",
         "regional": null,
         "regional_script": null
       },
       "arrow_angle": 135,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_gates_a1",
+      "label": {
+        "en": "Gates A1-A5",
+        "hi": "गेट A1-A5",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 225,
       "status": "open",
       "source": "temporary_notice"
     }
@@ -109,7 +109,8 @@
   "knobs": {
     "n_entries": 5,
     "scripts": [
-      "en"
+      "en",
+      "hi"
     ],
     "perspective_deg": 2.25,
     "blur": 1.03,
@@ -122,8 +123,13 @@
   },
   "closed_edges": [
     [
-      "j_concourse",
-      "j_exit_hall"
+      "j_check_in",
+      "j_security_hub"
     ]
-  ]
+  ],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

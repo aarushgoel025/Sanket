@@ -1,0 +1,162 @@
+{
+  "scene_id": "scene_metro_interchange_j_interchange_hub_direct_19842",
+  "venue_id": "metro_interchange",
+  "junction_id": "j_interchange_hub",
+  "heading": 180,
+  "entries": [
+    {
+      "dest_id": "d_magenta_south",
+      "label": {
+        "en": "Magenta Line Southbound",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 135,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_helpdesk",
+      "label": {
+        "en": "Customer Care",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 0,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_restroom",
+      "label": {
+        "en": "Restrooms",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 225,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_blue_west",
+      "label": {
+        "en": "Blue Line Westbound",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 270,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_gate2",
+      "label": {
+        "en": "Gate 2 Bus Bay",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 0,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_blue_east",
+      "label": {
+        "en": "Blue Line Eastbound",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 315,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_gate1",
+      "label": {
+        "en": "Gate 1 City Exit",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 0,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_elevator",
+      "label": {
+        "en": "Station Lift",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 45,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "distractors": [
+    {
+      "id": "distractor_1",
+      "kind": "icon",
+      "content": "no_smoking",
+      "position": [
+        0.08,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_2",
+      "kind": "text",
+      "content": "Beware of pickpockets",
+      "position": [
+        0.92,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_3",
+      "kind": "number",
+      "content": "Zone 4B",
+      "position": [
+        0.44,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_4",
+      "kind": "number",
+      "content": "Helpline: 139",
+      "position": [
+        0.2,
+        0.04
+      ]
+    }
+  ],
+  "knobs": {
+    "n_entries": 8,
+    "scripts": [
+      "en"
+    ],
+    "perspective_deg": 19.78,
+    "blur": 2.39,
+    "noise": 0.0531,
+    "lighting": 0.14,
+    "clutter": 4,
+    "occlusion": 0.045,
+    "jpeg_quality": 68,
+    "template": "board_list"
+  },
+  "closed_edges": [],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
+}

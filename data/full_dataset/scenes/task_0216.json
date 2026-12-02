@@ -1,0 +1,128 @@
+{
+  "scene_id": "scene_metro_interchange_j_interchange_hub_multi_hop_95985",
+  "venue_id": "metro_interchange",
+  "junction_id": "j_interchange_hub",
+  "heading": 135,
+  "entries": [
+    {
+      "dest_id": "d_blue_east",
+      "label": {
+        "en": "Blue Line Eastbound",
+        "hi": "ब्लू लाइन पूर्व दिशा",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 315,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_restroom",
+      "label": {
+        "en": "Restrooms",
+        "hi": "प्रसाधन कक्ष",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 270,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_tvm",
+      "label": {
+        "en": "Ticket Vending",
+        "hi": "टिकट मशीन",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 45,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "distractors": [],
+  "knobs": {
+    "n_entries": 3,
+    "scripts": [
+      "en",
+      "hi"
+    ],
+    "perspective_deg": 1.96,
+    "blur": 0.65,
+    "noise": 0.0526,
+    "lighting": 0.21,
+    "clutter": 5,
+    "occlusion": 0.14,
+    "jpeg_quality": 65,
+    "template": "board_multihop"
+  },
+  "closed_edges": [],
+  "board1_entries": [
+    {
+      "dest_id": "j_interchange_hub",
+      "label": {
+        "en": "Transfer Plaza (To Ticket Vending)",
+        "hi": "इंटरचेंज प्लाज़ा (टिकट मशीन हेतु)",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 0,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "j_blue_concourse",
+      "label": {
+        "en": "Blue Line Platform Hall (To Magenta Line Southbound)",
+        "hi": "ब्लू लाइन प्लेटफ़ॉर्म हॉल (मैजेंटा लाइन दक्षिण दिशा हेतु)",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 315,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "branch_entries": [
+    {
+      "dest_id": "d_magenta_south",
+      "label": {
+        "en": "Magenta Line Southbound",
+        "hi": "मैजेंटा लाइन दक्षिण दिशा",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_restroom",
+      "label": {
+        "en": "Restrooms",
+        "hi": "प्रसाधन कक्ष",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_gate2",
+      "label": {
+        "en": "Gate 2 Bus Bay",
+        "hi": "गेट 2 बस बे",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 135,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "hop1_junction_name": "Magenta Line Level",
+  "active_board_name": "Transfer Plaza",
+  "branch_board_name": "Blue Line Platform Hall"
+}

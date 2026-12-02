@@ -1,37 +1,25 @@
 {
-  "scene_id": "scene_railway_station_j_concourse_closure_15891",
-  "venue_id": "railway_station",
-  "junction_id": "j_concourse",
+  "scene_id": "scene_airport_terminal_j_check_in_closure_15891",
+  "venue_id": "airport_terminal",
+  "junction_id": "j_check_in",
   "heading": 270,
   "entries": [
     {
-      "dest_id": "d_lift",
+      "dest_id": "d_customs_exit",
       "label": {
-        "en": "Lift",
+        "en": "Customs Exit",
         "hi": null,
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 45,
+      "arrow_angle": 315,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_p2",
+      "dest_id": "d_express",
       "label": {
-        "en": "Platform 2",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 90,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_waiting",
-      "label": {
-        "en": "Waiting Hall",
+        "en": "Airport Express",
         "hi": null,
         "regional": null,
         "regional_script": null
@@ -41,9 +29,9 @@
       "source": "permanent"
     },
     {
-      "dest_id": "d_p3",
+      "dest_id": "d_lounge",
       "label": {
-        "en": "Platform 3",
+        "en": "Executive Lounge",
         "hi": null,
         "regional": null,
         "regional_script": null
@@ -53,9 +41,21 @@
       "source": "permanent"
     },
     {
-      "dest_id": "d_p4",
+      "dest_id": "d_forex",
       "label": {
-        "en": "Platform 4",
+        "en": "Currency Exchange",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 225,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_gates_a1",
+      "label": {
+        "en": "Gates A1-A5",
         "hi": null,
         "regional": null,
         "regional_script": null
@@ -65,21 +65,21 @@
       "source": "permanent"
     },
     {
-      "dest_id": "d_p5",
+      "dest_id": "d_gates_a6",
       "label": {
-        "en": "Platform 5",
+        "en": "Gates A6-A10",
         "hi": null,
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 180,
+      "arrow_angle": 90,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_p6",
+      "dest_id": "d_gates_b1",
       "label": {
-        "en": "Platform 6",
+        "en": "Gates B1-B5",
         "hi": null,
         "regional": null,
         "regional_script": null
@@ -161,8 +161,13 @@
   },
   "closed_edges": [
     [
-      "j_fob",
-      "d_p4"
+      "j_pier_north",
+      "d_gates_a1"
     ]
-  ]
+  ],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

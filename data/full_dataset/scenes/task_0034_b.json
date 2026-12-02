@@ -1,0 +1,140 @@
+{
+  "scene_id": "scene_airport_terminal_j_security_hub_multi_hop_38857",
+  "venue_id": "airport_terminal",
+  "junction_id": "j_security_hub",
+  "heading": 135,
+  "entries": [
+    {
+      "dest_id": "d_immigration",
+      "label": {
+        "en": "Immigration",
+        "hi": "आव्रजन कक्ष",
+        "regional": "குடியேற்றப் பிரிவு",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 225,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_baggage",
+      "label": {
+        "en": "Baggage Claim",
+        "hi": "सामान प्राप्ति",
+        "regional": "பொருட்கள் பெறுமிடம்",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 45,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_lounge",
+      "label": {
+        "en": "Executive Lounge",
+        "hi": "विश्राम लाउंज",
+        "regional": "சிறப்பு ஓய்வறை",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 90,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_customs_exit",
+      "label": {
+        "en": "Customs Exit",
+        "hi": "कस्टम निकास",
+        "regional": "சுங்க வெளியேற்றம்",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 90,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "distractors": [],
+  "knobs": {
+    "n_entries": 4,
+    "scripts": [
+      "hi",
+      "regional"
+    ],
+    "perspective_deg": 24.32,
+    "blur": 2.28,
+    "noise": 0.0091,
+    "lighting": 0.29,
+    "clutter": 1,
+    "occlusion": 0.04,
+    "jpeg_quality": 75,
+    "template": "board_multihop"
+  },
+  "closed_edges": [],
+  "board1_entries": [
+    {
+      "dest_id": "j_security_hub",
+      "label": {
+        "en": "Security Transfer Hub (To Customs Exit)",
+        "hi": "सुरक्षा जांच केंद्र (कस्टम निकास हेतु)",
+        "regional": "பாதுகாப்பு சோதனை மையம் (சுங்க வெளியேற்றம்)",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 315,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "j_pier_south",
+      "label": {
+        "en": "South Boarding Pier (To Gates B1-B5)",
+        "hi": "दक्षिणी बोर्डिंग पियर (गेट B1-B5 हेतु)",
+        "regional": "தெற்கு புறப்பாடு பகுதி (வாயில்கள் B1-B5)",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 270,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "branch_entries": [
+    {
+      "dest_id": "d_gates_b1",
+      "label": {
+        "en": "Gates B1-B5",
+        "hi": "गेट B1-B5",
+        "regional": "வாயில்கள் B1-B5",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 315,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_gates_a1",
+      "label": {
+        "en": "Gates A1-A5",
+        "hi": "गेट A1-A5",
+        "regional": "வாயில்கள் A1-A5",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_lounge",
+      "label": {
+        "en": "Executive Lounge",
+        "hi": "विश्राम लाउंज",
+        "regional": "சிறப்பு ஓய்வறை",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 135,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "hop1_junction_name": "North Boarding Pier",
+  "active_board_name": "Security Transfer Hub",
+  "branch_board_name": "South Boarding Pier"
+}

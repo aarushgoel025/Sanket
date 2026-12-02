@@ -1,0 +1,139 @@
+{
+  "scene_id": "scene_metro_interchange_j_interchange_hub_multi_hop_49282",
+  "venue_id": "metro_interchange",
+  "junction_id": "j_interchange_hub",
+  "heading": 135,
+  "entries": [
+    {
+      "dest_id": "d_blue_west",
+      "label": {
+        "en": "Blue Line Westbound",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 315,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_magenta_north",
+      "label": {
+        "en": "Magenta Line Northbound",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_blue_east",
+      "label": {
+        "en": "Blue Line Eastbound",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 315,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_elevator",
+      "label": {
+        "en": "Station Lift",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 135,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "distractors": [],
+  "knobs": {
+    "n_entries": 4,
+    "scripts": [
+      "en"
+    ],
+    "perspective_deg": 16.7,
+    "blur": 1.14,
+    "noise": 0.0034,
+    "lighting": 0.37,
+    "clutter": 6,
+    "occlusion": 0.048,
+    "jpeg_quality": 60,
+    "template": "board_multihop"
+  },
+  "closed_edges": [],
+  "board1_entries": [
+    {
+      "dest_id": "j_interchange_hub",
+      "label": {
+        "en": "Transfer Plaza (To Station Lift)",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 90,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "j_blue_concourse",
+      "label": {
+        "en": "Blue Line Platform Hall (To Magenta Line Northbound)",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 45,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "branch_entries": [
+    {
+      "dest_id": "d_magenta_north",
+      "label": {
+        "en": "Magenta Line Northbound",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_magenta_south",
+      "label": {
+        "en": "Magenta Line Southbound",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_gate1",
+      "label": {
+        "en": "Gate 1 City Exit",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 135,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "hop1_junction_name": "Magenta Line Level",
+  "active_board_name": "Transfer Plaza",
+  "branch_board_name": "Blue Line Platform Hall"
+}

@@ -1,14 +1,14 @@
 {
-  "scene_id": "scene_railway_station_j_platform_end_absent_77659",
+  "scene_id": "scene_railway_station_j_platform_end_direct_98765",
   "venue_id": "railway_station",
   "junction_id": "j_platform_end",
   "heading": 90,
   "entries": [
     {
-      "dest_id": "d_exit",
+      "dest_id": "d_ticket",
       "label": {
-        "en": "Main Exit",
-        "hi": "निकास",
+        "en": "Ticket Counter",
+        "hi": "टिकट खिड़की",
         "regional": null,
         "regional_script": null
       },
@@ -17,10 +17,10 @@
       "source": "permanent"
     },
     {
-      "dest_id": "d_p1",
+      "dest_id": "d_p3",
       "label": {
-        "en": "Platform 1",
-        "hi": "प्लेटफ़ॉर्म 1",
+        "en": "Platform 3",
+        "hi": "प्लेटफ़ॉर्म 3",
         "regional": null,
         "regional_script": null
       },
@@ -29,26 +29,14 @@
       "source": "permanent"
     },
     {
-      "dest_id": "d_p2",
+      "dest_id": "d_waiting",
       "label": {
-        "en": "Platform 2",
-        "hi": "प्लेटफ़ॉर्म 2",
+        "en": "Waiting Hall",
+        "hi": "प्रतीक्षालय",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 180,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_p6",
-      "label": {
-        "en": "Platform 6",
-        "hi": "प्लेटफ़ॉर्म 6",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 0,
+      "arrow_angle": 90,
       "status": "open",
       "source": "permanent"
     },
@@ -65,10 +53,10 @@
       "source": "permanent"
     },
     {
-      "dest_id": "d_ticket",
+      "dest_id": "d_exit",
       "label": {
-        "en": "Ticket Counter",
-        "hi": "टिकट खिड़की",
+        "en": "Main Exit",
+        "hi": "निकास",
         "regional": null,
         "regional_script": null
       },
@@ -77,10 +65,22 @@
       "source": "permanent"
     },
     {
-      "dest_id": "d_p4",
+      "dest_id": "d_p5",
       "label": {
-        "en": "Platform 4",
-        "hi": "प्लेटफ़ॉर्म 4",
+        "en": "Platform 5",
+        "hi": "प्लेटफ़ॉर्म 5",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 270,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_p2",
+      "label": {
+        "en": "Platform 2",
+        "hi": "प्लेटफ़ॉर्म 2",
         "regional": null,
         "regional_script": null
       },
@@ -92,26 +92,26 @@
   "distractors": [
     {
       "id": "distractor_1",
-      "kind": "icon",
-      "content": "first_aid",
+      "kind": "number",
+      "content": "Terminal 2",
       "position": [
-        0.56,
+        0.32,
         0.04
       ]
     },
     {
       "id": "distractor_2",
       "kind": "icon",
-      "content": "drinking_water",
+      "content": "cctv_in_operation",
       "position": [
-        0.08,
+        0.68,
         0.04
       ]
     },
     {
       "id": "distractor_3",
       "kind": "icon",
-      "content": "fire_extinguisher",
+      "content": "first_aid",
       "position": [
         0.44,
         0.04
@@ -119,8 +119,8 @@
     },
     {
       "id": "distractor_4",
-      "kind": "number",
-      "content": "Gate 18",
+      "kind": "icon",
+      "content": "drinking_water",
       "position": [
         0.8,
         0.04
@@ -129,18 +129,18 @@
     {
       "id": "distractor_5",
       "kind": "icon",
-      "content": "wifi",
+      "content": "fire_extinguisher",
       "position": [
-        0.68,
+        0.56,
         0.04
       ]
     },
     {
       "id": "distractor_6",
-      "kind": "icon",
-      "content": "wifi",
+      "kind": "number",
+      "content": "Gate 18",
       "position": [
-        0.92,
+        0.2,
         0.04
       ]
     }
@@ -160,5 +160,10 @@
     "jpeg_quality": 87,
     "template": "board_list"
   },
-  "closed_edges": []
+  "closed_edges": [],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

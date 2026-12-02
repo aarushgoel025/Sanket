@@ -1,76 +1,76 @@
 {
-  "scene_id": "scene_hospital_j_north_wing_closure_29817",
-  "venue_id": "hospital",
-  "junction_id": "j_north_wing",
-  "heading": 45,
+  "scene_id": "scene_airport_terminal_j_check_in_egocentric_29817",
+  "venue_id": "airport_terminal",
+  "junction_id": "j_check_in",
+  "heading": 135,
   "entries": [
     {
-      "dest_id": "d_exit",
+      "dest_id": "d_baggage",
       "label": {
-        "en": "Main Exit",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
+        "en": "Baggage Claim",
+        "hi": "सामान प्राप्ति",
+        "regional": "பொருட்கள் பெறுமிடம்",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 45,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_express",
+      "label": {
+        "en": "Airport Express",
+        "hi": "एयरपोर्ट एक्सप्रेस",
+        "regional": "விமான நிலைய எக்ஸ்பிரஸ்",
+        "regional_script": "Tamil"
       },
       "arrow_angle": 135,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_lab",
+      "dest_id": "d_immigration",
       "label": {
-        "en": "Pathology Lab",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
+        "en": "Immigration",
+        "hi": "आव्रजन कक्ष",
+        "regional": "குடியேற்றப் பிரிவு",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 270,
+      "arrow_angle": 225,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_emergency",
+      "dest_id": "d_gates_a1",
       "label": {
-        "en": "Emergency",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
+        "en": "Gates A1-A5",
+        "hi": "गेट A1-A5",
+        "regional": "வாயில்கள் A1-A5",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 180,
+      "arrow_angle": 225,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_canteen",
+      "dest_id": "d_forex",
       "label": {
-        "en": "Canteen",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
+        "en": "Currency Exchange",
+        "hi": "मुद्रा विनिमय",
+        "regional": "நாணய மாற்று மையம்",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 90,
+      "arrow_angle": 0,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_lift",
+      "dest_id": "d_gates_b6",
       "label": {
-        "en": "Lift",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 90,
-      "status": "closed",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_radiology",
-      "label": {
-        "en": "Radiology",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
+        "en": "Gates B6-B10",
+        "hi": "गेट B6-B10",
+        "regional": "வாயில்கள் B6-B10",
+        "regional_script": "Tamil"
       },
       "arrow_angle": 315,
       "status": "open",
@@ -81,67 +81,42 @@
     {
       "id": "distractor_1",
       "kind": "icon",
-      "content": "first_aid",
+      "content": "cctv_in_operation",
       "position": [
-        0.8,
-        0.04
+        0.84,
+        0.92
       ]
     },
     {
       "id": "distractor_2",
       "kind": "ad",
-      "content": "Fast Track Courier Service",
+      "content": "City Transit Card - Tap & Go",
       "position": [
-        0.2,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_3",
-      "kind": "ad",
-      "content": "Express Luggage Cloakroom",
-      "position": [
-        0.32,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_4",
-      "kind": "text",
-      "content": "Queue here",
-      "position": [
-        0.92,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_5",
-      "kind": "ad",
-      "content": "Fast Track Courier Service",
-      "position": [
-        0.44,
-        0.04
+        0.72,
+        0.92
       ]
     }
   ],
   "knobs": {
     "n_entries": 6,
     "scripts": [
-      "en"
+      "en",
+      "hi",
+      "regional"
     ],
-    "perspective_deg": 9.39,
-    "blur": 0.5,
-    "noise": 0.0508,
-    "lighting": 0.28,
-    "clutter": 5,
+    "perspective_deg": 4.95,
+    "blur": 2.11,
+    "noise": 0.0422,
+    "lighting": 0.21,
+    "clutter": 2,
     "occlusion": 0.034,
-    "jpeg_quality": 78,
-    "template": "board_list"
+    "jpeg_quality": 89,
+    "template": "board_gantry"
   },
-  "closed_edges": [
-    [
-      "j_corridor_east",
-      "d_lift"
-    ]
-  ]
+  "closed_edges": [],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

@@ -1,4 +1,4 @@
-"""Download Noto Sans and Noto Sans Devanagari open-license TTF fonts via fast CDN."""
+"""Download Noto Sans, Noto Sans Devanagari, and Noto Sans Tamil open-license TTF fonts."""
 
 from pathlib import Path
 
@@ -9,6 +9,8 @@ FONTS = {
     "NotoSans-Bold.ttf": "https://cdn.jsdelivr.net/gh/googlefonts/noto-fonts@main/hinted/ttf/NotoSans/NotoSans-Bold.ttf",
     "NotoSansDevanagari-Regular.ttf": "https://cdn.jsdelivr.net/gh/googlefonts/noto-fonts@main/hinted/ttf/NotoSansDevanagari/NotoSansDevanagari-Regular.ttf",
     "NotoSansDevanagari-Bold.ttf": "https://cdn.jsdelivr.net/gh/googlefonts/noto-fonts@main/hinted/ttf/NotoSansDevanagari/NotoSansDevanagari-Bold.ttf",
+    "NotoSansTamil-Regular.ttf": "https://cdn.jsdelivr.net/gh/googlefonts/noto-fonts@main/hinted/ttf/NotoSansTamil/NotoSansTamil-Regular.ttf",
+    "NotoSansTamil-Bold.ttf": "https://cdn.jsdelivr.net/gh/googlefonts/noto-fonts@main/hinted/ttf/NotoSansTamil/NotoSansTamil-Bold.ttf",
 }
 
 OUT_DIR = Path("assets/fonts")

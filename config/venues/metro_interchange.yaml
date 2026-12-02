@@ -1,0 +1,217 @@
+id: metro_interchange
+name: "Rajiv Interchange Metro Hub"
+kind: metro
+
+nodes:
+  - id: j_gate_hall
+    kind: junction
+    label:
+      en: "AFC Gate Concourse"
+      hi: "टिकट गेट कॉनकोर्स"
+      regional: "நுழைவுக் கூடம்"
+      regional_script: Tamil
+
+  - id: j_interchange_hub
+    kind: junction
+    label:
+      en: "Transfer Plaza"
+      hi: "इंटरचेंज प्लाज़ा"
+      regional: "மாற்று சந்திப்பு"
+      regional_script: Tamil
+
+  - id: j_blue_concourse
+    kind: junction
+    label:
+      en: "Blue Line Platform Hall"
+      hi: "ब्लू लाइन प्लेटफ़ॉर्म हॉल"
+      regional: "நீல வழித்தட கூடம்"
+      regional_script: Tamil
+
+  - id: j_magenta_concourse
+    kind: junction
+    label:
+      en: "Magenta Line Level"
+      hi: "मैजेंटा लाइन तल"
+      regional: "மெஜந்தா வழித்தட தளம்"
+      regional_script: Tamil
+
+  - id: d_blue_east
+    kind: destination
+    category: transit_line
+    label:
+      en: "Blue Line Eastbound"
+      hi: "ब्लू लाइन पूर्व दिशा"
+      regional: "நீல வழித்தடம் கிழக்கு"
+      regional_script: Tamil
+
+  - id: d_blue_west
+    kind: destination
+    category: transit_line
+    label:
+      en: "Blue Line Westbound"
+      hi: "ब्लू लाइन पश्चिम दिशा"
+      regional: "நீல வழித்தடம் மேற்கு"
+      regional_script: Tamil
+
+  - id: d_magenta_north
+    kind: destination
+    category: transit_line
+    label:
+      en: "Magenta Line Northbound"
+      hi: "मैजेंटा लाइन उत्तर दिशा"
+      regional: "மெஜந்தா வழித்தடம் வடக்கு"
+      regional_script: Tamil
+
+  - id: d_magenta_south
+    kind: destination
+    category: transit_line
+    label:
+      en: "Magenta Line Southbound"
+      hi: "मैजेंटा लाइन दक्षिण दिशा"
+      regional: "மெஜந்தா வழித்தடம் தெற்கு"
+      regional_script: Tamil
+
+  - id: d_tvm
+    kind: destination
+    category: service
+    label:
+      en: "Ticket Vending"
+      hi: "टिकट मशीन"
+      regional: "பயணச்சீட்டு இயந்திரம்"
+      regional_script: Tamil
+
+  - id: d_helpdesk
+    kind: destination
+    category: service
+    label:
+      en: "Customer Care"
+      hi: "ग्राहक सेवा केंद्र"
+      regional: "பயணிகள் உதவி மையம்"
+      regional_script: Tamil
+
+  - id: d_gate1
+    kind: destination
+    category: exit
+    label:
+      en: "Gate 1 City Exit"
+      hi: "गेट 1 शहर निकास"
+      regional: "வாயில் 1 நகர வெளியேற்றம்"
+      regional_script: Tamil
+
+  - id: d_gate2
+    kind: destination
+    category: exit
+    label:
+      en: "Gate 2 Bus Bay"
+      hi: "गेट 2 बस बे"
+      regional: "வாயில் 2 பேருந்து நிறுத்தம்"
+      regional_script: Tamil
+
+  - id: d_elevator
+    kind: destination
+    category: accessibility
+    label:
+      en: "Station Lift"
+      hi: "स्टेशन लिफ्ट"
+      regional: "நிலைய மின்தூக்கி"
+      regional_script: Tamil
+
+  - id: d_restroom
+    kind: destination
+    category: amenity
+    label:
+      en: "Restrooms"
+      hi: "प्रसाधन कक्ष"
+      regional: "கழிப்பறைகள்"
+      regional_script: Tamil
+
+edges:
+  - a: j_gate_hall
+    b: j_interchange_hub
+    bearing_ab: 0
+    length: 34.0
+    status: open
+
+  - a: j_interchange_hub
+    b: j_blue_concourse
+    bearing_ab: 90
+    length: 41.0
+    status: open
+
+  - a: j_interchange_hub
+    b: j_magenta_concourse
+    bearing_ab: 315
+    length: 46.0
+    status: open
+
+  - a: j_gate_hall
+    b: j_blue_concourse
+    bearing_ab: 45
+    length: 62.0
+    status: open
+
+  - a: j_blue_concourse
+    b: j_magenta_concourse
+    bearing_ab: 270
+    length: 53.0
+    status: open
+
+  - a: j_gate_hall
+    b: d_tvm
+    bearing_ab: 225
+    length: 14.0
+    status: open
+
+  - a: j_gate_hall
+    b: d_helpdesk
+    bearing_ab: 135
+    length: 19.0
+    status: open
+
+  - a: j_gate_hall
+    b: d_gate1
+    bearing_ab: 180
+    length: 23.0
+    status: open
+
+  - a: j_gate_hall
+    b: d_gate2
+    bearing_ab: 270
+    length: 27.0
+    status: open
+
+  - a: j_interchange_hub
+    b: d_elevator
+    bearing_ab: 225
+    length: 16.0
+    status: open
+
+  - a: j_interchange_hub
+    b: d_restroom
+    bearing_ab: 45
+    length: 21.0
+    status: open
+
+  - a: j_blue_concourse
+    b: d_blue_east
+    bearing_ab: 90
+    length: 28.0
+    status: open
+
+  - a: j_blue_concourse
+    b: d_blue_west
+    bearing_ab: 135
+    length: 31.0
+    status: open
+
+  - a: j_magenta_concourse
+    b: d_magenta_north
+    bearing_ab: 0
+    length: 29.0
+    status: open
+
+  - a: j_magenta_concourse
+    b: d_magenta_south
+    bearing_ab: 270
+    length: 33.0
+    status: open

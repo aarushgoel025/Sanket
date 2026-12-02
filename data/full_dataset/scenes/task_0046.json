@@ -1,26 +1,26 @@
 {
-  "scene_id": "scene_hospital_j_corridor_east_egocentric_72897",
-  "venue_id": "hospital",
-  "junction_id": "j_corridor_east",
+  "scene_id": "scene_metro_interchange_j_gate_hall_egocentric_72897",
+  "venue_id": "metro_interchange",
+  "junction_id": "j_gate_hall",
   "heading": 225,
   "entries": [
     {
-      "dest_id": "d_lab",
+      "dest_id": "d_gate1",
       "label": {
-        "en": "Pathology Lab",
-        "hi": "जांच प्रयोगशाला",
+        "en": "Gate 1 City Exit",
+        "hi": "गेट 1 शहर निकास",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 90,
+      "arrow_angle": 315,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_exit",
+      "dest_id": "d_gate2",
       "label": {
-        "en": "Main Exit",
-        "hi": "निकास",
+        "en": "Gate 2 Bus Bay",
+        "hi": "गेट 2 बस बे",
         "regional": null,
         "regional_script": null
       },
@@ -29,14 +29,14 @@
       "source": "permanent"
     },
     {
-      "dest_id": "d_radiology",
+      "dest_id": "d_restroom",
       "label": {
-        "en": "Radiology",
-        "hi": "रेडियोलॉजी",
+        "en": "Restrooms",
+        "hi": "प्रसाधन कक्ष",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 90,
+      "arrow_angle": 135,
       "status": "open",
       "source": "permanent"
     }
@@ -45,7 +45,6 @@
   "knobs": {
     "n_entries": 3,
     "scripts": [
-      "en",
       "hi"
     ],
     "perspective_deg": 15.26,
@@ -57,5 +56,10 @@
     "jpeg_quality": 67,
     "template": "board_list"
   },
-  "closed_edges": []
+  "closed_edges": [],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

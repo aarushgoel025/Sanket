@@ -1,38 +1,38 @@
 {
-  "scene_id": "scene_railway_station_j_concourse_binding_98541",
-  "venue_id": "railway_station",
-  "junction_id": "j_concourse",
-  "heading": 180,
+  "scene_id": "scene_hospital_j_atrium_closure_15037",
+  "venue_id": "hospital",
+  "junction_id": "j_atrium",
+  "heading": 45,
   "entries": [
     {
-      "dest_id": "d_p1",
+      "dest_id": "d_opd",
       "label": {
-        "en": "Platform 1",
-        "hi": "प्लेटफ़ॉर्म 1",
+        "en": "OPD",
+        "hi": "बाह्य रोगी विभाग",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 180,
+      "arrow_angle": 225,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_p2",
+      "dest_id": "d_pharmacy",
       "label": {
-        "en": "Platform 2",
-        "hi": "प्लेटफ़ॉर्म 2",
+        "en": "Pharmacy",
+        "hi": "दवाखाना",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 180,
+      "arrow_angle": 90,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_p6",
+      "dest_id": "d_radiology",
       "label": {
-        "en": "Platform 6",
-        "hi": "प्लेटफ़ॉर्म 6",
+        "en": "Radiology",
+        "hi": "रेडियोलॉजी",
         "regional": null,
         "regional_script": null
       },
@@ -41,26 +41,14 @@
       "source": "permanent"
     },
     {
-      "dest_id": "d_p4",
+      "dest_id": "d_canteen",
       "label": {
-        "en": "Platform 4",
-        "hi": "प्लेटफ़ॉर्म 4",
+        "en": "Canteen",
+        "hi": "कैंटीन",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 180,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_p5",
-      "label": {
-        "en": "Platform 5",
-        "hi": "प्लेटफ़ॉर्म 5",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 270,
+      "arrow_angle": 45,
       "status": "open",
       "source": "permanent"
     }
@@ -68,38 +56,51 @@
   "distractors": [
     {
       "id": "distractor_1",
-      "kind": "ad",
-      "content": "City Health Checkup - 20% Off",
+      "kind": "text",
+      "content": "Mind the gap",
+      "position": [
+        0.32,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_2",
+      "kind": "icon",
+      "content": "fire_extinguisher",
       "position": [
         0.08,
         0.04
       ]
     },
     {
-      "id": "distractor_2",
+      "id": "distractor_3",
       "kind": "ad",
-      "content": "City Transit Card - Tap & Go",
+      "content": "City Health Checkup - 20% Off",
       "position": [
-        0.32,
+        0.68,
         0.04
       ]
     }
   ],
   "knobs": {
-    "n_entries": 5,
+    "n_entries": 4,
     "scripts": [
       "en",
-      "hi",
-      "regional"
+      "hi"
     ],
-    "perspective_deg": 13.94,
-    "blur": 1.21,
-    "noise": 0.013,
-    "lighting": 0.16,
-    "clutter": 2,
+    "perspective_deg": 7.76,
+    "blur": 1.39,
+    "noise": 0.029,
+    "lighting": 0.09,
+    "clutter": 3,
     "occlusion": 0.134,
-    "jpeg_quality": 61,
-    "template": "board_grid"
+    "jpeg_quality": 74,
+    "template": "board_list"
   },
-  "closed_edges": []
+  "closed_edges": [],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

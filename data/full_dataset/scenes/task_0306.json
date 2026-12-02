@@ -1,0 +1,99 @@
+{
+  "scene_id": "scene_railway_station_j_concourse_absent_17141",
+  "venue_id": "railway_station",
+  "junction_id": "j_concourse",
+  "heading": 270,
+  "entries": [
+    {
+      "dest_id": "d_p2",
+      "label": {
+        "en": "Platform 2",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 90,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_p5",
+      "label": {
+        "en": "Platform 5",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "distractors": [
+    {
+      "id": "distractor_1",
+      "kind": "text",
+      "content": "Silence zone",
+      "position": [
+        0.08,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_2",
+      "kind": "icon",
+      "content": "drinking_water",
+      "position": [
+        0.44,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_3",
+      "kind": "number",
+      "content": "Bay 07",
+      "position": [
+        0.2,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_4",
+      "kind": "icon",
+      "content": "escalator",
+      "position": [
+        0.56,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_5",
+      "kind": "number",
+      "content": "Helpline: 139",
+      "position": [
+        0.8,
+        0.04
+      ]
+    }
+  ],
+  "knobs": {
+    "n_entries": 2,
+    "scripts": [
+      "en"
+    ],
+    "perspective_deg": 1.05,
+    "blur": 0.97,
+    "noise": 0.0561,
+    "lighting": 0.11,
+    "clutter": 5,
+    "occlusion": 0.086,
+    "jpeg_quality": 85,
+    "template": "board_list"
+  },
+  "closed_edges": [],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
+}

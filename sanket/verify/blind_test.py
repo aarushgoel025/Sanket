@@ -5,11 +5,16 @@ Evaluates whether questions can be answered without the visual signage context
 answer at or above the threshold are rejected with reason 'blind_test_fail'.
 """
 
+import os
 import re
+import time
 from typing import Any, Protocol
 
+import httpx
 import numpy as np
+from dotenv import load_dotenv
 
+from sanket.config import ModelProfile
 from sanket.schema import ANSWER_OPTIONS, Answer, Task
 
 
@@ -168,9 +173,89 @@ def run_blind_test(
     return is_passed, round(correct_rate, 4), replies
 
 
+class ModelBlindAdapter:
+    """Text-only blind model adapter calling a real configured LLM with zero image context."""
+
+    def __init__(self, profile: ModelProfile) -> None:
+        """Initialize blind-test adapter from a configured ModelProfile."""
+        load_dotenv(override=False)
+        self.profile = profile
+        self.model_id = profile.model_id
+        self.adapter_type = profile.adapter.strip().lower()
+        self._client: httpx.Client | None = None
+
+    def _get_client(self) -> httpx.Client:
+        if self._client is None or self._client.is_closed:
+            self._client = httpx.Client(timeout=30.0)
+        return self._client
+
+    def _resolve_key(self) -> str:
+        if self.profile.api_key_env:
+            val = os.environ.get(self.profile.api_key_env)
+            if val:
+                return val
+        if self.adapter_type == "gemini":
+            key = os.environ.get("GEMINI_API_KEY")
+            if not key:
+                raise ValueError("GEMINI_API_KEY missing for live blind test.")
+            return key
+        base = (self.profile.base_url or "").lower()
+        if "mistral.ai" in base or self.adapter_type == "mistral":
+            key = os.environ.get("MISTRAL_API_KEY")
+        else:
+            key = os.environ.get("OPENROUTER_API_KEY") or os.environ.get("OPENAI_API_KEY")
+        if not key:
+            raise ValueError(f"API key missing for blind model '{self.profile.name}'.")
+        return key
+
+    def predict(self, prompt: str) -> str:
+        """Query text-only LLM using strictly the image-free blind prompt."""
+        key = self._resolve_key()
+        if self.adapter_type == "gemini":
+            from google import genai
+
+            client = genai.Client(api_key=key)
+            resp = client.models.generate_content(model=self.profile.model_id, contents=[prompt])
+            return resp.text or ""
+
+        base_url = (
+            self.profile.base_url
+            or (
+                "https://api.mistral.ai/v1"
+                if self.adapter_type == "mistral"
+                else "https://openrouter.ai/api/v1"
+            )
+        ).rstrip("/")
+        headers = {"Authorization": f"Bearer {key}", "Content-Type": "application/json"}
+        payload = {
+            "model": self.profile.model_id,
+            "messages": [{"role": "user", "content": prompt}],
+            "temperature": 0.7,
+            "max_tokens": 32,
+        }
+        client = self._get_client()
+        max_retries = 4
+        for attempt in range(max_retries):
+            try:
+                resp = client.post(f"{base_url}/chat/completions", json=payload, headers=headers)
+                if resp.status_code in (429, 500, 502, 503, 504) and attempt < max_retries - 1:
+                    time.sleep(min(2.0**attempt, 8.0))
+                    continue
+                resp.raise_for_status()
+                data = resp.json()
+                return data["choices"][0]["message"]["content"] or ""
+            except httpx.TransportError:
+                if attempt < max_retries - 1:
+                    time.sleep(min(2.0**attempt, 8.0))
+                    continue
+                raise
+        raise RuntimeError(f"Blind test request failed after {max_retries} attempts.")
+
+
 __all__ = [
     "BlindAdapter",
     "FakeBlindAdapter",
+    "ModelBlindAdapter",
     "format_blind_prompt",
     "parse_blind_answer",
     "run_blind_test",

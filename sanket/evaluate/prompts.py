@@ -6,6 +6,7 @@ and visual/text context. Strictly prevents answer or metadata leakage.
 
 from pathlib import Path
 
+from sanket.config import resolve_data_path
 from sanket.generator.text_description import describe_scene
 from sanket.graph.venue import load_venue
 from sanket.questions.options import ANSWER_OPTIONS
@@ -55,7 +56,15 @@ def build_prompt(
 
     # Text mode: include structured textual description
     if scene is None:
-        sc_path = Path(task.scene_path)
+        sc_path = resolve_data_path(
+            task.scene_path,
+            extra_bases=(
+                Path("data/full_dataset"),
+                Path("data/sample_tasks"),
+                Path("data/smoke_test"),
+            ),
+            subdir="scenes",
+        )
         if not sc_path.exists():
             raise FileNotFoundError(f"Scene specification file not found at {task.scene_path}")
         with open(sc_path, "r", encoding="utf-8") as f:

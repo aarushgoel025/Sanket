@@ -1,0 +1,65 @@
+{
+  "scene_id": "scene_airport_terminal_j_check_in_egocentric_22324",
+  "venue_id": "airport_terminal",
+  "junction_id": "j_check_in",
+  "heading": 225,
+  "entries": [
+    {
+      "dest_id": "d_gates_b1",
+      "label": {
+        "en": "Gates B1-B5",
+        "hi": "गेट B1-B5",
+        "regional": "வாயில்கள் B1-B5",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 270,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_baggage",
+      "label": {
+        "en": "Baggage Claim",
+        "hi": "सामान प्राप्ति",
+        "regional": "பொருட்கள் பெறுமிடம்",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 315,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "distractors": [
+    {
+      "id": "distractor_1",
+      "kind": "icon",
+      "content": "no_smoking",
+      "position": [
+        0.56,
+        0.04
+      ]
+    }
+  ],
+  "knobs": {
+    "n_entries": 2,
+    "scripts": [
+      "en",
+      "hi",
+      "regional"
+    ],
+    "perspective_deg": 1.03,
+    "blur": 2.42,
+    "noise": 0.0019,
+    "lighting": 0.15,
+    "clutter": 1,
+    "occlusion": 0.049,
+    "jpeg_quality": 76,
+    "template": "board_list"
+  },
+  "closed_edges": [],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
+}

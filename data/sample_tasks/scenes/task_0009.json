@@ -1,5 +1,5 @@
 {
-  "scene_id": "scene_hospital_j_atrium_override_76226",
+  "scene_id": "scene_hospital_j_atrium_closure_76226",
   "venue_id": "hospital",
   "junction_id": "j_atrium",
   "heading": 90,
@@ -9,8 +9,8 @@
       "label": {
         "en": "Emergency",
         "hi": "आपातकालीन",
-        "regional": null,
-        "regional_script": null
+        "regional": "அவசர சிகிச்சை",
+        "regional_script": "Tamil"
       },
       "arrow_angle": 180,
       "status": "open",
@@ -21,10 +21,10 @@
       "label": {
         "en": "Lift",
         "hi": "लिफ्ट",
-        "regional": null,
-        "regional_script": null
+        "regional": "மின்தூக்கி",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 270,
+      "arrow_angle": 0,
       "status": "open",
       "source": "permanent"
     },
@@ -33,8 +33,8 @@
       "label": {
         "en": "Pathology Lab",
         "hi": "जांच प्रयोगशाला",
-        "regional": null,
-        "regional_script": null
+        "regional": "ஆய்வகம்",
+        "regional_script": "Tamil"
       },
       "arrow_angle": 270,
       "status": "open",
@@ -45,31 +45,18 @@
       "label": {
         "en": "Canteen",
         "hi": "कैंटीन",
-        "regional": null,
-        "regional_script": null
+        "regional": "உணவகம்",
+        "regional_script": "Tamil"
       },
       "arrow_angle": 0,
-      "status": "open",
+      "status": "closed",
       "source": "permanent"
-    },
-    {
-      "dest_id": "d_canteen",
-      "label": {
-        "en": "Canteen",
-        "hi": "कैंटीन",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 270,
-      "status": "open",
-      "source": "temporary_notice"
     }
   ],
   "distractors": [],
   "knobs": {
     "n_entries": 4,
     "scripts": [
-      "en",
       "hi",
       "regional"
     ],
@@ -84,8 +71,13 @@
   },
   "closed_edges": [
     [
-      "j_atrium",
-      "j_corridor_east"
+      "j_corridor_east",
+      "d_canteen"
     ]
-  ]
+  ],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

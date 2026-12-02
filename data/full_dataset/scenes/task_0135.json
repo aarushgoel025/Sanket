@@ -1,19 +1,19 @@
 {
-  "scene_id": "scene_railway_station_j_concourse_override_26286",
+  "scene_id": "scene_railway_station_j_concourse_closure_26286",
   "venue_id": "railway_station",
   "junction_id": "j_concourse",
   "heading": 315,
   "entries": [
     {
-      "dest_id": "d_p3",
+      "dest_id": "d_p2",
       "label": {
-        "en": "Platform 3",
-        "hi": "प्लेटफ़ॉर्म 3",
-        "regional": null,
-        "regional_script": null
+        "en": "Platform 2",
+        "hi": "प्लेटफ़ॉर्म 2",
+        "regional": "நடைமேடை 2",
+        "regional_script": "Tamil"
       },
       "arrow_angle": 45,
-      "status": "open",
+      "status": "closed",
       "source": "permanent"
     },
     {
@@ -21,8 +21,8 @@
       "label": {
         "en": "Toilets",
         "hi": "शौचालय",
-        "regional": null,
-        "regional_script": null
+        "regional": "கழிப்பறைகள்",
+        "regional_script": "Tamil"
       },
       "arrow_angle": 270,
       "status": "open",
@@ -33,24 +33,12 @@
       "label": {
         "en": "Platform 4",
         "hi": "प्लेटफ़ॉर्म 4",
-        "regional": null,
-        "regional_script": null
+        "regional": "நடைமேடை 4",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 135,
+      "arrow_angle": 45,
       "status": "open",
       "source": "permanent"
-    },
-    {
-      "dest_id": "d_p3",
-      "label": {
-        "en": "Platform 3",
-        "hi": "प्लेटफ़ॉर्म 3",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 135,
-      "status": "open",
-      "source": "temporary_notice"
     }
   ],
   "distractors": [],
@@ -58,7 +46,8 @@
     "n_entries": 3,
     "scripts": [
       "en",
-      "hi"
+      "hi",
+      "regional"
     ],
     "perspective_deg": 1.11,
     "blur": 2.16,
@@ -71,8 +60,13 @@
   },
   "closed_edges": [
     [
-      "j_concourse",
-      "j_fob"
+      "j_fob",
+      "d_p2"
     ]
-  ]
+  ],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

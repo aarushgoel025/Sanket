@@ -1,0 +1,115 @@
+{
+  "scene_id": "scene_airport_terminal_j_pier_north_override_45558",
+  "venue_id": "airport_terminal",
+  "junction_id": "j_pier_north",
+  "heading": 315,
+  "entries": [
+    {
+      "dest_id": "d_express",
+      "label": {
+        "en": "Airport Express",
+        "hi": "एयरपोर्ट एक्सप्रेस",
+        "regional": "விமான நிலைய எக்ஸ்பிரஸ்",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 135,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_gates_b6",
+      "label": {
+        "en": "Gates B6-B10",
+        "hi": "गेट B6-B10",
+        "regional": "வாயில்கள் B6-B10",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 135,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_forex",
+      "label": {
+        "en": "Currency Exchange",
+        "hi": "मुद्रा विनिमय",
+        "regional": "நாணய மாற்று மையம்",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_customs_exit",
+      "label": {
+        "en": "Customs Exit",
+        "hi": "कस्टम निकास",
+        "regional": "சுங்க வெளியேற்றம்",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 135,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_forex",
+      "label": {
+        "en": "Currency Exchange",
+        "hi": "मुद्रा विनिमय",
+        "regional": "நாணய மாற்று மையம்",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 135,
+      "status": "open",
+      "source": "temporary_notice"
+    }
+  ],
+  "distractors": [
+    {
+      "id": "distractor_1",
+      "kind": "number",
+      "content": "Emergency: 112",
+      "position": [
+        0.56,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_2",
+      "kind": "text",
+      "content": "Silence zone",
+      "position": [
+        0.68,
+        0.04
+      ]
+    }
+  ],
+  "knobs": {
+    "n_entries": 4,
+    "scripts": [
+      "en",
+      "hi",
+      "regional"
+    ],
+    "perspective_deg": 9.27,
+    "blur": 1.55,
+    "noise": 0.0519,
+    "lighting": 0.31,
+    "clutter": 2,
+    "occlusion": 0.079,
+    "jpeg_quality": 82,
+    "template": "board_list"
+  },
+  "closed_edges": [
+    [
+      "j_pier_north",
+      "j_security_hub"
+    ]
+  ],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
+}

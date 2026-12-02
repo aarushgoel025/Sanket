@@ -1,14 +1,14 @@
 {
-  "scene_id": "scene_hospital_j_corridor_west_binding_70707",
-  "venue_id": "hospital",
-  "junction_id": "j_corridor_west",
+  "scene_id": "scene_airport_terminal_j_check_in_override_37106",
+  "venue_id": "airport_terminal",
+  "junction_id": "j_check_in",
   "heading": 180,
   "entries": [
     {
-      "dest_id": "d_pharmacy",
+      "dest_id": "d_gates_b1",
       "label": {
-        "en": "Pharmacy",
-        "hi": "दवाखाना",
+        "en": "Gates B1-B5",
+        "hi": null,
         "regional": null,
         "regional_script": null
       },
@@ -17,85 +17,109 @@
       "source": "permanent"
     },
     {
-      "dest_id": "d_exit",
+      "dest_id": "d_gates_b6",
       "label": {
-        "en": "Main Exit",
-        "hi": "निकास",
+        "en": "Gates B6-B10",
+        "hi": null,
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 270,
+      "arrow_angle": 180,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_radiology",
+      "dest_id": "d_gates_b1",
       "label": {
-        "en": "Radiology",
-        "hi": "रेडियोलॉजी",
+        "en": "Gates B1-B5",
+        "hi": null,
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 225,
+      "arrow_angle": 180,
       "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_lab",
-      "label": {
-        "en": "Pathology Lab",
-        "hi": "जांच प्रयोगशाला",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 225,
-      "status": "open",
-      "source": "permanent"
+      "source": "temporary_notice"
     }
   ],
   "distractors": [
     {
       "id": "distractor_1",
-      "kind": "icon",
-      "content": "escalator",
+      "kind": "text",
+      "content": "Keep premises clean",
       "position": [
-        0.08,
+        0.44,
         0.04
       ]
     },
     {
       "id": "distractor_2",
-      "kind": "ad",
-      "content": "Fast Track Courier Service",
+      "kind": "icon",
+      "content": "no_smoking",
       "position": [
-        0.2,
+        0.68,
         0.04
       ]
     },
     {
       "id": "distractor_3",
-      "kind": "ad",
-      "content": "Metro Cafe - Fresh Coffee & Tea",
+      "kind": "number",
+      "content": "Helpline: 139",
       "position": [
-        0.92,
+        0.8,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_4",
+      "kind": "ad",
+      "content": "City Health Checkup - 20% Off",
+      "position": [
+        0.56,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_5",
+      "kind": "ad",
+      "content": "Kashi Souvenirs & Book Depot",
+      "position": [
+        0.32,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_6",
+      "kind": "text",
+      "content": "Beware of pickpockets",
+      "position": [
+        0.08,
         0.04
       ]
     }
   ],
   "knobs": {
-    "n_entries": 4,
+    "n_entries": 2,
     "scripts": [
-      "en",
-      "hi"
+      "en"
     ],
-    "perspective_deg": 15.11,
-    "blur": 1.98,
-    "noise": 0.0504,
-    "lighting": 0.03,
-    "clutter": 3,
+    "perspective_deg": 14.13,
+    "blur": 1.51,
+    "noise": 0.0474,
+    "lighting": 0.34,
+    "clutter": 6,
     "occlusion": 0.111,
-    "jpeg_quality": 64,
-    "template": "board_grid"
+    "jpeg_quality": 62,
+    "template": "board_list"
   },
-  "closed_edges": []
+  "closed_edges": [
+    [
+      "j_check_in",
+      "j_pier_south"
+    ]
+  ],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

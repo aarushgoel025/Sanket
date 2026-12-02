@@ -1,14 +1,14 @@
 {
-  "scene_id": "scene_railway_station_j_fob_binding_19094",
-  "venue_id": "railway_station",
-  "junction_id": "j_fob",
-  "heading": 90,
+  "scene_id": "scene_metro_interchange_j_gate_hall_override_42029",
+  "venue_id": "metro_interchange",
+  "junction_id": "j_gate_hall",
+  "heading": 225,
   "entries": [
     {
-      "dest_id": "d_p1",
+      "dest_id": "d_magenta_south",
       "label": {
-        "en": "Platform 1",
-        "hi": "प्लेटफ़ॉर्म 1",
+        "en": "Magenta Line Southbound",
+        "hi": "मैजेंटा लाइन दक्षिण दिशा",
         "regional": null,
         "regional_script": null
       },
@@ -17,10 +17,10 @@
       "source": "permanent"
     },
     {
-      "dest_id": "d_p3",
+      "dest_id": "d_helpdesk",
       "label": {
-        "en": "Platform 3",
-        "hi": "प्लेटफ़ॉर्म 3",
+        "en": "Customer Care",
+        "hi": "ग्राहक सेवा केंद्र",
         "regional": null,
         "regional_script": null
       },
@@ -29,107 +29,97 @@
       "source": "permanent"
     },
     {
-      "dest_id": "d_p4",
+      "dest_id": "d_blue_east",
       "label": {
-        "en": "Platform 4",
-        "hi": "प्लेटफ़ॉर्म 4",
+        "en": "Blue Line Eastbound",
+        "hi": "ब्लू लाइन पूर्व दिशा",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 315,
+      "arrow_angle": 180,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_p2",
+      "dest_id": "d_blue_west",
       "label": {
-        "en": "Platform 2",
-        "hi": "प्लेटफ़ॉर्म 2",
+        "en": "Blue Line Westbound",
+        "hi": "ब्लू लाइन पश्चिम दिशा",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 225,
+      "arrow_angle": 180,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_p5",
+      "dest_id": "d_elevator",
       "label": {
-        "en": "Platform 5",
-        "hi": "प्लेटफ़ॉर्म 5",
+        "en": "Station Lift",
+        "hi": "स्टेशन लिफ्ट",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 0,
+      "arrow_angle": 135,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_p6",
+      "dest_id": "d_elevator",
       "label": {
-        "en": "Platform 6",
-        "hi": "प्लेटफ़ॉर्म 6",
+        "en": "Station Lift",
+        "hi": "स्टेशन लिफ्ट",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 0,
+      "arrow_angle": 180,
       "status": "open",
-      "source": "permanent"
+      "source": "temporary_notice"
     }
   ],
   "distractors": [
     {
       "id": "distractor_1",
       "kind": "ad",
-      "content": "City Health Checkup - 20% Off",
+      "content": "City Transit Card - Tap & Go",
       "position": [
-        0.6,
-        0.92
+        0.44,
+        0.04
       ]
     },
     {
       "id": "distractor_2",
-      "kind": "ad",
-      "content": "Fast Track Courier Service",
+      "kind": "icon",
+      "content": "fire_extinguisher",
       "position": [
-        0.72,
-        0.92
-      ]
-    },
-    {
-      "id": "distractor_3",
-      "kind": "text",
-      "content": "Silence zone",
-      "position": [
-        0.22,
-        0.92
-      ]
-    },
-    {
-      "id": "distractor_4",
-      "kind": "number",
-      "content": "Gate 18",
-      "position": [
-        0.84,
-        0.92
+        0.68,
+        0.04
       ]
     }
   ],
   "knobs": {
-    "n_entries": 6,
+    "n_entries": 5,
     "scripts": [
-      "en",
-      "hi",
-      "regional"
+      "hi"
     ],
-    "perspective_deg": 9.53,
-    "blur": 0.09,
-    "noise": 0.0376,
-    "lighting": 0.1,
-    "clutter": 4,
+    "perspective_deg": 14.9,
+    "blur": 0.95,
+    "noise": 0.0021,
+    "lighting": 0.25,
+    "clutter": 2,
     "occlusion": 0.121,
-    "jpeg_quality": 70,
-    "template": "board_gantry"
+    "jpeg_quality": 69,
+    "template": "board_list"
   },
-  "closed_edges": []
+  "closed_edges": [
+    [
+      "j_gate_hall",
+      "j_interchange_hub"
+    ]
+  ],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

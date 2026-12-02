@@ -1,19 +1,19 @@
 {
-  "scene_id": "scene_hospital_j_corridor_east_override_83510",
+  "scene_id": "scene_hospital_j_corridor_east_closure_83510",
   "venue_id": "hospital",
   "junction_id": "j_corridor_east",
   "heading": 90,
   "entries": [
     {
-      "dest_id": "d_opd",
+      "dest_id": "d_lift",
       "label": {
-        "en": "OPD",
-        "hi": "बाह्य रोगी विभाग",
-        "regional": null,
-        "regional_script": null
+        "en": "Lift",
+        "hi": "लिफ्ट",
+        "regional": "மின்தூக்கி",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 180,
-      "status": "open",
+      "arrow_angle": 315,
+      "status": "closed",
       "source": "permanent"
     },
     {
@@ -21,24 +21,12 @@
       "label": {
         "en": "Pharmacy",
         "hi": "दवाखाना",
-        "regional": null,
-        "regional_script": null
+        "regional": "மருந்தகம்",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 225,
+      "arrow_angle": 180,
       "status": "open",
       "source": "permanent"
-    },
-    {
-      "dest_id": "d_opd",
-      "label": {
-        "en": "OPD",
-        "hi": "बाह्य रोगी विभाग",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 225,
-      "status": "open",
-      "source": "temporary_notice"
     }
   ],
   "distractors": [
@@ -56,7 +44,8 @@
     "n_entries": 2,
     "scripts": [
       "en",
-      "hi"
+      "hi",
+      "regional"
     ],
     "perspective_deg": 2.07,
     "blur": 1.77,
@@ -70,7 +59,12 @@
   "closed_edges": [
     [
       "j_corridor_east",
-      "j_atrium"
+      "d_lift"
     ]
-  ]
+  ],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

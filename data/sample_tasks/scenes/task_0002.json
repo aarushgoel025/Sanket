@@ -1,102 +1,102 @@
 {
-  "scene_id": "scene_railway_station_j_platform_end_closure_79310",
-  "venue_id": "railway_station",
-  "junction_id": "j_platform_end",
+  "scene_id": "scene_airport_terminal_j_security_hub_closure_79310",
+  "venue_id": "airport_terminal",
+  "junction_id": "j_security_hub",
   "heading": 0,
   "entries": [
     {
-      "dest_id": "d_waiting",
+      "dest_id": "d_gates_b1",
       "label": {
-        "en": "Waiting Hall",
-        "hi": "प्रतीक्षालय",
-        "regional": null,
-        "regional_script": null
+        "en": "Gates B1-B5",
+        "hi": "गेट B1-B5",
+        "regional": "வாயில்கள் B1-B5",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 180,
+      "arrow_angle": 45,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_toilets",
+      "dest_id": "d_immigration",
       "label": {
-        "en": "Toilets",
-        "hi": "शौचालय",
-        "regional": null,
-        "regional_script": null
+        "en": "Immigration",
+        "hi": "आव्रजन कक्ष",
+        "regional": "குடியேற்றப் பிரிவு",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 180,
+      "arrow_angle": 0,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_exit",
+      "dest_id": "d_baggage",
       "label": {
-        "en": "Main Exit",
-        "hi": "निकास",
-        "regional": null,
-        "regional_script": null
+        "en": "Baggage Claim",
+        "hi": "सामान प्राप्ति",
+        "regional": "பொருட்கள் பெறுமிடம்",
+        "regional_script": "Tamil"
       },
       "arrow_angle": 180,
       "status": "closed",
       "source": "permanent"
     },
     {
-      "dest_id": "d_p1",
+      "dest_id": "d_customs_exit",
       "label": {
-        "en": "Platform 1",
-        "hi": "प्लेटफ़ॉर्म 1",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 270,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_p4",
-      "label": {
-        "en": "Platform 4",
-        "hi": "प्लेटफ़ॉर्म 4",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 270,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_p3",
-      "label": {
-        "en": "Platform 3",
-        "hi": "प्लेटफ़ॉर्म 3",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 270,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_ticket",
-      "label": {
-        "en": "Ticket Counter",
-        "hi": "टिकट खिड़की",
-        "regional": null,
-        "regional_script": null
+        "en": "Customs Exit",
+        "hi": "कस्टम निकास",
+        "regional": "சுங்க வெளியேற்றம்",
+        "regional_script": "Tamil"
       },
       "arrow_angle": 180,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_p5",
+      "dest_id": "d_gates_a1",
       "label": {
-        "en": "Platform 5",
-        "hi": "प्लेटफ़ॉर्म 5",
-        "regional": null,
-        "regional_script": null
+        "en": "Gates A1-A5",
+        "hi": "गेट A1-A5",
+        "regional": "வாயில்கள் A1-A5",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 0,
+      "arrow_angle": 315,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_forex",
+      "label": {
+        "en": "Currency Exchange",
+        "hi": "मुद्रा विनिमय",
+        "regional": "நாணய மாற்று மையம்",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_express",
+      "label": {
+        "en": "Airport Express",
+        "hi": "एयरपोर्ट एक्सप्रेस",
+        "regional": "விமான நிலைய எக்ஸ்பிரஸ்",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_gates_a6",
+      "label": {
+        "en": "Gates A6-A10",
+        "hi": "गेट A6-A10",
+        "regional": "வாயில்கள் A6-A10",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 315,
       "status": "open",
       "source": "permanent"
     }
@@ -125,7 +125,8 @@
     "n_entries": 8,
     "scripts": [
       "en",
-      "hi"
+      "hi",
+      "regional"
     ],
     "perspective_deg": 20.32,
     "blur": 2.36,
@@ -138,8 +139,13 @@
   },
   "closed_edges": [
     [
-      "j_exit_hall",
-      "d_exit"
+      "j_check_in",
+      "d_baggage"
     ]
-  ]
+  ],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

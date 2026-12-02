@@ -1,0 +1,112 @@
+{
+  "scene_id": "scene_railway_station_j_fob_direct_97514",
+  "venue_id": "railway_station",
+  "junction_id": "j_fob",
+  "heading": 315,
+  "entries": [
+    {
+      "dest_id": "d_exit",
+      "label": {
+        "en": "Main Exit",
+        "hi": "निकास",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 225,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_p6",
+      "label": {
+        "en": "Platform 6",
+        "hi": "प्लेटफ़ॉर्म 6",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_p3",
+      "label": {
+        "en": "Platform 3",
+        "hi": "प्लेटफ़ॉर्म 3",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 45,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "distractors": [
+    {
+      "id": "distractor_1",
+      "kind": "ad",
+      "content": "City Transit Card - Tap & Go",
+      "position": [
+        0.32,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_2",
+      "kind": "text",
+      "content": "Keep premises clean",
+      "position": [
+        0.2,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_3",
+      "kind": "icon",
+      "content": "first_aid",
+      "position": [
+        0.92,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_4",
+      "kind": "text",
+      "content": "Beware of pickpockets",
+      "position": [
+        0.8,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_5",
+      "kind": "text",
+      "content": "Do not lean against glass",
+      "position": [
+        0.56,
+        0.04
+      ]
+    }
+  ],
+  "knobs": {
+    "n_entries": 3,
+    "scripts": [
+      "en",
+      "hi"
+    ],
+    "perspective_deg": 8.02,
+    "blur": 2.41,
+    "noise": 0.0487,
+    "lighting": 0.12,
+    "clutter": 5,
+    "occlusion": 0.01,
+    "jpeg_quality": 78,
+    "template": "board_list"
+  },
+  "closed_edges": [],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
+}

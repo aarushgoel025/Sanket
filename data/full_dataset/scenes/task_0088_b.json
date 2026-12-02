@@ -1,0 +1,123 @@
+{
+  "scene_id": "scene_airport_terminal_j_security_hub_egocentric_29848",
+  "venue_id": "airport_terminal",
+  "junction_id": "j_security_hub",
+  "heading": 135,
+  "entries": [
+    {
+      "dest_id": "d_gates_a6",
+      "label": {
+        "en": "Gates A6-A10",
+        "hi": "गेट A6-A10",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_gates_b6",
+      "label": {
+        "en": "Gates B6-B10",
+        "hi": "गेट B6-B10",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 270,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_immigration",
+      "label": {
+        "en": "Immigration",
+        "hi": "आव्रजन कक्ष",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 270,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_forex",
+      "label": {
+        "en": "Currency Exchange",
+        "hi": "मुद्रा विनिमय",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 45,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "distractors": [
+    {
+      "id": "distractor_1",
+      "kind": "text",
+      "content": "Luggage inspection mandatory",
+      "position": [
+        0.2,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_2",
+      "kind": "ad",
+      "content": "City Transit Card - Tap & Go",
+      "position": [
+        0.68,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_3",
+      "kind": "icon",
+      "content": "fire_extinguisher",
+      "position": [
+        0.92,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_4",
+      "kind": "text",
+      "content": "Mind the gap",
+      "position": [
+        0.8,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_5",
+      "kind": "ad",
+      "content": "Chai & Snacks - Platform 1",
+      "position": [
+        0.44,
+        0.04
+      ]
+    }
+  ],
+  "knobs": {
+    "n_entries": 4,
+    "scripts": [
+      "hi"
+    ],
+    "perspective_deg": 24.05,
+    "blur": 2.09,
+    "noise": 0.0055,
+    "lighting": 0.35,
+    "clutter": 5,
+    "occlusion": 0.141,
+    "jpeg_quality": 89,
+    "template": "board_list"
+  },
+  "closed_edges": [],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
+}

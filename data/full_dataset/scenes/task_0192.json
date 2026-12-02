@@ -1,5 +1,5 @@
 {
-  "scene_id": "scene_railway_station_j_exit_hall_direct_86127",
+  "scene_id": "scene_railway_station_j_exit_hall_override_86127",
   "venue_id": "railway_station",
   "junction_id": "j_exit_hall",
   "heading": 45,
@@ -9,10 +9,10 @@
       "label": {
         "en": "Platform 2",
         "hi": "प्लेटफ़ॉर्म 2",
-        "regional": null,
-        "regional_script": null
+        "regional": "நடைமேடை 2",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 225,
+      "arrow_angle": 315,
       "status": "open",
       "source": "permanent"
     },
@@ -21,10 +21,10 @@
       "label": {
         "en": "Ticket Counter",
         "hi": "टिकट खिड़की",
-        "regional": null,
-        "regional_script": null
+        "regional": "பயணச்சீட்டு முகப்பு",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 225,
+      "arrow_angle": 315,
       "status": "open",
       "source": "permanent"
     },
@@ -33,8 +33,8 @@
       "label": {
         "en": "Waiting Hall",
         "hi": "प्रतीक्षालय",
-        "regional": null,
-        "regional_script": null
+        "regional": "காத்திருப்பு அறை",
+        "regional_script": "Tamil"
       },
       "arrow_angle": 225,
       "status": "open",
@@ -45,8 +45,8 @@
       "label": {
         "en": "Platform 5",
         "hi": "प्लेटफ़ॉर्म 5",
-        "regional": null,
-        "regional_script": null
+        "regional": "நடைமேடை 5",
+        "regional_script": "Tamil"
       },
       "arrow_angle": 315,
       "status": "open",
@@ -57,10 +57,10 @@
       "label": {
         "en": "Lift",
         "hi": "लिफ्ट",
-        "regional": null,
-        "regional_script": null
+        "regional": "மின்தூக்கி",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 225,
+      "arrow_angle": 315,
       "status": "open",
       "source": "permanent"
     },
@@ -69,12 +69,24 @@
       "label": {
         "en": "Platform 1",
         "hi": "प्लेटफ़ॉर्म 1",
-        "regional": null,
-        "regional_script": null
+        "regional": "நடைமேடை 1",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 225,
+      "arrow_angle": 315,
       "status": "open",
       "source": "permanent"
+    },
+    {
+      "dest_id": "d_waiting",
+      "label": {
+        "en": "Waiting Hall",
+        "hi": "प्रतीक्षालय",
+        "regional": "காத்திருப்பு அறை",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 315,
+      "status": "open",
+      "source": "temporary_notice"
     }
   ],
   "distractors": [
@@ -118,7 +130,6 @@
   "knobs": {
     "n_entries": 6,
     "scripts": [
-      "en",
       "hi",
       "regional"
     ],
@@ -131,5 +142,15 @@
     "jpeg_quality": 91,
     "template": "board_list"
   },
-  "closed_edges": []
+  "closed_edges": [
+    [
+      "j_exit_hall",
+      "j_concourse"
+    ]
+  ],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

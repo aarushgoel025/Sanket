@@ -1,78 +1,128 @@
 {
-  "scene_id": "scene_railway_station_j_platform_end_egocentric_35283",
-  "venue_id": "railway_station",
-  "junction_id": "j_platform_end",
-  "heading": 180,
+  "scene_id": "scene_metro_interchange_j_interchange_hub_multi_hop_50709",
+  "venue_id": "metro_interchange",
+  "junction_id": "j_interchange_hub",
+  "heading": 270,
   "entries": [
     {
-      "dest_id": "d_ticket",
+      "dest_id": "d_blue_west",
       "label": {
-        "en": "Ticket Counter",
-        "hi": "टिकट खिड़की",
+        "en": "Blue Line Westbound",
+        "hi": "ब्लू लाइन पश्चिम दिशा",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 0,
+      "arrow_angle": 180,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_exit",
+      "dest_id": "d_elevator",
       "label": {
-        "en": "Main Exit",
-        "hi": "निकास",
+        "en": "Station Lift",
+        "hi": "स्टेशन लिफ्ट",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 0,
+      "arrow_angle": 315,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_gate1",
+      "label": {
+        "en": "Gate 1 City Exit",
+        "hi": "गेट 1 शहर निकास",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 270,
       "status": "open",
       "source": "permanent"
     }
   ],
-  "distractors": [
-    {
-      "id": "distractor_1",
-      "kind": "icon",
-      "content": "dustbin",
-      "position": [
-        0.22,
-        0.92
-      ]
-    },
-    {
-      "id": "distractor_2",
-      "kind": "number",
-      "content": "Sign ID: #402",
-      "position": [
-        0.1,
-        0.92
-      ]
-    },
-    {
-      "id": "distractor_3",
-      "kind": "icon",
-      "content": "first_aid",
-      "position": [
-        0.6,
-        0.92
-      ]
-    }
-  ],
+  "distractors": [],
   "knobs": {
-    "n_entries": 2,
+    "n_entries": 3,
     "scripts": [
       "en",
-      "hi",
-      "regional"
+      "hi"
     ],
-    "perspective_deg": 7.63,
-    "blur": 1.59,
-    "noise": 0.0335,
-    "lighting": 0.07,
-    "clutter": 3,
+    "perspective_deg": 13.61,
+    "blur": 0.76,
+    "noise": 0.0383,
+    "lighting": 0.22,
+    "clutter": 6,
     "occlusion": 0.059,
-    "jpeg_quality": 66,
-    "template": "board_gantry"
+    "jpeg_quality": 65,
+    "template": "board_multihop"
   },
-  "closed_edges": []
+  "closed_edges": [],
+  "board1_entries": [
+    {
+      "dest_id": "j_interchange_hub",
+      "label": {
+        "en": "Transfer Plaza (To Station Lift)",
+        "hi": "इंटरचेंज प्लाज़ा (स्टेशन लिफ्ट हेतु)",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 315,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "j_gate_hall",
+      "label": {
+        "en": "AFC Gate Concourse (To Magenta Line Northbound)",
+        "hi": "टिकट गेट कॉनकोर्स (मैजेंटा लाइन उत्तर दिशा हेतु)",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 270,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "branch_entries": [
+    {
+      "dest_id": "d_magenta_north",
+      "label": {
+        "en": "Magenta Line Northbound",
+        "hi": "मैजेंटा लाइन उत्तर दिशा",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 135,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_helpdesk",
+      "label": {
+        "en": "Customer Care",
+        "hi": "ग्राहक सेवा केंद्र",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 270,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_blue_west",
+      "label": {
+        "en": "Blue Line Westbound",
+        "hi": "ब्लू लाइन पश्चिम दिशा",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "hop1_junction_name": "Blue Line Platform Hall",
+  "active_board_name": "Transfer Plaza",
+  "branch_board_name": "AFC Gate Concourse"
 }

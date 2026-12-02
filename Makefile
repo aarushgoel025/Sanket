@@ -16,7 +16,10 @@ pilot:
 	python scripts/smoke_test.py && python -m sanket.cli pilot
 
 build:
-	python -m sanket.cli build
+	python -m sanket.cli build --all-venues --multihop
+
+export:
+	python -m sanket.cli export --format rlvr
 
 eval:
 	python -m sanket.cli eval

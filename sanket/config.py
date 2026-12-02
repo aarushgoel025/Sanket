@@ -19,6 +19,7 @@ class QuotasConfig(BaseModel):
     OVERRIDE: int
     EGOCENTRIC: int
     ABSENT: int
+    MULTI_HOP: int = 0
     model_config = ConfigDict(extra="allow")
 
 
@@ -42,10 +43,40 @@ class ModelProfile(BaseModel):
     name: str
     adapter: str
     model_id: str
-    rpm: int = 10
+    rpm: float = 10.0
     enabled: bool = True
     base_url: str | None = None
+    api_key_env: str | None = None
     model_config = ConfigDict(extra="allow")
+
+
+def resolve_data_path(
+    raw_path: str | Path,
+    extra_bases: tuple[Path | str, ...] = (),
+    subdir: str | None = None,
+) -> Path:
+    """Resolve data/image/scene paths cleanly across Windows and POSIX separators."""
+    norm = str(raw_path).replace("\\", "/")
+    raw = Path(norm)
+    if raw.exists():
+        return raw
+
+    repo_root = Path(__file__).resolve().parent.parent
+    candidates: list[Path] = []
+    if not raw.is_absolute():
+        candidates.append(repo_root / raw)
+    for base in extra_bases:
+        b = Path(base)
+        candidates.append(b / raw)
+        if subdir:
+            candidates.append(b / subdir / raw.name)
+            candidates.append(repo_root / b / subdir / raw.name)
+
+    for cand in candidates:
+        if cand.exists():
+            return cand
+
+    return candidates[0] if candidates else raw
 
 
 class ModelsConfig(BaseModel):

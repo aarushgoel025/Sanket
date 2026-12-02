@@ -1,14 +1,38 @@
 {
-  "scene_id": "scene_hospital_j_corridor_west_egocentric_14287",
-  "venue_id": "hospital",
-  "junction_id": "j_corridor_west",
-  "heading": 225,
+  "scene_id": "scene_airport_terminal_j_security_hub_multi_hop_58735",
+  "venue_id": "airport_terminal",
+  "junction_id": "j_security_hub",
+  "heading": 135,
   "entries": [
     {
-      "dest_id": "d_emergency",
+      "dest_id": "d_gates_a1",
       "label": {
-        "en": "Emergency",
-        "hi": "आपातकालीन",
+        "en": "Gates A1-A5",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_immigration",
+      "label": {
+        "en": "Immigration",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 225,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_customs_exit",
+      "label": {
+        "en": "Customs Exit",
+        "hi": null,
         "regional": null,
         "regional_script": null
       },
@@ -17,81 +41,99 @@
       "source": "permanent"
     },
     {
-      "dest_id": "d_lift",
+      "dest_id": "d_forex",
       "label": {
-        "en": "Lift",
-        "hi": "लिफ्ट",
+        "en": "Currency Exchange",
+        "hi": null,
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 225,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_lab",
-      "label": {
-        "en": "Pathology Lab",
-        "hi": "जांच प्रयोगशाला",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 180,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_canteen",
-      "label": {
-        "en": "Canteen",
-        "hi": "कैंटीन",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 225,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_pharmacy",
-      "label": {
-        "en": "Pharmacy",
-        "hi": "दवाखाना",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 225,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_radiology",
-      "label": {
-        "en": "Radiology",
-        "hi": "रेडियोलॉजी",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 180,
+      "arrow_angle": 45,
       "status": "open",
       "source": "permanent"
     }
   ],
   "distractors": [],
   "knobs": {
-    "n_entries": 6,
+    "n_entries": 4,
     "scripts": [
-      "en",
-      "hi"
+      "en"
     ],
-    "perspective_deg": 9.95,
-    "blur": 1.23,
-    "noise": 0.0192,
-    "lighting": 0.19,
-    "clutter": 0,
+    "perspective_deg": 2.33,
+    "blur": 0.99,
+    "noise": 0.0294,
+    "lighting": 0.13,
+    "clutter": 1,
     "occlusion": 0.075,
-    "jpeg_quality": 73,
-    "template": "board_gantry"
+    "jpeg_quality": 76,
+    "template": "board_multihop"
   },
-  "closed_edges": []
+  "closed_edges": [],
+  "board1_entries": [
+    {
+      "dest_id": "j_security_hub",
+      "label": {
+        "en": "Security Transfer Hub (To Immigration)",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 315,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "j_pier_south",
+      "label": {
+        "en": "South Boarding Pier (To Currency Exchange)",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 270,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "branch_entries": [
+    {
+      "dest_id": "d_forex",
+      "label": {
+        "en": "Currency Exchange",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_baggage",
+      "label": {
+        "en": "Baggage Claim",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_gates_b6",
+      "label": {
+        "en": "Gates B6-B10",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 45,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "hop1_junction_name": "North Boarding Pier",
+  "active_board_name": "Security Transfer Hub",
+  "branch_board_name": "South Boarding Pier"
 }

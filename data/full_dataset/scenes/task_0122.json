@@ -1,32 +1,44 @@
 {
-  "scene_id": "scene_railway_station_j_concourse_closure_63866",
-  "venue_id": "railway_station",
-  "junction_id": "j_concourse",
+  "scene_id": "scene_hospital_j_atrium_override_63866",
+  "venue_id": "hospital",
+  "junction_id": "j_atrium",
   "heading": 135,
   "entries": [
     {
-      "dest_id": "d_exit",
+      "dest_id": "d_canteen",
       "label": {
-        "en": "Main Exit",
-        "hi": "निकास",
-        "regional": null,
-        "regional_script": null
+        "en": "Canteen",
+        "hi": "कैंटीन",
+        "regional": "உணவகம்",
+        "regional_script": "Tamil"
       },
       "arrow_angle": 315,
-      "status": "closed",
+      "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_toilets",
+      "dest_id": "d_radiology",
       "label": {
-        "en": "Toilets",
-        "hi": "शौचालय",
-        "regional": null,
-        "regional_script": null
+        "en": "Radiology",
+        "hi": "रेडियोलॉजी",
+        "regional": "கதிரியக்கவியல்",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 90,
+      "arrow_angle": 225,
       "status": "open",
       "source": "permanent"
+    },
+    {
+      "dest_id": "d_canteen",
+      "label": {
+        "en": "Canteen",
+        "hi": "कैंटीन",
+        "regional": "உணவகம்",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 225,
+      "status": "open",
+      "source": "temporary_notice"
     }
   ],
   "distractors": [
@@ -71,7 +83,8 @@
     "n_entries": 2,
     "scripts": [
       "en",
-      "hi"
+      "hi",
+      "regional"
     ],
     "perspective_deg": 19.15,
     "blur": 0.25,
@@ -84,8 +97,13 @@
   },
   "closed_edges": [
     [
-      "j_exit_hall",
-      "d_exit"
+      "j_atrium",
+      "j_corridor_east"
     ]
-  ]
+  ],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

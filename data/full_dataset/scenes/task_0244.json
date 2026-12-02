@@ -1,163 +1,140 @@
 {
-  "scene_id": "scene_railway_station_j_fob_egocentric_82584",
-  "venue_id": "railway_station",
-  "junction_id": "j_fob",
-  "heading": 45,
+  "scene_id": "scene_metro_interchange_j_interchange_hub_multi_hop_97778",
+  "venue_id": "metro_interchange",
+  "junction_id": "j_interchange_hub",
+  "heading": 0,
   "entries": [
     {
-      "dest_id": "d_toilets",
+      "dest_id": "d_gate1",
       "label": {
-        "en": "Toilets",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
+        "en": "Gate 1 City Exit",
+        "hi": "गेट 1 शहर निकास",
+        "regional": "வாயில் 1 நகர வெளியேற்றம்",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 135,
+      "arrow_angle": 180,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_p5",
+      "dest_id": "d_restroom",
       "label": {
-        "en": "Platform 5",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
+        "en": "Restrooms",
+        "hi": "प्रसाधन कक्ष",
+        "regional": "கழிப்பறைகள்",
+        "regional_script": "Tamil"
       },
       "arrow_angle": 45,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_ticket",
+      "dest_id": "d_blue_east",
       "label": {
-        "en": "Ticket Counter",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
+        "en": "Blue Line Eastbound",
+        "hi": "ब्लू लाइन पूर्व दिशा",
+        "regional": "நீல வழித்தடம் கிழக்கு",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 135,
+      "arrow_angle": 90,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_p1",
+      "dest_id": "d_tvm",
       "label": {
-        "en": "Platform 1",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
+        "en": "Ticket Vending",
+        "hi": "टिकट मशीन",
+        "regional": "பயணச்சீட்டு இயந்திரம்",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "distractors": [],
+  "knobs": {
+    "n_entries": 4,
+    "scripts": [
+      "hi",
+      "regional"
+    ],
+    "perspective_deg": 24.43,
+    "blur": 0.0,
+    "noise": 0.0074,
+    "lighting": 0.22,
+    "clutter": 2,
+    "occlusion": 0.083,
+    "jpeg_quality": 79,
+    "template": "board_multihop"
+  },
+  "closed_edges": [],
+  "board1_entries": [
+    {
+      "dest_id": "j_interchange_hub",
+      "label": {
+        "en": "Transfer Plaza (To Restrooms)",
+        "hi": "इंटरचेंज प्लाज़ा (प्रसाधन कक्ष हेतु)",
+        "regional": "மாற்று சந்திப்பு (கழிப்பறைகள்)",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "j_blue_concourse",
+      "label": {
+        "en": "Blue Line Platform Hall (To Customer Care)",
+        "hi": "ब्लू लाइन प्लेटफ़ॉर्म हॉल (ग्राहक सेवा केंद्र हेतु)",
+        "regional": "நீல வழித்தட கூடம் (பயணிகள் உதவி மையம்)",
+        "regional_script": "Tamil"
       },
       "arrow_angle": 225,
       "status": "open",
       "source": "permanent"
-    },
+    }
+  ],
+  "branch_entries": [
     {
-      "dest_id": "d_waiting",
+      "dest_id": "d_helpdesk",
       "label": {
-        "en": "Waiting Hall",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
+        "en": "Customer Care",
+        "hi": "ग्राहक सेवा केंद्र",
+        "regional": "பயணிகள் உதவி மையம்",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 135,
+      "arrow_angle": 180,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_p6",
+      "dest_id": "d_blue_east",
       "label": {
-        "en": "Platform 6",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
+        "en": "Blue Line Eastbound",
+        "hi": "ब्लू लाइन पूर्व दिशा",
+        "regional": "நீல வழித்தடம் கிழக்கு",
+        "regional_script": "Tamil"
       },
       "arrow_angle": 45,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_exit",
+      "dest_id": "d_gate1",
       "label": {
-        "en": "Main Exit",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
+        "en": "Gate 1 City Exit",
+        "hi": "गेट 1 शहर निकास",
+        "regional": "வாயில் 1 நகர வெளியேற்றம்",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 135,
+      "arrow_angle": 180,
       "status": "open",
       "source": "permanent"
     }
   ],
-  "distractors": [
-    {
-      "id": "distractor_1",
-      "kind": "ad",
-      "content": "Chai & Snacks - Platform 1",
-      "position": [
-        0.92,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_2",
-      "kind": "icon",
-      "content": "dustbin",
-      "position": [
-        0.32,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_3",
-      "kind": "ad",
-      "content": "Metro Cafe - Fresh Coffee & Tea",
-      "position": [
-        0.8,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_4",
-      "kind": "icon",
-      "content": "wifi",
-      "position": [
-        0.56,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_5",
-      "kind": "text",
-      "content": "Keep premises clean",
-      "position": [
-        0.44,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_6",
-      "kind": "text",
-      "content": "Silence zone",
-      "position": [
-        0.68,
-        0.04
-      ]
-    }
-  ],
-  "knobs": {
-    "n_entries": 7,
-    "scripts": [
-      "en"
-    ],
-    "perspective_deg": 0.04,
-    "blur": 0.31,
-    "noise": 0.0326,
-    "lighting": 0.22,
-    "clutter": 6,
-    "occlusion": 0.083,
-    "jpeg_quality": 74,
-    "template": "board_list"
-  },
-  "closed_edges": []
+  "hop1_junction_name": "AFC Gate Concourse",
+  "active_board_name": "Transfer Plaza",
+  "branch_board_name": "Blue Line Platform Hall"
 }

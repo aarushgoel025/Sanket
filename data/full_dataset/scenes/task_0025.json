@@ -1,5 +1,5 @@
 {
-  "scene_id": "scene_railway_station_j_platform_end_binding_18149",
+  "scene_id": "scene_railway_station_j_platform_end_egocentric_54274",
   "venue_id": "railway_station",
   "junction_id": "j_platform_end",
   "heading": 270,
@@ -17,30 +17,6 @@
       "source": "permanent"
     },
     {
-      "dest_id": "d_p4",
-      "label": {
-        "en": "Platform 4",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 0,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_p5",
-      "label": {
-        "en": "Platform 5",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 90,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
       "dest_id": "d_p3",
       "label": {
         "en": "Platform 3",
@@ -51,21 +27,33 @@
       "arrow_angle": 0,
       "status": "open",
       "source": "permanent"
+    },
+    {
+      "dest_id": "d_p6",
+      "label": {
+        "en": "Platform 6",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
     }
   ],
   "distractors": [
     {
       "id": "distractor_1",
       "kind": "icon",
-      "content": "drinking_water",
+      "content": "cctv_in_operation",
       "position": [
-        0.44,
-        0.04
+        0.72,
+        0.92
       ]
     }
   ],
   "knobs": {
-    "n_entries": 4,
+    "n_entries": 3,
     "scripts": [
       "en"
     ],
@@ -76,7 +64,12 @@
     "clutter": 1,
     "occlusion": 0.059,
     "jpeg_quality": 93,
-    "template": "board_grid"
+    "template": "board_gantry"
   },
-  "closed_edges": []
+  "closed_edges": [],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

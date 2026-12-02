@@ -1,0 +1,78 @@
+{
+  "scene_id": "scene_railway_station_j_fob_binding_23844",
+  "venue_id": "railway_station",
+  "junction_id": "j_fob",
+  "heading": 135,
+  "entries": [
+    {
+      "dest_id": "d_p3",
+      "label": {
+        "en": "Platform 3",
+        "hi": "प्लेटफ़ॉर्म 3",
+        "regional": "நடைமேடை 3",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 225,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_p6",
+      "label": {
+        "en": "Platform 6",
+        "hi": "प्लेटफ़ॉर्म 6",
+        "regional": "நடைமேடை 6",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 315,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_p4",
+      "label": {
+        "en": "Platform 4",
+        "hi": "प्लेटफ़ॉर्म 4",
+        "regional": "நடைமேடை 4",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 315,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_p2",
+      "label": {
+        "en": "Platform 2",
+        "hi": "प्लेटफ़ॉर्म 2",
+        "regional": "நடைமேடை 2",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "distractors": [],
+  "knobs": {
+    "n_entries": 4,
+    "scripts": [
+      "hi",
+      "regional"
+    ],
+    "perspective_deg": 14.34,
+    "blur": 1.51,
+    "noise": 0.0164,
+    "lighting": 0.22,
+    "clutter": 0,
+    "occlusion": 0.04,
+    "jpeg_quality": 79,
+    "template": "board_gantry"
+  },
+  "closed_edges": [],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
+}

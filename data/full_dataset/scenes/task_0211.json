@@ -1,54 +1,54 @@
 {
-  "scene_id": "scene_hospital_j_north_wing_binding_82865",
-  "venue_id": "hospital",
-  "junction_id": "j_north_wing",
+  "scene_id": "scene_metro_interchange_j_magenta_concourse_binding_82865",
+  "venue_id": "metro_interchange",
+  "junction_id": "j_magenta_concourse",
   "heading": 270,
   "entries": [
     {
-      "dest_id": "d_lab",
+      "dest_id": "d_blue_east",
       "label": {
-        "en": "Pathology Lab",
+        "en": "Blue Line Eastbound",
         "hi": null,
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 45,
+      "arrow_angle": 180,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_emergency",
+      "dest_id": "d_gate2",
       "label": {
-        "en": "Emergency",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 315,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_radiology",
-      "label": {
-        "en": "Radiology",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 90,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_lift",
-      "label": {
-        "en": "Lift",
+        "en": "Gate 2 Bus Bay",
         "hi": null,
         "regional": null,
         "regional_script": null
       },
       "arrow_angle": 225,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_blue_west",
+      "label": {
+        "en": "Blue Line Westbound",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_magenta_north",
+      "label": {
+        "en": "Magenta Line Northbound",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 90,
       "status": "open",
       "source": "permanent"
     }
@@ -87,5 +87,10 @@
     "jpeg_quality": 84,
     "template": "board_grid"
   },
-  "closed_edges": []
+  "closed_edges": [],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

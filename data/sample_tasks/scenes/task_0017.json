@@ -1,87 +1,99 @@
 {
-  "scene_id": "scene_hospital_j_corridor_east_absent_11748",
-  "venue_id": "hospital",
-  "junction_id": "j_corridor_east",
+  "scene_id": "scene_metro_interchange_j_gate_hall_override_97956",
+  "venue_id": "metro_interchange",
+  "junction_id": "j_gate_hall",
   "heading": 45,
   "entries": [
     {
-      "dest_id": "d_pharmacy",
+      "dest_id": "d_blue_west",
       "label": {
-        "en": "Pharmacy",
-        "hi": "दवाखाना",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 225,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_canteen",
-      "label": {
-        "en": "Canteen",
-        "hi": "कैंटीन",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 45,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_lift",
-      "label": {
-        "en": "Lift",
-        "hi": "लिफ्ट",
-        "regional": null,
-        "regional_script": null
+        "en": "Blue Line Westbound",
+        "hi": "ब्लू लाइन पश्चिम दिशा",
+        "regional": "நீல வழித்தடம் மேற்கு",
+        "regional_script": "Tamil"
       },
       "arrow_angle": 0,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_opd",
+      "dest_id": "d_magenta_south",
       "label": {
-        "en": "OPD",
-        "hi": "बाह्य रोगी विभाग",
-        "regional": null,
-        "regional_script": null
+        "en": "Magenta Line Southbound",
+        "hi": "मैजेंटा लाइन दक्षिण दिशा",
+        "regional": "மெஜந்தா வழித்தடம் தெற்கு",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 225,
+      "arrow_angle": 315,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_emergency",
+      "dest_id": "d_magenta_north",
       "label": {
-        "en": "Emergency",
-        "hi": "आपातकालीन",
-        "regional": null,
-        "regional_script": null
+        "en": "Magenta Line Northbound",
+        "hi": "मैजेंटा लाइन उत्तर दिशा",
+        "regional": "மெஜந்தா வழித்தடம் வடக்கு",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 225,
+      "arrow_angle": 0,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_exit",
+      "dest_id": "d_helpdesk",
       "label": {
-        "en": "Main Exit",
-        "hi": "निकास",
-        "regional": null,
-        "regional_script": null
+        "en": "Customer Care",
+        "hi": "ग्राहक सेवा केंद्र",
+        "regional": "பயணிகள் உதவி மையம்",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 225,
+      "arrow_angle": 90,
       "status": "open",
       "source": "permanent"
+    },
+    {
+      "dest_id": "d_gate1",
+      "label": {
+        "en": "Gate 1 City Exit",
+        "hi": "गेट 1 शहर निकास",
+        "regional": "வாயில் 1 நகர வெளியேற்றம்",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 135,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_restroom",
+      "label": {
+        "en": "Restrooms",
+        "hi": "प्रसाधन कक्ष",
+        "regional": "கழிப்பறைகள்",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 315,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_magenta_south",
+      "label": {
+        "en": "Magenta Line Southbound",
+        "hi": "मैजेंटा लाइन दक्षिण दिशा",
+        "regional": "மெஜந்தா வழித்தடம் தெற்கு",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 0,
+      "status": "open",
+      "source": "temporary_notice"
     }
   ],
   "distractors": [
     {
       "id": "distractor_1",
-      "kind": "text",
-      "content": "Luggage inspection mandatory",
+      "kind": "icon",
+      "content": "fire_extinguisher",
       "position": [
         0.92,
         0.04
@@ -89,19 +101,19 @@
     },
     {
       "id": "distractor_2",
-      "kind": "ad",
-      "content": "Express Luggage Cloakroom",
+      "kind": "text",
+      "content": "Mind the gap",
       "position": [
-        0.32,
+        0.44,
         0.04
       ]
     },
     {
       "id": "distractor_3",
-      "kind": "number",
-      "content": "Sign ID: #402",
+      "kind": "text",
+      "content": "Authorized personnel only",
       "position": [
-        0.44,
+        0.08,
         0.04
       ]
     }
@@ -109,7 +121,6 @@
   "knobs": {
     "n_entries": 6,
     "scripts": [
-      "en",
       "hi",
       "regional"
     ],
@@ -122,5 +133,15 @@
     "jpeg_quality": 89,
     "template": "board_list"
   },
-  "closed_edges": []
+  "closed_edges": [
+    [
+      "j_interchange_hub",
+      "j_magenta_concourse"
+    ]
+  ],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

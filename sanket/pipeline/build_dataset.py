@@ -7,13 +7,14 @@ filtering, pair construction, and dataset export to data/full_dataset/.
 import hashlib
 import json
 import logging
+import time
 from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
 import numpy as np
 
-from sanket.config import DefaultConfig, load_default_config
+from sanket.config import DefaultConfig, load_default_config, load_models_config
 from sanket.generator.augment import augment
 from sanket.generator.renderer import _get_browser_executable, render_scene
 from sanket.generator.scene_builder import RejectScene, build_scene, sample_knobs
@@ -21,11 +22,12 @@ from sanket.graph.solver import AmbiguousRoute, gold_answer
 from sanket.graph.venue import load_venue
 from sanket.questions.templates import make_task
 from sanket.schema import ANSWER_OPTIONS, Scene, Task, Venue
-from sanket.verify.blind_test import FakeBlindAdapter, run_blind_test
+from sanket.verify.blind_test import FakeBlindAdapter, ModelBlindAdapter, run_blind_test
 from sanket.verify.dedupe import DedupeIndex
 from sanket.verify.fidelity import fidelity_ok
 from sanket.verify.independent import independent_answer
 from sanket.verify.pairs import build_minimal_pair
+from sanket.verify.pixel_verify import pixel_ok
 from sanket.verify.receipt import build_receipt
 from sanket.verify.visibility import visibility_ok
 
@@ -49,30 +51,21 @@ def build_dataset(
     venue_paths: list[Path | str] | None = None,
     blind_adapter: Any = None,
     browser: Any = None,
+    live_blind: bool = False,
+    all_venues: bool = False,
+    question_types: list[str] | None = None,
 ) -> dict[str, Any]:
     """Execute the full benchmark generation and verification pipeline.
 
     Order of operations:
     1. Sample knobs, build scenes, render, augment, make tasks.
-    2. Verification layers: solver, independent, fidelity, visibility, dedupe.
-    3. Blind test on survivors.
+    2. Verification layers: solver, independent, fidelity, pixel verify, visibility, dedupe.
+    3. Blind test on survivors (FakeBlindAdapter offline by default, or live LLM with live_blind=True).
     4. Balance gold answers (<= 25% share within question type).
-    5. Construct minimal counterfactual pairs for pair_fraction of kept tasks.
+    5. Construct minimal counterfactual pairs (arrow rotation + closure toggle).
     6. Serialize images, scene specifications, tasks.jsonl, rejected.jsonl, build_stats.json.
-
-    Args:
-        out_dir: Output directory path.
-        n_keep: Target number of validated tasks to keep (overrides config).
-        total_tasks: Total tasks to attempt to generate (overrides config).
-        master_seed: Root seed for deterministic generation.
-        config_path: Optional path to default.yaml configuration.
-        venue_paths: Optional list of venue YAML files to sample from.
-        blind_adapter: Optional model adapter for blind language bias test.
-        browser: Optional running Playwright Browser instance.
-
-    Returns:
-        Dictionary summarizing dataset build statistics.
     """
+    t_start = time.perf_counter()
     out_dir = Path(out_dir)
     images_dir = out_dir / "images"
     scenes_dir = out_dir / "scenes"
@@ -86,15 +79,21 @@ def build_dataset(
     if total_tasks is not None:
         total_to_generate = total_tasks
     elif n_keep is not None:
-        total_to_generate = max(target_keep, int(np.ceil(target_keep * 1.8)))
+        total_to_generate = max(target_keep, int(np.ceil(target_keep * 2.2)))
     else:
         total_to_generate = cfg.total_tasks
 
+    active_qtypes = list(question_types) if question_types else list(QUESTION_TYPES)
+
     # Load venue layouts
+    repo_root = Path(__file__).resolve().parent.parent.parent
     if venue_paths:
         venues = [load_venue(p) for p in venue_paths]
+    elif all_venues:
+        venues_dir = repo_root / "config" / "venues"
+        yaml_files = sorted(venues_dir.glob("*.yaml"))
+        venues = [load_venue(p) for p in yaml_files]
     else:
-        repo_root = Path(__file__).resolve().parent.parent.parent
         v_rail = repo_root / "config" / "venues" / "railway_station.yaml"
         v_hosp = repo_root / "config" / "venues" / "hospital.yaml"
         venues = [load_venue(v_rail), load_venue(v_hosp)]
@@ -127,8 +126,21 @@ def build_dataset(
             logger.debug("Could not launch shared browser: %s", exc)
             browser = None
 
-    if blind_adapter is None:
+    if blind_adapter is None and live_blind:
+        models_cfg = load_models_config()
+        blind_prof = next(
+            (m for m in models_cfg.models if m.name == models_cfg.blind_model),
+            None,
+        )
+        if blind_prof is None:
+            raise ValueError(
+                f"Configured blind_model '{models_cfg.blind_model}' not found in config/models.yaml"
+            )
+        blind_adapter = ModelBlindAdapter(blind_prof)
+    elif blind_adapter is None:
         blind_adapter = FakeBlindAdapter(mode="random", rng=np.random.default_rng(seed_master))
+
+    blind_adapter_name = getattr(blind_adapter, "model_id", type(blind_adapter).__name__)
 
     rejected_records: list[dict[str, Any]] = []
     rejected_counts: dict[str, int] = defaultdict(int)
@@ -154,10 +166,10 @@ def build_dataset(
         # Step 1 & 2: Generation and verification layers
         for idx in range(total_to_generate):
             task_seed = derive_task_seed(seed_master, idx)
-            qtype = QUESTION_TYPES[idx % len(QUESTION_TYPES)]
-            # Cycle venues orthogonally across full question-type blocks so venue color
-            # never correlates with question type parity (len(QUESTION_TYPES) % 2 == 0).
-            venue = venues[(idx // len(QUESTION_TYPES)) % len(venues)]
+            qtype = active_qtypes[idx % len(active_qtypes)]
+            # Cycle venues orthogonally across full question-type blocks so venue style
+            # never correlates with question type parity.
+            venue = venues[(idx // len(active_qtypes)) % len(venues)]
             task_id = f"task_{idx:04d}"
 
             rng = np.random.default_rng(task_seed)
@@ -211,8 +223,8 @@ def build_dataset(
                 rng=np.random.default_rng(task_seed),
                 task_id=task_id,
                 seed=task_seed,
-                image_path=str(final_png),
-                scene_path=str(scene_path),
+                image_path=final_png.as_posix(),
+                scene_path=scene_path.as_posix(),
             )
 
             # Solver vs independent agreement
@@ -258,6 +270,19 @@ def build_dataset(
                 )
                 continue
 
+            # Pixel integrity check on final augmented PNG
+            pix_ok, pix_contrast, pix_reason = pixel_ok(final_png, sb.scene, task, trans_geo)
+            if not pix_ok:
+                final_png.unlink(missing_ok=True)
+                record_rejection(
+                    task_id,
+                    task_seed,
+                    qtype,
+                    "fidelity_fail",
+                    f"pixel_verify: {pix_reason}",
+                )
+                continue
+
             # Build receipt
             task.receipt = build_receipt(
                 task=task,
@@ -266,6 +291,7 @@ def build_dataset(
                 independent_answer=indep_ans,
                 fidelity=(fid_ok, fid_reason),
                 visibility=(vis_ok, vis_ratio),
+                pixel=(pix_ok, pix_contrast, pix_reason),
             )
 
             # Deduplication check
@@ -303,11 +329,11 @@ def build_dataset(
         for t, s, v, p in stage2_survivors:
             type_survivors[t.qtype].append((t, s, v, p))
 
-        target_per_type = max(1, target_keep // len(QUESTION_TYPES))
+        target_per_type = max(1, target_keep // len(active_qtypes))
         max_per_gold = max(1, int(np.ceil(target_per_type * 0.25)))
 
         balanced_tasks: list[tuple[Task, Scene, Venue, Path]] = []
-        for qtype in QUESTION_TYPES:
+        for qtype in active_qtypes:
             candidates = type_survivors.get(qtype, [])
             gold_counts: dict[str, int] = defaultdict(int)
             kept_for_type: list[tuple[Task, Scene, Venue, Path]] = []
@@ -352,9 +378,22 @@ def build_dataset(
             qtype_gold_counts[t.qtype][t.gold] += 1
             qtype_totals[t.qtype] += 1
 
-        for idx, (t_a, s_a, v_a, p_a) in enumerate(final_kept):
+        # Interleave indices across qtypes so pairs span arrow rotations, closure toggles, overrides, and turns
+        by_type_indices: dict[str, list[int]] = defaultdict(list)
+        for i, (t, _, _, _) in enumerate(final_kept):
+            by_type_indices[t.qtype].append(i)
+        rr_indices: list[int] = []
+        max_bucket = max((len(v) for v in by_type_indices.values()), default=0)
+        for pos in range(max_bucket):
+            for qt in active_qtypes:
+                bucket = by_type_indices.get(qt, [])
+                if pos < len(bucket):
+                    rr_indices.append(bucket[pos])
+
+        for idx in rr_indices:
             if pairs_built_count >= num_pairs_to_attempt:
                 break
+            t_a, s_a, v_a, p_a = final_kept[idx]
 
             # Respect 25% balance limit within directional types
             allowed_gold: set[str] | None = None
@@ -374,6 +413,9 @@ def build_dataset(
                 out_scenes_dir=scenes_dir,
                 browser=browser,
                 allowed_gold=allowed_gold,
+                blind_adapter=blind_adapter,
+                blind_samples=cfg.blind_samples,
+                blind_threshold=cfg.blind_threshold,
             )
             if pair_result is not None:
                 updated_t_a, t_b, s_b, p_b = pair_result
@@ -389,7 +431,7 @@ def build_dataset(
         # Write scenes
         for task, scene, _, _ in all_final_tasks:
             sc_path = scenes_dir / f"{task.task_id}.json"
-            task.scene_path = str(sc_path)
+            task.scene_path = sc_path.as_posix()
             with open(sc_path, "w", encoding="utf-8") as f:
                 f.write(scene.model_dump_json(indent=2))
 
@@ -409,13 +451,23 @@ def build_dataset(
         for task, _, _, _ in all_final_tasks:
             per_type_counts[task.qtype] += 1
 
+        elapsed_s = max(0.001, time.perf_counter() - t_start)
+        tasks_per_min = round((len(all_final_tasks) / elapsed_s) * 60.0, 2)
         stats: dict[str, Any] = {
             "master_seed": seed_master,
             "total_generated": total_to_generate,
+            "stage1_passed": len(stage1_survivors),
+            "stage2_blind_passed": len(stage2_survivors),
+            "base_kept": len(final_kept),
             "total_kept": len(all_final_tasks),
             "rejected_by_reason": dict(rejected_counts),
             "per_type_counts": dict(per_type_counts),
             "pairs_built": pairs_built_count,
+            "blind_adapter": blind_adapter_name,
+            "blind_threshold": cfg.blind_threshold,
+            "blind_samples": cfg.blind_samples,
+            "elapsed_s": round(elapsed_s, 2),
+            "tasks_per_min": tasks_per_min,
         }
 
         stats_file = out_dir / "build_stats.json"

@@ -1,42 +1,42 @@
 {
-  "scene_id": "scene_hospital_j_north_wing_override_22969",
-  "venue_id": "hospital",
-  "junction_id": "j_north_wing",
+  "scene_id": "scene_metro_interchange_j_magenta_concourse_override_22969",
+  "venue_id": "metro_interchange",
+  "junction_id": "j_magenta_concourse",
   "heading": 135,
   "entries": [
     {
-      "dest_id": "d_radiology",
+      "dest_id": "d_restroom",
       "label": {
-        "en": "Radiology",
-        "hi": "रेडियोलॉजी",
-        "regional": null,
-        "regional_script": null
+        "en": "Restrooms",
+        "hi": "प्रसाधन कक्ष",
+        "regional": "கழிப்பறைகள்",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 225,
+      "arrow_angle": 315,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_opd",
+      "dest_id": "d_helpdesk",
       "label": {
-        "en": "OPD",
-        "hi": "बाह्य रोगी विभाग",
-        "regional": null,
-        "regional_script": null
+        "en": "Customer Care",
+        "hi": "ग्राहक सेवा केंद्र",
+        "regional": "பயணிகள் உதவி மையம்",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 90,
+      "arrow_angle": 0,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_opd",
+      "dest_id": "d_helpdesk",
       "label": {
-        "en": "OPD",
-        "hi": "बाह्य रोगी विभाग",
-        "regional": null,
-        "regional_script": null
+        "en": "Customer Care",
+        "hi": "ग्राहक सेवा केंद्र",
+        "regional": "பயணிகள் உதவி மையம்",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 45,
+      "arrow_angle": 315,
       "status": "open",
       "source": "temporary_notice"
     }
@@ -55,7 +55,6 @@
   "knobs": {
     "n_entries": 2,
     "scripts": [
-      "en",
       "hi",
       "regional"
     ],
@@ -70,8 +69,13 @@
   },
   "closed_edges": [
     [
-      "j_north_wing",
-      "j_corridor_west"
+      "j_magenta_concourse",
+      "j_interchange_hub"
     ]
-  ]
+  ],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

@@ -1,17 +1,27 @@
 {
+  "base_kept": 21,
+  "blind_adapter": "FakeBlindAdapter",
+  "blind_samples": 3,
+  "blind_threshold": 0.5,
+  "elapsed_s": 82.18,
   "master_seed": 42,
-  "pairs_built": 5,
+  "pairs_built": 6,
   "per_type_counts": {
     "ABSENT": 3,
-    "BINDING": 5,
+    "BINDING": 6,
     "CLOSURE": 3,
     "DIRECT": 6,
     "EGOCENTRIC": 3,
+    "MULTI_HOP": 3,
     "OVERRIDE": 3
   },
   "rejected_by_reason": {
-    "imbalanced": 1
+    "blind_test_fail": 2,
+    "imbalanced": 2
   },
-  "total_generated": 36,
-  "total_kept": 23
+  "stage1_passed": 49,
+  "stage2_blind_passed": 47,
+  "tasks_per_min": 19.71,
+  "total_generated": 49,
+  "total_kept": 27
 }

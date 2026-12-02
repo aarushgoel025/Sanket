@@ -1,96 +1,140 @@
 {
-  "scene_id": "scene_railway_station_j_concourse_binding_85063",
-  "venue_id": "railway_station",
-  "junction_id": "j_concourse",
-  "heading": 135,
+  "scene_id": "scene_hospital_j_north_wing_multi_hop_25765",
+  "venue_id": "hospital",
+  "junction_id": "j_north_wing",
+  "heading": 0,
   "entries": [
     {
-      "dest_id": "d_p6",
+      "dest_id": "d_opd",
       "label": {
-        "en": "Platform 6",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 0,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_p4",
-      "label": {
-        "en": "Platform 4",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
+        "en": "OPD",
+        "hi": "बाह्य रोगी विभाग",
+        "regional": "புறநோயாளி பிரிவு",
+        "regional_script": "Tamil"
       },
       "arrow_angle": 225,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_p1",
+      "dest_id": "d_lab",
       "label": {
-        "en": "Platform 1",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 225,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_p5",
-      "label": {
-        "en": "Platform 5",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
+        "en": "Pathology Lab",
+        "hi": "जांच प्रयोगशाला",
+        "regional": "ஆய்வகம்",
+        "regional_script": "Tamil"
       },
       "arrow_angle": 315,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_p2",
+      "dest_id": "d_lift",
       "label": {
-        "en": "Platform 2",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
+        "en": "Lift",
+        "hi": "लिफ्ट",
+        "regional": "மின்தூக்கி",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 225,
+      "arrow_angle": 135,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_p3",
+      "dest_id": "d_radiology",
       "label": {
-        "en": "Platform 3",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
+        "en": "Radiology",
+        "hi": "रेडियोलॉजी",
+        "regional": "கதிரியக்கவியல்",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 225,
+      "arrow_angle": 45,
       "status": "open",
       "source": "permanent"
     }
   ],
   "distractors": [],
   "knobs": {
-    "n_entries": 6,
+    "n_entries": 4,
     "scripts": [
-      "en"
+      "hi",
+      "regional"
     ],
-    "perspective_deg": 3.04,
-    "blur": 1.12,
-    "noise": 0.0338,
-    "lighting": 0.17,
+    "perspective_deg": 2.51,
+    "blur": 0.3,
+    "noise": 0.0269,
+    "lighting": 0.23,
     "clutter": 0,
     "occlusion": 0.007,
-    "jpeg_quality": 67,
-    "template": "board_gantry"
+    "jpeg_quality": 75,
+    "template": "board_multihop"
   },
-  "closed_edges": []
+  "closed_edges": [],
+  "board1_entries": [
+    {
+      "dest_id": "j_corridor_west",
+      "label": {
+        "en": "West Wing Corridor (To Main Exit)",
+        "hi": "पश्चिमी विंग गलियारा (निकास हेतु)",
+        "regional": "மேற்கு பிரிவு நடைபாதை (முதன்மை வெளியேற்றம்)",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 225,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "j_north_wing",
+      "label": {
+        "en": "Diagnostic Wing Hub (To Radiology)",
+        "hi": "जांच विंग केंद्र (रेडियोलॉजी हेतु)",
+        "regional": "பரிசோதனை பிரிவு மையம் (கதிரியக்கவியல்)",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 315,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "branch_entries": [
+    {
+      "dest_id": "d_exit",
+      "label": {
+        "en": "Main Exit",
+        "hi": "निकास",
+        "regional": "முதன்மை வெளியேற்றம்",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_opd",
+      "label": {
+        "en": "OPD",
+        "hi": "बाह्य रोगी विभाग",
+        "regional": "புறநோயாளி பிரிவு",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 45,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_reception",
+      "label": {
+        "en": "Reception",
+        "hi": "स्वागत कक्ष",
+        "regional": "வரவேற்பு",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "hop1_junction_name": "Central Atrium",
+  "active_board_name": "Diagnostic Wing Hub",
+  "branch_board_name": "West Wing Corridor"
 }

@@ -1,104 +1,116 @@
 {
-  "scene_id": "scene_hospital_j_atrium_absent_51327",
-  "venue_id": "hospital",
-  "junction_id": "j_atrium",
+  "scene_id": "scene_airport_terminal_j_check_in_override_51327",
+  "venue_id": "airport_terminal",
+  "junction_id": "j_check_in",
   "heading": 270,
   "entries": [
     {
-      "dest_id": "d_canteen",
+      "dest_id": "d_lounge",
       "label": {
-        "en": "Canteen",
-        "hi": "कैंटीन",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 180,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_lift",
-      "label": {
-        "en": "Lift",
-        "hi": "लिफ्ट",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 180,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_lab",
-      "label": {
-        "en": "Pathology Lab",
-        "hi": "जांच प्रयोगशाला",
-        "regional": null,
-        "regional_script": null
+        "en": "Executive Lounge",
+        "hi": "विश्राम लाउंज",
+        "regional": "சிறப்பு ஓய்வறை",
+        "regional_script": "Tamil"
       },
       "arrow_angle": 90,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_radiology",
+      "dest_id": "d_gates_a1",
       "label": {
-        "en": "Radiology",
-        "hi": "रेडियोलॉजी",
-        "regional": null,
-        "regional_script": null
+        "en": "Gates A1-A5",
+        "hi": "गेट A1-A5",
+        "regional": "வாயில்கள் A1-A5",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 90,
+      "arrow_angle": 180,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_exit",
+      "dest_id": "d_baggage",
       "label": {
-        "en": "Main Exit",
-        "hi": "निकास",
-        "regional": null,
-        "regional_script": null
+        "en": "Baggage Claim",
+        "hi": "सामान प्राप्ति",
+        "regional": "பொருட்கள் பெறுமிடம்",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 270,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_immigration",
+      "label": {
+        "en": "Immigration",
+        "hi": "आव्रजन कक्ष",
+        "regional": "குடியேற்றப் பிரிவு",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_gates_b6",
+      "label": {
+        "en": "Gates B6-B10",
+        "hi": "गेट B6-B10",
+        "regional": "வாயில்கள் B6-B10",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_customs_exit",
+      "label": {
+        "en": "Customs Exit",
+        "hi": "कस्टम निकास",
+        "regional": "சுங்க வெளியேற்றம்",
+        "regional_script": "Tamil"
       },
       "arrow_angle": 315,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_pharmacy",
+      "dest_id": "d_gates_b1",
       "label": {
-        "en": "Pharmacy",
-        "hi": "दवाखाना",
-        "regional": null,
-        "regional_script": null
+        "en": "Gates B1-B5",
+        "hi": "गेट B1-B5",
+        "regional": "வாயில்கள் B1-B5",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_forex",
+      "label": {
+        "en": "Currency Exchange",
+        "hi": "मुद्रा विनिमय",
+        "regional": "நாணய மாற்று மையம்",
+        "regional_script": "Tamil"
       },
       "arrow_angle": 225,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_emergency",
+      "dest_id": "d_lounge",
       "label": {
-        "en": "Emergency",
-        "hi": "आपातकालीन",
-        "regional": null,
-        "regional_script": null
+        "en": "Executive Lounge",
+        "hi": "विश्राम लाउंज",
+        "regional": "சிறப்பு ஓய்வறை",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 0,
+      "arrow_angle": 180,
       "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_opd",
-      "label": {
-        "en": "OPD",
-        "hi": "बाह्य रोगी विभाग",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 0,
-      "status": "open",
-      "source": "permanent"
+      "source": "temporary_notice"
     }
   ],
   "distractors": [
@@ -151,7 +163,6 @@
   "knobs": {
     "n_entries": 8,
     "scripts": [
-      "en",
       "hi",
       "regional"
     ],
@@ -164,5 +175,15 @@
     "jpeg_quality": 92,
     "template": "board_list"
   },
-  "closed_edges": []
+  "closed_edges": [
+    [
+      "j_check_in",
+      "j_security_hub"
+    ]
+  ],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

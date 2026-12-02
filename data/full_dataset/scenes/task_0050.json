@@ -1,110 +1,78 @@
 {
-  "scene_id": "scene_railway_station_j_fob_closure_39203",
+  "scene_id": "scene_railway_station_j_fob_binding_23844",
   "venue_id": "railway_station",
   "junction_id": "j_fob",
-  "heading": 225,
+  "heading": 135,
   "entries": [
     {
-      "dest_id": "d_p6",
+      "dest_id": "d_p3",
       "label": {
-        "en": "Platform 6",
-        "hi": "प्लेटफ़ॉर्म 6",
-        "regional": null,
-        "regional_script": null
+        "en": "Platform 3",
+        "hi": "प्लेटफ़ॉर्म 3",
+        "regional": "நடைமேடை 3",
+        "regional_script": "Tamil"
       },
       "arrow_angle": 225,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_p3",
+      "dest_id": "d_p6",
       "label": {
-        "en": "Platform 3",
-        "hi": "प्लेटफ़ॉर्म 3",
-        "regional": null,
-        "regional_script": null
+        "en": "Platform 6",
+        "hi": "प्लेटफ़ॉर्म 6",
+        "regional": "நடைமேடை 6",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 135,
-      "status": "closed",
+      "arrow_angle": 315,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_p4",
+      "label": {
+        "en": "Platform 4",
+        "hi": "प्लेटफ़ॉर्म 4",
+        "regional": "நடைமேடை 4",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 270,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_p2",
+      "label": {
+        "en": "Platform 2",
+        "hi": "प्लेटफ़ॉर्म 2",
+        "regional": "நடைமேடை 2",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 180,
+      "status": "open",
       "source": "permanent"
     }
   ],
-  "distractors": [
-    {
-      "id": "distractor_1",
-      "kind": "number",
-      "content": "Zone 4B",
-      "position": [
-        0.08,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_2",
-      "kind": "icon",
-      "content": "wifi",
-      "position": [
-        0.32,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_3",
-      "kind": "text",
-      "content": "Queue here",
-      "position": [
-        0.56,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_4",
-      "kind": "text",
-      "content": "Authorized personnel only",
-      "position": [
-        0.68,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_5",
-      "kind": "ad",
-      "content": "Metro Cafe - Fresh Coffee & Tea",
-      "position": [
-        0.44,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_6",
-      "kind": "text",
-      "content": "Keep premises clean",
-      "position": [
-        0.2,
-        0.04
-      ]
-    }
-  ],
+  "distractors": [],
   "knobs": {
-    "n_entries": 2,
+    "n_entries": 4,
     "scripts": [
-      "en",
       "hi",
       "regional"
     ],
-    "perspective_deg": 3.35,
-    "blur": 1.43,
-    "noise": 0.0361,
-    "lighting": 0.11,
-    "clutter": 6,
+    "perspective_deg": 14.34,
+    "blur": 1.51,
+    "noise": 0.0164,
+    "lighting": 0.22,
+    "clutter": 0,
     "occlusion": 0.04,
     "jpeg_quality": 79,
-    "template": "board_list"
+    "template": "board_gantry"
   },
-  "closed_edges": [
-    [
-      "j_fob",
-      "d_p3"
-    ]
-  ]
+  "closed_edges": [],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

@@ -1,9 +1,21 @@
 {
-  "scene_id": "scene_railway_station_j_exit_hall_override_72713",
+  "scene_id": "scene_railway_station_j_platform_end_multi_hop_60839",
   "venue_id": "railway_station",
-  "junction_id": "j_exit_hall",
+  "junction_id": "j_platform_end",
   "heading": 0,
   "entries": [
+    {
+      "dest_id": "d_p5",
+      "label": {
+        "en": "Platform 5",
+        "hi": "प्लेटफ़ॉर्म 5",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 0,
+      "status": "open",
+      "source": "permanent"
+    },
     {
       "dest_id": "d_waiting",
       "label": {
@@ -12,97 +24,28 @@
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 0,
+      "arrow_angle": 180,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_p2",
+      "dest_id": "d_p6",
       "label": {
-        "en": "Platform 2",
-        "hi": "प्लेटफ़ॉर्म 2",
+        "en": "Platform 6",
+        "hi": "प्लेटफ़ॉर्म 6",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 270,
+      "arrow_angle": 90,
       "status": "open",
       "source": "permanent"
-    },
-    {
-      "dest_id": "d_p2",
-      "label": {
-        "en": "Platform 2",
-        "hi": "प्लेटफ़ॉर्म 2",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 0,
-      "status": "open",
-      "source": "temporary_notice"
     }
   ],
-  "distractors": [
-    {
-      "id": "distractor_1",
-      "kind": "number",
-      "content": "Gate 18",
-      "position": [
-        0.32,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_2",
-      "kind": "icon",
-      "content": "fire_extinguisher",
-      "position": [
-        0.8,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_3",
-      "kind": "icon",
-      "content": "dustbin",
-      "position": [
-        0.56,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_4",
-      "kind": "icon",
-      "content": "cctv_in_operation",
-      "position": [
-        0.68,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_5",
-      "kind": "icon",
-      "content": "cctv_in_operation",
-      "position": [
-        0.08,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_6",
-      "kind": "ad",
-      "content": "City Health Checkup - 20% Off",
-      "position": [
-        0.2,
-        0.04
-      ]
-    }
-  ],
+  "distractors": [],
   "knobs": {
-    "n_entries": 2,
+    "n_entries": 3,
     "scripts": [
-      "en",
-      "hi",
-      "regional"
+      "hi"
     ],
     "perspective_deg": 22.74,
     "blur": 1.21,
@@ -111,12 +54,74 @@
     "clutter": 6,
     "occlusion": 0.061,
     "jpeg_quality": 64,
-    "template": "board_list"
+    "template": "board_multihop"
   },
-  "closed_edges": [
-    [
-      "j_exit_hall",
-      "j_concourse"
-    ]
-  ]
+  "closed_edges": [],
+  "board1_entries": [
+    {
+      "dest_id": "j_concourse",
+      "label": {
+        "en": "Main Concourse (To Platform 2)",
+        "hi": "मुख्य कॉनकोर्स (प्लेटफ़ॉर्म 2 हेतु)",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 270,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "j_platform_end",
+      "label": {
+        "en": "Platform End Hall (To Platform 6)",
+        "hi": "प्लेटफ़ॉर्म छोर हॉल (प्लेटफ़ॉर्म 6 हेतु)",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 0,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "branch_entries": [
+    {
+      "dest_id": "d_p2",
+      "label": {
+        "en": "Platform 2",
+        "hi": "प्लेटफ़ॉर्म 2",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 90,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_exit",
+      "label": {
+        "en": "Main Exit",
+        "hi": "निकास",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_ticket",
+      "label": {
+        "en": "Ticket Counter",
+        "hi": "टिकट खिड़की",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 270,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "hop1_junction_name": "Exit Hall",
+  "active_board_name": "Platform End Hall",
+  "branch_board_name": "Main Concourse"
 }

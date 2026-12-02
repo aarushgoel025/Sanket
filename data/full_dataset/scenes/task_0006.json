@@ -1,99 +1,51 @@
 {
-  "scene_id": "scene_hospital_j_corridor_east_direct_36227",
-  "venue_id": "hospital",
-  "junction_id": "j_corridor_east",
-  "heading": 180,
+  "scene_id": "scene_airport_terminal_j_security_hub_multi_hop_41064",
+  "venue_id": "airport_terminal",
+  "junction_id": "j_security_hub",
+  "heading": 135,
   "entries": [
     {
-      "dest_id": "d_lab",
+      "dest_id": "d_express",
       "label": {
-        "en": "Pathology Lab",
-        "hi": "जांच प्रयोगशाला",
+        "en": "Airport Express",
+        "hi": "एयरपोर्ट एक्सप्रेस",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 135,
+      "arrow_angle": 45,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_exit",
+      "dest_id": "d_immigration",
       "label": {
-        "en": "Main Exit",
-        "hi": "निकास",
+        "en": "Immigration",
+        "hi": "आव्रजन कक्ष",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 90,
+      "arrow_angle": 225,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_opd",
+      "dest_id": "d_gates_b6",
       "label": {
-        "en": "OPD",
-        "hi": "बाह्य रोगी विभाग",
+        "en": "Gates B6-B10",
+        "hi": "गेट B6-B10",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 90,
+      "arrow_angle": 270,
       "status": "open",
       "source": "permanent"
     }
   ],
-  "distractors": [
-    {
-      "id": "distractor_1",
-      "kind": "ad",
-      "content": "Chai & Snacks - Platform 1",
-      "position": [
-        0.44,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_2",
-      "kind": "text",
-      "content": "Queue here",
-      "position": [
-        0.68,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_3",
-      "kind": "icon",
-      "content": "escalator",
-      "position": [
-        0.56,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_4",
-      "kind": "number",
-      "content": "Emergency: 112",
-      "position": [
-        0.32,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_5",
-      "kind": "number",
-      "content": "Terminal 2",
-      "position": [
-        0.92,
-        0.04
-      ]
-    }
-  ],
+  "distractors": [],
   "knobs": {
     "n_entries": 3,
     "scripts": [
-      "en",
-      "hi",
-      "regional"
+      "hi"
     ],
     "perspective_deg": 19.23,
     "blur": 1.63,
@@ -102,7 +54,74 @@
     "clutter": 5,
     "occlusion": 0.141,
     "jpeg_quality": 61,
-    "template": "board_list"
+    "template": "board_multihop"
   },
-  "closed_edges": []
+  "closed_edges": [],
+  "board1_entries": [
+    {
+      "dest_id": "j_security_hub",
+      "label": {
+        "en": "Security Transfer Hub (To Immigration)",
+        "hi": "सुरक्षा जांच केंद्र (आव्रजन कक्ष हेतु)",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 315,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "j_pier_south",
+      "label": {
+        "en": "South Boarding Pier (To Gates A1-A5)",
+        "hi": "दक्षिणी बोर्डिंग पियर (गेट A1-A5 हेतु)",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 270,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "branch_entries": [
+    {
+      "dest_id": "d_gates_a1",
+      "label": {
+        "en": "Gates A1-A5",
+        "hi": "गेट A1-A5",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_gates_a6",
+      "label": {
+        "en": "Gates A6-A10",
+        "hi": "गेट A6-A10",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_gates_b6",
+      "label": {
+        "en": "Gates B6-B10",
+        "hi": "गेट B6-B10",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 45,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "hop1_junction_name": "North Boarding Pier",
+  "active_board_name": "Security Transfer Hub",
+  "branch_board_name": "South Boarding Pier"
 }

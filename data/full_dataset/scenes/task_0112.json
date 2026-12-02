@@ -1,62 +1,85 @@
 {
-  "scene_id": "scene_railway_station_j_platform_end_egocentric_28059",
-  "venue_id": "railway_station",
-  "junction_id": "j_platform_end",
-  "heading": 90,
+  "scene_id": "scene_airport_terminal_j_security_hub_direct_95371",
+  "venue_id": "airport_terminal",
+  "junction_id": "j_security_hub",
+  "heading": 270,
   "entries": [
     {
-      "dest_id": "d_toilets",
+      "dest_id": "d_gates_a1",
       "label": {
-        "en": "Toilets",
-        "hi": "शौचालय",
-        "regional": null,
-        "regional_script": null
+        "en": "Gates A1-A5",
+        "hi": "गेट A1-A5",
+        "regional": "வாயில்கள் A1-A5",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 90,
+      "arrow_angle": 45,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_p3",
+      "dest_id": "d_lounge",
       "label": {
-        "en": "Platform 3",
-        "hi": "प्लेटफ़ॉर्म 3",
-        "regional": null,
-        "regional_script": null
+        "en": "Executive Lounge",
+        "hi": "विश्राम लाउंज",
+        "regional": "சிறப்பு ஓய்வறை",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 180,
+      "arrow_angle": 315,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_p4",
+      "dest_id": "d_forex",
       "label": {
-        "en": "Platform 4",
-        "hi": "प्लेटफ़ॉर्म 4",
-        "regional": null,
-        "regional_script": null
+        "en": "Currency Exchange",
+        "hi": "मुद्रा विनिमय",
+        "regional": "நாணய மாற்று மையம்",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 180,
+      "arrow_angle": 270,
       "status": "open",
       "source": "permanent"
     }
   ],
-  "distractors": [],
+  "distractors": [
+    {
+      "id": "distractor_1",
+      "kind": "number",
+      "content": "Bay 07",
+      "position": [
+        0.08,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_2",
+      "kind": "ad",
+      "content": "City Health Checkup - 20% Off",
+      "position": [
+        0.2,
+        0.04
+      ]
+    }
+  ],
   "knobs": {
     "n_entries": 3,
     "scripts": [
-      "en",
       "hi",
       "regional"
     ],
-    "perspective_deg": 17.76,
-    "blur": 1.32,
-    "noise": 0.0566,
-    "lighting": 0.05,
-    "clutter": 0,
+    "perspective_deg": 0.58,
+    "blur": 1.78,
+    "noise": 0.0316,
+    "lighting": 0.38,
+    "clutter": 2,
     "occlusion": 0.017,
-    "jpeg_quality": 92,
+    "jpeg_quality": 64,
     "template": "board_list"
   },
-  "closed_edges": []
+  "closed_edges": [],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

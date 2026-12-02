@@ -1,37 +1,25 @@
 {
-  "scene_id": "scene_railway_station_j_fob_direct_64498",
-  "venue_id": "railway_station",
-  "junction_id": "j_fob",
-  "heading": 45,
+  "scene_id": "scene_airport_terminal_j_check_in_egocentric_30005",
+  "venue_id": "airport_terminal",
+  "junction_id": "j_check_in",
+  "heading": 90,
   "entries": [
     {
-      "dest_id": "d_toilets",
+      "dest_id": "d_gates_b1",
       "label": {
-        "en": "Toilets",
+        "en": "Gates B1-B5",
         "hi": null,
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 135,
+      "arrow_angle": 0,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_ticket",
+      "dest_id": "d_forex",
       "label": {
-        "en": "Ticket Counter",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 135,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_p5",
-      "label": {
-        "en": "Platform 5",
+        "en": "Currency Exchange",
         "hi": null,
         "regional": null,
         "regional_script": null
@@ -41,9 +29,21 @@
       "source": "permanent"
     },
     {
-      "dest_id": "d_p2",
+      "dest_id": "d_gates_a1",
       "label": {
-        "en": "Platform 2",
+        "en": "Gates A1-A5",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 270,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_lounge",
+      "label": {
+        "en": "Executive Lounge",
         "hi": null,
         "regional": null,
         "regional_script": null
@@ -56,29 +56,56 @@
   "distractors": [
     {
       "id": "distractor_1",
-      "kind": "number",
-      "content": "Bay 07",
+      "kind": "text",
+      "content": "Queue here",
       "position": [
-        0.2,
-        0.04
+        0.6,
+        0.92
       ]
     },
     {
       "id": "distractor_2",
-      "kind": "number",
-      "content": "Helpline: 139",
+      "kind": "ad",
+      "content": "Chai & Snacks - Platform 1",
       "position": [
-        0.44,
-        0.04
+        0.94,
+        0.92
       ]
     },
     {
       "id": "distractor_3",
       "kind": "text",
-      "content": "Beware of pickpockets",
+      "content": "Queue here",
       "position": [
-        0.56,
-        0.04
+        0.22,
+        0.92
+      ]
+    },
+    {
+      "id": "distractor_4",
+      "kind": "icon",
+      "content": "escalator",
+      "position": [
+        0.72,
+        0.92
+      ]
+    },
+    {
+      "id": "distractor_5",
+      "kind": "number",
+      "content": "Sign ID: #402",
+      "position": [
+        0.35,
+        0.92
+      ]
+    },
+    {
+      "id": "distractor_6",
+      "kind": "icon",
+      "content": "drinking_water",
+      "position": [
+        0.48,
+        0.92
       ]
     }
   ],
@@ -87,14 +114,19 @@
     "scripts": [
       "en"
     ],
-    "perspective_deg": 24.54,
-    "blur": 0.53,
-    "noise": 0.0214,
-    "lighting": 0.37,
-    "clutter": 3,
+    "perspective_deg": 5.33,
+    "blur": 0.89,
+    "noise": 0.0548,
+    "lighting": 0.26,
+    "clutter": 6,
     "occlusion": 0.029,
-    "jpeg_quality": 83,
-    "template": "board_list"
+    "jpeg_quality": 84,
+    "template": "board_gantry"
   },
-  "closed_edges": []
+  "closed_edges": [],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

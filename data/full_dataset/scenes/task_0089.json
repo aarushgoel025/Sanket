@@ -1,25 +1,13 @@
 {
-  "scene_id": "scene_railway_station_j_concourse_absent_38530",
-  "venue_id": "railway_station",
-  "junction_id": "j_concourse",
+  "scene_id": "scene_airport_terminal_j_check_in_absent_38530",
+  "venue_id": "airport_terminal",
+  "junction_id": "j_check_in",
   "heading": 225,
   "entries": [
     {
-      "dest_id": "d_toilets",
+      "dest_id": "d_immigration",
       "label": {
-        "en": "Toilets",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 0,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_p3",
-      "label": {
-        "en": "Platform 3",
+        "en": "Immigration",
         "hi": null,
         "regional": null,
         "regional_script": null
@@ -29,26 +17,38 @@
       "source": "permanent"
     },
     {
-      "dest_id": "d_waiting",
+      "dest_id": "d_gates_a1",
       "label": {
-        "en": "Waiting Hall",
+        "en": "Gates A1-A5",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 135,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_lounge",
+      "label": {
+        "en": "Executive Lounge",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 135,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_express",
+      "label": {
+        "en": "Airport Express",
         "hi": null,
         "regional": null,
         "regional_script": null
       },
       "arrow_angle": 45,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_p1",
-      "label": {
-        "en": "Platform 1",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 135,
       "status": "open",
       "source": "permanent"
     }
@@ -78,5 +78,10 @@
     "jpeg_quality": 70,
     "template": "board_list"
   },
-  "closed_edges": []
+  "closed_edges": [],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

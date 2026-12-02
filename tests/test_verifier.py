@@ -70,7 +70,7 @@ def shared_browser():
 
 
 def test_independent_imports_nothing_from_solver() -> None:
-    """Verify that independent.py imports nothing from solver.py or graph layout modules."""
+    """Verify independent.py imports nothing from solver, venue, or orientation modules."""
     indep_file = Path("sanket/verify/independent.py")
     tree = ast.parse(indep_file.read_text(encoding="utf-8"))
 
@@ -79,10 +79,63 @@ def test_independent_imports_nothing_from_solver() -> None:
             for alias in node.names:
                 assert "solver" not in alias.name, f"Forbidden import: {alias.name}"
                 assert "venue" not in alias.name, f"Forbidden import: {alias.name}"
+                assert "orientation" not in alias.name, f"Forbidden import: {alias.name}"
+                assert "sanket.graph" not in alias.name, f"Forbidden import: {alias.name}"
         elif isinstance(node, ast.ImportFrom):
             mod = node.module or ""
             assert "solver" not in mod, f"Forbidden from-import module: {mod}"
             assert "venue" not in mod, f"Forbidden from-import module: {mod}"
+            assert "orientation" not in mod, f"Forbidden from-import module: {mod}"
+            assert "sanket.graph" not in mod, f"Forbidden from-import module: {mod}"
+
+
+def test_independent_matches_orientation_all_combinations(station_venue: Venue) -> None:
+    """Differential check across all 8 angles x 4 egocentric turns."""
+    from sanket.graph.orientation import apply_turn, to_octant
+    from sanket.schema import BoardEntry, Knobs, Label, Scene, Task
+
+    knobs = Knobs(
+        n_entries=1,
+        scripts=["en"],
+        perspective_deg=0.0,
+        blur=0.0,
+        noise=0.0,
+        lighting=0.0,
+        clutter=0,
+        occlusion=0.0,
+        jpeg_quality=95,
+        template="board_list",
+    )
+    for angle in (0, 45, 90, 135, 180, 225, 270, 315):
+        for turn_cw in (None, 90, 180, 270):
+            scene = Scene(
+                scene_id="s_diff",
+                venue_id=station_venue.id,
+                junction_id="j_concourse",
+                heading=0,
+                entries=[
+                    BoardEntry(
+                        dest_id="d_ticket",
+                        label=Label(en="Ticket Counter", hi="टिकट"),
+                        arrow_angle=angle,
+                        status="open",
+                        source="permanent",
+                    )
+                ],
+                knobs=knobs,
+            )
+            ref_rel = apply_turn(angle, turn_cw) if turn_cw is not None else angle
+            expected = to_octant(ref_rel)
+            task = Task(
+                task_id="t_diff",
+                qtype="EGOCENTRIC" if turn_cw is not None else "DIRECT",
+                question="Which way?",
+                gold=expected,
+                image_path="a.png",
+                target_dest_id="d_ticket",
+                turn_cw=turn_cw,
+            )
+            assert independent_answer(scene, task) == expected
 
 
 def test_injected_wrong_arrow_angle_detected(station_venue: Venue) -> None:

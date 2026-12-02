@@ -22,6 +22,8 @@ import matplotlib.pyplot as plt
 import networkx as nx
 from pydantic import ValidationError
 
+from sanket.config import load_models_config, resolve_data_path
+from sanket.evaluate.adapters import create_adapter
 from sanket.evaluate.adapters.fake import AlwaysAdapter, OracleAdapter, RandomAdapter
 from sanket.evaluate.cache import ResponseCache
 from sanket.evaluate.parser import parse_answer
@@ -81,10 +83,18 @@ def load_tasks(tasks_path: Path | str | None = None) -> list[Task]:
 
 
 def load_scene(scene_path: Path | str) -> Scene | None:
-    """Load Scene model from JSON path."""
-    p = Path(scene_path)
-    if not p.is_absolute():
-        p = REPO_ROOT / p
+    """Load Scene model from JSON path cleanly across Windows/POSIX separators."""
+    if not scene_path:
+        return None
+    p = resolve_data_path(
+        scene_path,
+        extra_bases=(
+            REPO_ROOT / "data" / "full_dataset",
+            REPO_ROOT / "data" / "sample_tasks",
+            REPO_ROOT / "data" / "smoke_test",
+        ),
+        subdir="scenes",
+    )
     if not p.exists():
         return None
     try:
@@ -326,7 +336,7 @@ def query_model(
     task: Task,
     model_name: str,
     mode: str = "image",
-    prompt_version: str = "v1",
+    prompt_version: str = "v2",
 ) -> tuple[str, bool, float, str, str]:
     """Execute model evaluation through cache and adapters.
 
@@ -339,26 +349,48 @@ def query_model(
     Returns:
         Tuple of (parsed_answer, is_correct, latency_s, raw_text, source_tag).
     """
+    from dotenv import load_dotenv
+
+    if not os.environ.get("PYTEST_CURRENT_TEST"):
+        load_dotenv(override=False)
     cache = ResponseCache(CACHE_FILE)
 
-    # 1. Check SQLite response cache first
-    cached_resp = cache.get(
-        model_id=model_name, task_id=task.task_id, mode=mode, prompt_version=prompt_version
-    )
-    if cached_resp is not None:
-        parsed = parse_answer(cached_resp.text) or "PARSING_FAILED"
-        is_correct = parsed == task.gold
-        return parsed, is_correct, cached_resp.latency_s, cached_resp.text, "local_cache"
-
-    # 2. Select appropriate adapter
     clean_name = model_name.strip().lower()
 
+    # 1. Check SQLite response cache first (never use stale cache for deterministic oracle)
+    configured_profile = None
+    try:
+        cfg_models = load_models_config()
+        configured_profile = next(
+            (p for p in cfg_models.models if p.name == model_name or p.model_id == model_name),
+            None,
+        )
+    except (OSError, ValueError):
+        configured_profile = None
+
+    cache_keys = [model_name]
+    if configured_profile and configured_profile.model_id not in cache_keys:
+        cache_keys.append(configured_profile.model_id)
+
+    if clean_name not in ("oracle", "oracle_adapter"):
+        for key_id in cache_keys:
+            cached_resp = cache.get(
+                model_id=key_id, task_id=task.task_id, mode=mode, prompt_version=prompt_version
+            )
+            if cached_resp is not None:
+                parsed = parse_answer(cached_resp.text) or "PARSING_FAILED"
+                is_correct = parsed == task.gold
+                return parsed, is_correct, cached_resp.latency_s, cached_resp.text, "local_cache"
+
+    # 2. Select appropriate adapter
     if clean_name in ("oracle", "oracle_adapter"):
         adapter = OracleAdapter()
     elif clean_name in ("random", "random_baseline"):
         adapter = RandomAdapter(seed=task.seed)
     elif clean_name in ("always_ahead", "always_adapter", "always"):
         adapter = AlwaysAdapter(option="AHEAD")
+    elif clean_name in ("always_not_indicated",):
+        adapter = AlwaysAdapter(option="NOT_INDICATED")
     elif clean_name == "gemini_flash":
         gemini_key = os.environ.get("GEMINI_API_KEY")
         if not gemini_key:
@@ -407,6 +439,11 @@ def query_model(
                 f"Failed initializing OpenAICompatAdapter: {exc}",
                 "error",
             )
+    elif configured_profile is not None:
+        try:
+            adapter = create_adapter(configured_profile)
+        except (ImportError, ValueError, RuntimeError) as exc:
+            return "ADAPTER_ERROR", False, 0.0, f"Failed initializing adapter: {exc}", "error"
     else:
         adapter = RandomAdapter(seed=task.seed)
 
@@ -414,7 +451,7 @@ def query_model(
     try:
         raw_resp = adapter.answer(task=task, mode=mode, prompt_version=prompt_version)
         cache.set(
-            model_id=model_name,
+            model_id=adapter.model_id,
             task_id=task.task_id,
             mode=mode,
             prompt_version=prompt_version,

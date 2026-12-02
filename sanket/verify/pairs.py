@@ -20,8 +20,10 @@ from sanket.generator.augment import augment
 from sanket.generator.renderer import render_scene
 from sanket.graph.solver import AmbiguousRoute, build_graph, first_hop_bearings, gold_answer
 from sanket.schema import Scene, Task, Venue
+from sanket.verify.blind_test import run_blind_test
 from sanket.verify.fidelity import fidelity_ok
 from sanket.verify.independent import independent_answer
+from sanket.verify.pixel_verify import pixel_ok
 from sanket.verify.receipt import build_receipt
 from sanket.verify.visibility import visibility_ok
 
@@ -84,28 +86,18 @@ def build_minimal_pair(
     out_scenes_dir: Path,
     browser: Any = None,
     allowed_gold: set[str] | None = None,
+    blind_adapter: Any = None,
+    blind_samples: int = 3,
+    blind_threshold: float = 0.5,
 ) -> tuple[Task, Task, Scene, Path] | None:
     """Build and verify a counterfactual minimal pair for a given task.
 
-    Attempts minimal arrow angle perturbation on target destination entry,
-    adjusting venue topology accordingly, and verifies that:
-    1. Exactly one scene field path differs.
-    2. Rendered images differ.
-    3. Gold reference answers differ and satisfy balance constraints if supplied.
-    4. Independent and solver answers agree on both tasks.
+    Generates either:
+    1. Minimal arrow-angle perturbation (for directional/override tasks).
+    2. Minimal closure toggle (for CLOSURE tasks: remove closure mark + reopen edge).
 
-    Args:
-        task_a: Original validated benchmark task.
-        scene_a: Original scene specification.
-        venue: Venue graph model.
-        image_a_path: Path to rendered task_a image.
-        out_images_dir: Destination directory for pair member images.
-        out_scenes_dir: Destination directory for pair member scene JSONs.
-        browser: Optional running Playwright browser instance.
-        allowed_gold: Optional set of permitted gold answers for task B to preserve balance.
-
-    Returns:
-        Tuple of (task_a_with_pair_info, task_b, scene_b, image_b_path), or None.
+    Verifies single semantic perturbation, distinct pixels, pixel readability,
+    flipped gold answers, and solver-independent agreement on both tasks.
     """
     out_images_dir = Path(out_images_dir)
     out_scenes_dir = Path(out_scenes_dir)
@@ -124,40 +116,50 @@ def build_minimal_pair(
     active_idx = notice_entries[0] if notice_entries else target_entries[0]
 
     # 2. Build candidate perturbations
-    candidates: list[tuple[Scene, Venue]] = []
-    curr_angle = scene_a.entries[active_idx].arrow_angle
-
-    for delta in [45, 90, 135, 180, 225, 270, 315]:
+    candidates: list[tuple[Scene, Venue, bool]] = []
+    if task_a.qtype == "CLOSURE" and scene_a.entries[active_idx].status == "closed":
+        # Toggle closure off cleanly while preserving exact board arrow
         scene_b = scene_a.model_copy(deep=True)
-        new_angle = (curr_angle + delta) % 360
-        scene_b.entries[active_idx].arrow_angle = new_angle
+        scene_b.entries[active_idx].status = "open"
+        scene_b.closed_edges = []
+        candidates.append((scene_b, venue.model_copy(deep=True), True))
+    else:
+        curr_angle = scene_a.entries[active_idx].arrow_angle
+        for delta in [45, 90, 135, 180, 225, 270, 315]:
+            scene_b = scene_a.model_copy(deep=True)
+            new_angle = (curr_angle + delta) % 360
+            scene_b.entries[active_idx].arrow_angle = new_angle
 
-        # Adjust venue copy so first hop bearing matches new_angle
-        v_b = venue.model_copy(deep=True)
-        g = build_graph(v_b)
-        hop_res = first_hop_bearings(
-            g, scene_b.junction_id, task_a.target_dest_id, open_only=(task_a.qtype != "CLOSURE")
-        )
-        if not hop_res:
-            continue
+            # Adjust venue copy so first hop bearing matches new_angle
+            v_b = venue.model_copy(deep=True)
+            g = build_graph(v_b)
+            hop_res = first_hop_bearings(
+                g, scene_b.junction_id, task_a.target_dest_id, open_only=(task_a.qtype != "CLOSURE")
+            )
+            if not hop_res:
+                continue
 
-        paths = hop_res[1]
-        first_hop_node = paths[0][1]
-        new_bearing = (new_angle + scene_b.heading) % 360
+            paths = hop_res[1]
+            first_hop_node = paths[0][1]
+            new_bearing = (new_angle + scene_b.heading) % 360
 
-        for e in v_b.edges:
-            if e.a == scene_b.junction_id and e.b == first_hop_node:
-                e.bearing_ab = new_bearing  # type: ignore[assignment]
-            elif e.b == scene_b.junction_id and e.a == first_hop_node:
-                e.bearing_ab = (new_bearing + 180) % 360  # type: ignore[assignment]
+            for e in v_b.edges:
+                if e.a == scene_b.junction_id and e.b == first_hop_node:
+                    e.bearing_ab = new_bearing  # type: ignore[assignment]
+                elif e.b == scene_b.junction_id and e.a == first_hop_node:
+                    e.bearing_ab = (new_bearing + 180) % 360  # type: ignore[assignment]
 
-        candidates.append((scene_b, v_b))
+            candidates.append((scene_b, v_b, False))
 
     # Evaluate perturbation candidates
-    for scene_b, v_candidate in candidates:
-        # Condition 1: Exactly one scene field path differs
+    for scene_b, v_candidate, is_closure_toggle in candidates:
+        # Condition 1: Exactly one scene field path differs (or matching closure toggle)
         diff_paths = find_scene_field_differences(scene_a, scene_b)
-        if len(diff_paths) != 1:
+        if is_closure_toggle:
+            allowed_closure_diffs = {"closed_edges", f"entries[{active_idx}].status"}
+            if not set(diff_paths).issubset(allowed_closure_diffs) or not diff_paths:
+                continue
+        elif len(diff_paths) != 1:
             continue
 
         # Condition 2: Solver and independent answer for candidate B
@@ -206,7 +208,7 @@ def build_minimal_pair(
             raw_b_path.unlink(missing_ok=True)
             continue
 
-        # Condition 5: Augmentation and visibility
+        # Condition 5: Augmentation, visibility, and pixel integrity
         try:
             trans_geo_b = augment(
                 raw_b_path, geo_b, scene_b.knobs, np.random.default_rng(task_a.seed), img_b_path
@@ -218,11 +220,17 @@ def build_minimal_pair(
             img_b_path.unlink(missing_ok=True)
             continue
 
-        task_b.image_path = str(img_b_path)
-        task_b.scene_path = str(scene_b_path)
+        task_b.image_path = img_b_path.as_posix()
+        task_b.scene_path = scene_b_path.as_posix()
 
         vis_ok, vis_ratio = visibility_ok(scene_b, task_b, trans_geo_b)
         if not vis_ok:
+            img_b_path.unlink(missing_ok=True)
+            continue
+
+        pix_ok, pix_contrast, pix_reason = pixel_ok(img_b_path, scene_b, task_b, trans_geo_b)
+        if not pix_ok:
+            logger.debug("Pair pixel verification failed: %s", pix_reason)
             img_b_path.unlink(missing_ok=True)
             continue
 
@@ -246,7 +254,20 @@ def build_minimal_pair(
             independent_answer=indep_ans_b,
             fidelity=(fid_ok, fid_reason),
             visibility=(vis_ok, vis_ratio),
+            pixel=(pix_ok, pix_contrast, pix_reason),
         )
+
+        # Optionally verify blind language prior on B variant too
+        if blind_adapter is not None:
+            b_ok, _, _ = run_blind_test(
+                task=task_b,
+                adapter=blind_adapter,
+                samples=blind_samples,
+                threshold=blind_threshold,
+            )
+            if not b_ok:
+                img_b_path.unlink(missing_ok=True)
+                continue
 
         # Link pair
         pair_id = f"pair_{task_a.task_id}"

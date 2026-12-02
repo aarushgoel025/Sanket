@@ -1,42 +1,30 @@
 {
-  "scene_id": "scene_railway_station_j_fob_override_17957",
-  "venue_id": "railway_station",
-  "junction_id": "j_fob",
+  "scene_id": "scene_hospital_j_corridor_west_direct_17957",
+  "venue_id": "hospital",
+  "junction_id": "j_corridor_west",
   "heading": 45,
   "entries": [
     {
-      "dest_id": "d_lift",
+      "dest_id": "d_lab",
       "label": {
-        "en": "Lift",
-        "hi": "लिफ्ट",
-        "regional": null,
-        "regional_script": null
+        "en": "Pathology Lab",
+        "hi": "जांच प्रयोगशाला",
+        "regional": "ஆய்வகம்",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 135,
+      "arrow_angle": 0,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_ticket",
+      "dest_id": "d_radiology",
       "label": {
-        "en": "Ticket Counter",
-        "hi": "टिकट खिड़की",
-        "regional": null,
-        "regional_script": null
+        "en": "Radiology",
+        "hi": "रेडियोलॉजी",
+        "regional": "கதிரியக்கவியல்",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 45,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_p3",
-      "label": {
-        "en": "Platform 3",
-        "hi": "प्लेटफ़ॉर्म 3",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 315,
+      "arrow_angle": 0,
       "status": "open",
       "source": "permanent"
     },
@@ -45,12 +33,12 @@
       "label": {
         "en": "Lift",
         "hi": "लिफ्ट",
-        "regional": null,
-        "regional_script": null
+        "regional": "மின்தூக்கி",
+        "regional_script": "Tamil"
       },
       "arrow_angle": 45,
       "status": "open",
-      "source": "temporary_notice"
+      "source": "permanent"
     }
   ],
   "distractors": [
@@ -85,7 +73,6 @@
   "knobs": {
     "n_entries": 3,
     "scripts": [
-      "en",
       "hi",
       "regional"
     ],
@@ -98,10 +85,10 @@
     "jpeg_quality": 60,
     "template": "board_list"
   },
-  "closed_edges": [
-    [
-      "j_fob",
-      "j_concourse"
-    ]
-  ]
+  "closed_edges": [],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

@@ -1,49 +1,13 @@
 {
-  "scene_id": "scene_hospital_j_north_wing_closure_83402",
-  "venue_id": "hospital",
-  "junction_id": "j_north_wing",
-  "heading": 45,
+  "scene_id": "scene_metro_interchange_j_interchange_hub_multi_hop_49282",
+  "venue_id": "metro_interchange",
+  "junction_id": "j_interchange_hub",
+  "heading": 135,
   "entries": [
     {
-      "dest_id": "d_opd",
+      "dest_id": "d_blue_west",
       "label": {
-        "en": "OPD",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 180,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_emergency",
-      "label": {
-        "en": "Emergency",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 180,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_canteen",
-      "label": {
-        "en": "Canteen",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 90,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_radiology",
-      "label": {
-        "en": "Radiology",
+        "en": "Blue Line Westbound",
         "hi": null,
         "regional": null,
         "regional_script": null
@@ -53,45 +17,33 @@
       "source": "permanent"
     },
     {
-      "dest_id": "d_pharmacy",
+      "dest_id": "d_magenta_north",
       "label": {
-        "en": "Pharmacy",
+        "en": "Magenta Line Northbound",
         "hi": null,
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 135,
+      "arrow_angle": 180,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_exit",
+      "dest_id": "d_blue_east",
       "label": {
-        "en": "Main Exit",
+        "en": "Blue Line Eastbound",
         "hi": null,
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 135,
-      "status": "closed",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_lab",
-      "label": {
-        "en": "Pathology Lab",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 270,
+      "arrow_angle": 315,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_lift",
+      "dest_id": "d_elevator",
       "label": {
-        "en": "Lift",
+        "en": "Station Lift",
         "hi": null,
         "regional": null,
         "regional_script": null
@@ -101,64 +53,9 @@
       "source": "permanent"
     }
   ],
-  "distractors": [
-    {
-      "id": "distractor_1",
-      "kind": "number",
-      "content": "Emergency: 112",
-      "position": [
-        0.2,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_2",
-      "kind": "ad",
-      "content": "Express Luggage Cloakroom",
-      "position": [
-        0.8,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_3",
-      "kind": "icon",
-      "content": "wifi",
-      "position": [
-        0.44,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_4",
-      "kind": "icon",
-      "content": "drinking_water",
-      "position": [
-        0.92,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_5",
-      "kind": "number",
-      "content": "Terminal 2",
-      "position": [
-        0.56,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_6",
-      "kind": "text",
-      "content": "Beware of pickpockets",
-      "position": [
-        0.68,
-        0.04
-      ]
-    }
-  ],
+  "distractors": [],
   "knobs": {
-    "n_entries": 8,
+    "n_entries": 4,
     "scripts": [
       "en"
     ],
@@ -169,12 +66,74 @@
     "clutter": 6,
     "occlusion": 0.048,
     "jpeg_quality": 60,
-    "template": "board_list"
+    "template": "board_multihop"
   },
-  "closed_edges": [
-    [
-      "j_atrium",
-      "d_exit"
-    ]
-  ]
+  "closed_edges": [],
+  "board1_entries": [
+    {
+      "dest_id": "j_interchange_hub",
+      "label": {
+        "en": "Transfer Plaza (To Station Lift)",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 90,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "j_blue_concourse",
+      "label": {
+        "en": "Blue Line Platform Hall (To Magenta Line Northbound)",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 45,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "branch_entries": [
+    {
+      "dest_id": "d_magenta_north",
+      "label": {
+        "en": "Magenta Line Northbound",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_magenta_south",
+      "label": {
+        "en": "Magenta Line Southbound",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_gate1",
+      "label": {
+        "en": "Gate 1 City Exit",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 135,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "hop1_junction_name": "Magenta Line Level",
+  "active_board_name": "Transfer Plaza",
+  "branch_board_name": "Blue Line Platform Hall"
 }

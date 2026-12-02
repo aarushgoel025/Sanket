@@ -9,24 +9,32 @@ nodes:
     label:
       en: "Main Concourse"
       hi: "मुख्य कॉनकोर्स"
+      regional: "முதன்மை கூடம்"
+      regional_script: Tamil
 
   - id: j_fob
     kind: junction
     label:
       en: "Foot Over Bridge"
       hi: "उपरी पैदल पुल"
+      regional: "மேம்பால நடைபாதை"
+      regional_script: Tamil
 
   - id: j_platform_end
     kind: junction
     label:
       en: "Platform End Hall"
       hi: "प्लेटफ़ॉर्म छोर हॉल"
+      regional: "நடைமேடை முனை கூடம்"
+      regional_script: Tamil
 
   - id: j_exit_hall
     kind: junction
     label:
       en: "Exit Hall"
       hi: "निकास हॉल"
+      regional: "வெளியேறும் கூடம்"
+      regional_script: Tamil
 
   # Destinations (at least 10)
   - id: d_p1
@@ -35,6 +43,8 @@ nodes:
     label:
       en: "Platform 1"
       hi: "प्लेटफ़ॉर्म 1"
+      regional: "நடைமேடை 1"
+      regional_script: Tamil
 
   - id: d_p2
     kind: destination
@@ -42,6 +52,8 @@ nodes:
     label:
       en: "Platform 2"
       hi: "प्लेटफ़ॉर्म 2"
+      regional: "நடைமேடை 2"
+      regional_script: Tamil
 
   - id: d_p3
     kind: destination
@@ -49,6 +61,8 @@ nodes:
     label:
       en: "Platform 3"
       hi: "प्लेटफ़ॉर्म 3"
+      regional: "நடைமேடை 3"
+      regional_script: Tamil
 
   - id: d_p4
     kind: destination
@@ -56,6 +70,8 @@ nodes:
     label:
       en: "Platform 4"
       hi: "प्लेटफ़ॉर्म 4"
+      regional: "நடைமேடை 4"
+      regional_script: Tamil
 
   - id: d_p5
     kind: destination
@@ -63,6 +79,8 @@ nodes:
     label:
       en: "Platform 5"
       hi: "प्लेटफ़ॉर्म 5"
+      regional: "நடைமேடை 5"
+      regional_script: Tamil
 
   - id: d_p6
     kind: destination
@@ -70,6 +88,8 @@ nodes:
     label:
       en: "Platform 6"
       hi: "प्लेटफ़ॉर्म 6"
+      regional: "நடைமேடை 6"
+      regional_script: Tamil
 
   - id: d_exit
     kind: destination
@@ -77,6 +97,8 @@ nodes:
     label:
       en: "Main Exit"
       hi: "निकास"
+      regional: "முதன்மை வெளியேற்றம்"
+      regional_script: Tamil
 
   - id: d_ticket
     kind: destination
@@ -84,6 +106,8 @@ nodes:
     label:
       en: "Ticket Counter"
       hi: "टिकट खिड़की"
+      regional: "பயணச்சீட்டு முகப்பு"
+      regional_script: Tamil
 
   - id: d_toilets
     kind: destination
@@ -91,6 +115,8 @@ nodes:
     label:
       en: "Toilets"
       hi: "शौचालय"
+      regional: "கழிப்பறைகள்"
+      regional_script: Tamil
 
   - id: d_lift
     kind: destination
@@ -98,6 +124,8 @@ nodes:
     label:
       en: "Lift"
       hi: "लिफ्ट"
+      regional: "மின்தூக்கி"
+      regional_script: Tamil
 
   - id: d_waiting
     kind: destination
@@ -105,6 +133,8 @@ nodes:
     label:
       en: "Waiting Hall"
       hi: "प्रतीक्षालय"
+      regional: "காத்திருப்பு அறை"
+      regional_script: Tamil
 
 edges:
   # Inter-junction circulation loop (enables OVERRIDE tasks)

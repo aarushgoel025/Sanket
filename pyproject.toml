@@ -6,8 +6,8 @@ build-backend = "setuptools.build_meta"
 name = "sanket"
 version = "0.1.0"
 description = "Verified visual benchmark factory for wayfinding signs"
-readme = "README.md"
-requires-python = ">=3.11"
+readme = "readme.md"
+requires-python = ">=3.12"
 dependencies = [
     "pydantic",
     "pyyaml",
@@ -22,6 +22,8 @@ dependencies = [
     "matplotlib",
     "seaborn",
     "streamlit",
+    "fastapi",
+    "uvicorn",
     "pytest",
     "ruff",
     "tenacity",
@@ -37,7 +39,7 @@ sanket = "sanket.cli:app"
 
 [tool.ruff]
 line-length = 100
-target-version = "py311"
+target-version = "py312"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

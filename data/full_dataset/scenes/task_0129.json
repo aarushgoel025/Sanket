@@ -1,13 +1,13 @@
 {
-  "scene_id": "scene_hospital_j_corridor_west_override_65394",
-  "venue_id": "hospital",
-  "junction_id": "j_corridor_west",
+  "scene_id": "scene_metro_interchange_j_interchange_hub_override_65394",
+  "venue_id": "metro_interchange",
+  "junction_id": "j_interchange_hub",
   "heading": 225,
   "entries": [
     {
-      "dest_id": "d_radiology",
+      "dest_id": "d_restroom",
       "label": {
-        "en": "Radiology",
+        "en": "Restrooms",
         "hi": null,
         "regional": null,
         "regional_script": null
@@ -17,9 +17,21 @@
       "source": "permanent"
     },
     {
-      "dest_id": "d_reception",
+      "dest_id": "d_tvm",
       "label": {
-        "en": "Reception",
+        "en": "Ticket Vending",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 315,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_gate2",
+      "label": {
+        "en": "Gate 2 Bus Bay",
         "hi": null,
         "regional": null,
         "regional_script": null
@@ -29,26 +41,14 @@
       "source": "permanent"
     },
     {
-      "dest_id": "d_lift",
+      "dest_id": "d_tvm",
       "label": {
-        "en": "Lift",
+        "en": "Ticket Vending",
         "hi": null,
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 180,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_reception",
-      "label": {
-        "en": "Reception",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 180,
+      "arrow_angle": 225,
       "status": "open",
       "source": "temporary_notice"
     }
@@ -89,8 +89,13 @@
   },
   "closed_edges": [
     [
-      "j_corridor_west",
-      "j_atrium"
+      "j_interchange_hub",
+      "j_gate_hall"
     ]
-  ]
+  ],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

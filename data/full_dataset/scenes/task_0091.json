@@ -1,30 +1,18 @@
 {
-  "scene_id": "scene_hospital_j_corridor_west_binding_60075",
+  "scene_id": "scene_hospital_j_atrium_direct_10399",
   "venue_id": "hospital",
-  "junction_id": "j_corridor_west",
-  "heading": 0,
+  "junction_id": "j_atrium",
+  "heading": 180,
   "entries": [
     {
-      "dest_id": "d_lift",
+      "dest_id": "d_pharmacy",
       "label": {
-        "en": "Lift",
-        "hi": "लिफ्ट",
+        "en": "Pharmacy",
+        "hi": "दवाखाना",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 90,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_lab",
-      "label": {
-        "en": "Pathology Lab",
-        "hi": "जांच प्रयोगशाला",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 45,
+      "arrow_angle": 315,
       "status": "open",
       "source": "permanent"
     },
@@ -36,19 +24,19 @@
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 90,
+      "arrow_angle": 270,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_radiology",
+      "dest_id": "d_opd",
       "label": {
-        "en": "Radiology",
-        "hi": "रेडियोलॉजी",
+        "en": "OPD",
+        "hi": "बाह्य रोगी विभाग",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 45,
+      "arrow_angle": 90,
       "status": "open",
       "source": "permanent"
     }
@@ -57,7 +45,7 @@
     {
       "id": "distractor_1",
       "kind": "number",
-      "content": "Bay 07",
+      "content": "Pillar 14",
       "position": [
         0.68,
         0.04
@@ -66,54 +54,68 @@
     {
       "id": "distractor_2",
       "kind": "number",
-      "content": "Sign ID: #402",
+      "content": "Bay 07",
+      "position": [
+        0.56,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_3",
+      "kind": "icon",
+      "content": "escalator",
       "position": [
         0.92,
         0.04
       ]
     },
     {
-      "id": "distractor_3",
+      "id": "distractor_4",
       "kind": "text",
       "content": "Do not lean against glass",
+      "position": [
+        0.44,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_5",
+      "kind": "icon",
+      "content": "first_aid",
       "position": [
         0.2,
         0.04
       ]
     },
     {
-      "id": "distractor_4",
-      "kind": "text",
-      "content": "Beware of pickpockets",
+      "id": "distractor_6",
+      "kind": "ad",
+      "content": "Sanket Water - 100% Pure & Safe",
       "position": [
-        0.8,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_5",
-      "kind": "number",
-      "content": "Helpline: 139",
-      "position": [
-        0.44,
+        0.32,
         0.04
       ]
     }
   ],
   "knobs": {
-    "n_entries": 4,
+    "n_entries": 3,
     "scripts": [
       "en",
       "hi"
     ],
-    "perspective_deg": 6.86,
-    "blur": 2.46,
-    "noise": 0.0369,
-    "lighting": 0.03,
-    "clutter": 5,
+    "perspective_deg": 21.38,
+    "blur": 0.69,
+    "noise": 0.0591,
+    "lighting": 0.25,
+    "clutter": 6,
     "occlusion": 0.064,
-    "jpeg_quality": 68,
-    "template": "board_grid"
+    "jpeg_quality": 62,
+    "template": "board_list"
   },
-  "closed_edges": []
+  "closed_edges": [],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

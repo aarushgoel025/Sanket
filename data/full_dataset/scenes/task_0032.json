@@ -1,78 +1,78 @@
 {
-  "scene_id": "scene_hospital_j_north_wing_closure_47834",
-  "venue_id": "hospital",
-  "junction_id": "j_north_wing",
-  "heading": 90,
+  "scene_id": "scene_airport_terminal_j_pier_north_egocentric_47834",
+  "venue_id": "airport_terminal",
+  "junction_id": "j_pier_north",
+  "heading": 45,
   "entries": [
     {
-      "dest_id": "d_lab",
+      "dest_id": "d_gates_b6",
       "label": {
-        "en": "Pathology Lab",
-        "hi": "जांच प्रयोगशाला",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 225,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_opd",
-      "label": {
-        "en": "OPD",
-        "hi": "बाह्य रोगी विभाग",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 135,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_radiology",
-      "label": {
-        "en": "Radiology",
-        "hi": "रेडियोलॉजी",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 270,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_canteen",
-      "label": {
-        "en": "Canteen",
-        "hi": "कैंटीन",
-        "regional": null,
-        "regional_script": null
+        "en": "Gates B6-B10",
+        "hi": "गेट B6-B10",
+        "regional": "வாயில்கள் B6-B10",
+        "regional_script": "Tamil"
       },
       "arrow_angle": 45,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_emergency",
+      "dest_id": "d_immigration",
       "label": {
-        "en": "Emergency",
-        "hi": "आपातकालीन",
-        "regional": null,
-        "regional_script": null
+        "en": "Immigration",
+        "hi": "आव्रजन कक्ष",
+        "regional": "குடியேற்றப் பிரிவு",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 135,
-      "status": "closed",
+      "arrow_angle": 90,
+      "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_reception",
+      "dest_id": "d_baggage",
       "label": {
-        "en": "Reception",
-        "hi": "स्वागत कक्ष",
-        "regional": null,
-        "regional_script": null
+        "en": "Baggage Claim",
+        "hi": "सामान प्राप्ति",
+        "regional": "பொருட்கள் பெறுமிடம்",
+        "regional_script": "Tamil"
       },
       "arrow_angle": 90,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_express",
+      "label": {
+        "en": "Airport Express",
+        "hi": "एयरपोर्ट एक्सप्रेस",
+        "regional": "விமான நிலைய எக்ஸ்பிரஸ்",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 90,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_gates_a6",
+      "label": {
+        "en": "Gates A6-A10",
+        "hi": "गेट A6-A10",
+        "regional": "வாயில்கள் A6-A10",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 315,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_gates_a1",
+      "label": {
+        "en": "Gates A1-A5",
+        "hi": "गेट A1-A5",
+        "regional": "வாயில்கள் A1-A5",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 225,
       "status": "open",
       "source": "permanent"
     }
@@ -136,23 +136,22 @@
   "knobs": {
     "n_entries": 6,
     "scripts": [
-      "en",
       "hi",
       "regional"
     ],
-    "perspective_deg": 21.85,
-    "blur": 0.55,
-    "noise": 0.0318,
-    "lighting": 0.1,
+    "perspective_deg": 5.51,
+    "blur": 1.32,
+    "noise": 0.0147,
+    "lighting": 0.25,
     "clutter": 6,
     "occlusion": 0.035,
-    "jpeg_quality": 82,
+    "jpeg_quality": 91,
     "template": "board_list"
   },
-  "closed_edges": [
-    [
-      "j_corridor_west",
-      "d_emergency"
-    ]
-  ]
+  "closed_edges": [],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

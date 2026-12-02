@@ -1,38 +1,14 @@
 {
-  "scene_id": "scene_hospital_j_atrium_override_73284",
-  "venue_id": "hospital",
-  "junction_id": "j_atrium",
+  "scene_id": "scene_railway_station_j_concourse_direct_73284",
+  "venue_id": "railway_station",
+  "junction_id": "j_concourse",
   "heading": 0,
   "entries": [
     {
-      "dest_id": "d_lift",
+      "dest_id": "d_p4",
       "label": {
-        "en": "Lift",
-        "hi": "लिफ्ट",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 90,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_reception",
-      "label": {
-        "en": "Reception",
-        "hi": "स्वागत कक्ष",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 180,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_lab",
-      "label": {
-        "en": "Pathology Lab",
-        "hi": "जांच प्रयोगशाला",
+        "en": "Platform 4",
+        "hi": "प्लेटफ़ॉर्म 4",
         "regional": null,
         "regional_script": null
       },
@@ -41,16 +17,28 @@
       "source": "permanent"
     },
     {
-      "dest_id": "d_lab",
+      "dest_id": "d_p3",
       "label": {
-        "en": "Pathology Lab",
-        "hi": "जांच प्रयोगशाला",
+        "en": "Platform 3",
+        "hi": "प्लेटफ़ॉर्म 3",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 270,
+      "arrow_angle": 0,
       "status": "open",
-      "source": "temporary_notice"
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_p2",
+      "label": {
+        "en": "Platform 2",
+        "hi": "प्लेटफ़ॉर्म 2",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 0,
+      "status": "open",
+      "source": "permanent"
     }
   ],
   "distractors": [
@@ -112,9 +100,7 @@
   "knobs": {
     "n_entries": 3,
     "scripts": [
-      "en",
-      "hi",
-      "regional"
+      "hi"
     ],
     "perspective_deg": 15.26,
     "blur": 1.8,
@@ -125,10 +111,10 @@
     "jpeg_quality": 75,
     "template": "board_list"
   },
-  "closed_edges": [
-    [
-      "j_atrium",
-      "j_north_wing"
-    ]
-  ]
+  "closed_edges": [],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

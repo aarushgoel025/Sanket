@@ -1,54 +1,18 @@
 {
-  "scene_id": "scene_railway_station_j_fob_binding_60169",
+  "scene_id": "scene_railway_station_j_fob_direct_42104",
   "venue_id": "railway_station",
   "junction_id": "j_fob",
-  "heading": 315,
+  "heading": 180,
   "entries": [
     {
       "dest_id": "d_p3",
       "label": {
         "en": "Platform 3",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 45,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_p6",
-      "label": {
-        "en": "Platform 6",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
+        "hi": "प्लेटफ़ॉर्म 3",
+        "regional": "நடைமேடை 3",
+        "regional_script": "Tamil"
       },
       "arrow_angle": 180,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_p4",
-      "label": {
-        "en": "Platform 4",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 90,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_p5",
-      "label": {
-        "en": "Platform 5",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 135,
       "status": "open",
       "source": "permanent"
     },
@@ -56,23 +20,35 @@
       "dest_id": "d_p1",
       "label": {
         "en": "Platform 1",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
+        "hi": "प्लेटफ़ॉर्म 1",
+        "regional": "நடைமேடை 1",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 315,
+      "arrow_angle": 90,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_p2",
+      "dest_id": "d_toilets",
       "label": {
-        "en": "Platform 2",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
+        "en": "Toilets",
+        "hi": "शौचालय",
+        "regional": "கழிப்பறைகள்",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 0,
+      "arrow_angle": 90,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_p6",
+      "label": {
+        "en": "Platform 6",
+        "hi": "प्लेटफ़ॉर्म 6",
+        "regional": "நடைமேடை 6",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 270,
       "status": "open",
       "source": "permanent"
     }
@@ -80,63 +56,43 @@
   "distractors": [
     {
       "id": "distractor_1",
-      "kind": "ad",
-      "content": "Sanket Water - 100% Pure & Safe",
+      "kind": "icon",
+      "content": "escalator",
       "position": [
-        0.94,
-        0.92
+        0.68,
+        0.04
       ]
     },
     {
       "id": "distractor_2",
       "kind": "ad",
-      "content": "Chai & Snacks - Platform 1",
+      "content": "Metro Cafe - Fresh Coffee & Tea",
       "position": [
-        0.35,
-        0.92
-      ]
-    },
-    {
-      "id": "distractor_3",
-      "kind": "text",
-      "content": "Authorized personnel only",
-      "position": [
-        0.6,
-        0.92
-      ]
-    },
-    {
-      "id": "distractor_4",
-      "kind": "text",
-      "content": "Do not lean against glass",
-      "position": [
-        0.72,
-        0.92
-      ]
-    },
-    {
-      "id": "distractor_5",
-      "kind": "text",
-      "content": "Mind the gap",
-      "position": [
-        0.22,
-        0.92
+        0.2,
+        0.04
       ]
     }
   ],
   "knobs": {
-    "n_entries": 6,
+    "n_entries": 4,
     "scripts": [
-      "en"
+      "en",
+      "hi",
+      "regional"
     ],
-    "perspective_deg": 9.67,
-    "blur": 1.48,
-    "noise": 0.0108,
-    "lighting": 0.0,
-    "clutter": 5,
+    "perspective_deg": 20.77,
+    "blur": 0.97,
+    "noise": 0.0354,
+    "lighting": 0.07,
+    "clutter": 2,
     "occlusion": 0.112,
-    "jpeg_quality": 86,
-    "template": "board_gantry"
+    "jpeg_quality": 60,
+    "template": "board_list"
   },
-  "closed_edges": []
+  "closed_edges": [],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

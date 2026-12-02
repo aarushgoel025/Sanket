@@ -66,11 +66,14 @@ def sample_knobs(
     elif qtype == "EGOCENTRIC":
         n_entries = int(rng.integers(2, 9))
         template = str(rng.choice(["board_gantry", "board_list"]))
+    elif qtype == "MULTI_HOP":
+        n_entries = int(rng.integers(3, 5))
+        template = "board_multihop"
     else:
         n_entries = int(rng.integers(2, 9))
         template = "board_list"
 
-    script_choices = [["en"], ["en", "hi"], ["en", "hi", "regional"]]
+    script_choices = [["en"], ["en", "hi"], ["en", "hi", "regional"], ["hi"], ["hi", "regional"]]
     script_idx = int(rng.integers(0, len(script_choices)))
     scripts = list(script_choices[script_idx])
 
@@ -548,6 +551,177 @@ def build_scene(
                 distractors=distractors,
                 knobs=active_knobs,
                 closed_edges=[],
+            )
+            return SceneBuild(scene=scene, target_dest_id=target_node.id, qtype=qtype)
+
+        elif qtype == "MULTI_HOP":
+            # Construct a genuine 2-hop graph navigation scene:
+            # Start junction A connects via edge (A -> B, bearing b_ab) to hub B, where target D
+            # sits cleanly reachable via A -> B -> ... -> D, plus a decoy branch hub B2.
+            junction_by_id = {n.id: n for n in junction_nodes}
+            neighbor_junctions: list[tuple[Node, int]] = []
+            for edge in venue.edges:
+                if edge.status != "open":
+                    continue
+                if edge.a == junction.id and edge.b in junction_by_id:
+                    neighbor_junctions.append((junction_by_id[edge.b], edge.bearing_ab))
+                elif edge.b == junction.id and edge.a in junction_by_id:
+                    neighbor_junctions.append(
+                        (junction_by_id[edge.a], (edge.bearing_ab + 180) % 360)
+                    )
+
+            if len(neighbor_junctions) < 2:
+                continue
+
+            j_perm = rng.permutation(len(neighbor_junctions))
+            shuffled_neighbors = [neighbor_junctions[i] for i in j_perm]
+
+            # Find a neighbor hub B with reachable 2+ hop targets from junction A
+            selected_hop = None
+            for idx_n, (cand_b, cand_b_ab) in enumerate(shuffled_neighbors):
+                cand_targets: list[tuple[Node, int]] = []
+                for d in destination_nodes:
+                    res_a = first_hop_bearings(g_full, junction.id, d.id, open_only=True)
+                    res_b = first_hop_bearings(g_full, cand_b.id, d.id, open_only=True)
+                    if res_a is None or res_b is None:
+                        continue
+                    bearings_a, paths_a = res_a
+                    bearings_b, _ = res_b
+                    if (
+                        len(bearings_a) == 1
+                        and len(bearings_b) == 1
+                        and len(paths_a[0]) >= 3
+                        and paths_a[0][1] == cand_b.id
+                    ):
+                        cand_targets.append((d, next(iter(bearings_b))))
+                if cand_targets:
+                    decoy_pair = shuffled_neighbors[(idx_n + 1) % len(shuffled_neighbors)]
+                    selected_hop = (cand_b, cand_b_ab, decoy_pair[0], decoy_pair[1], cand_targets)
+                    break
+
+            if selected_hop is None:
+                continue
+
+            hub_b, b_ab, decoy_b2, b_ab2, hub_targets = selected_hop
+
+            # Pick destinations for hub B (with D included) and disjoint ones for decoy B2
+            reachable_at_b: list[tuple[Node, int]] = []
+            for d in destination_nodes:
+                res_b = first_hop_bearings(g_full, hub_b.id, d.id, open_only=True)
+                if res_b is not None and len(res_b[0]) == 1:
+                    reachable_at_b.append((d, next(iter(res_b[0]))))
+
+            if len(reachable_at_b) < 2:
+                continue
+
+            target_node, target_bearing_b = hub_targets[int(rng.integers(0, len(hub_targets)))]
+            others_at_b = [item for item in reachable_at_b if item[0].id != target_node.id]
+            k_b = min(len(others_at_b), max(1, min(3, active_knobs.n_entries - 1)))
+            chosen_b_indices = rng.choice(len(others_at_b), size=k_b, replace=False)
+            chosen_b = [(target_node, target_bearing_b)] + [
+                others_at_b[idx] for idx in chosen_b_indices
+            ]
+            perm_b = rng.permutation(len(chosen_b))
+
+            # Viewer arrives at hub B facing the incoming corridor bearing b_ab
+            arrival_heading = cast_bearing(b_ab)
+            entries = [
+                BoardEntry(
+                    dest_id=chosen_b[idx][0].id,
+                    label=_filter_label(chosen_b[idx][0].label, active_knobs.scripts),
+                    arrow_angle=cast_bearing(relative_bearing(chosen_b[idx][1], arrival_heading)),
+                    status="open",
+                    source="permanent",
+                )
+                for idx in perm_b
+            ]
+
+            # Branch decoy entries for B2 (excluding target_node so Board 2A != Board 2B)
+            reachable_at_b2: list[tuple[Node, int]] = []
+            for d in destination_nodes:
+                if d.id == target_node.id:
+                    continue
+                res_b2 = first_hop_bearings(g_full, decoy_b2.id, d.id, open_only=True)
+                if res_b2 is not None and len(res_b2[0]) == 1:
+                    reachable_at_b2.append((d, next(iter(res_b2[0]))))
+
+            if len(reachable_at_b2) < 2:
+                continue
+            k_b2 = min(len(reachable_at_b2), 3)
+            chosen_b2_idx = rng.choice(len(reachable_at_b2), size=k_b2, replace=False)
+            decoy_heading = cast_bearing(b_ab2)
+            branch_entries = [
+                BoardEntry(
+                    dest_id=reachable_at_b2[idx][0].id,
+                    label=_filter_label(reachable_at_b2[idx][0].label, active_knobs.scripts),
+                    arrow_angle=cast_bearing(
+                        relative_bearing(reachable_at_b2[idx][1], decoy_heading)
+                    ),
+                    status="open",
+                    source="permanent",
+                )
+                for idx in chosen_b2_idx
+            ]
+
+            # Board 1 directory at junction A pointing to intermediate hubs B and B2
+            dir1_label_b = Label(
+                en=f"{hub_b.label.en} (To {target_node.label.en})",
+                hi=f"{hub_b.label.hi} ({target_node.label.hi} हेतु)" if hub_b.label.hi else None,
+                regional=f"{hub_b.label.regional} ({target_node.label.regional})"
+                if hub_b.label.regional and target_node.label.regional
+                else hub_b.label.regional,
+                regional_script=hub_b.label.regional_script,
+            )
+            sample_b2_dest = reachable_at_b2[chosen_b2_idx[0]][0]
+            dir1_label_b2 = Label(
+                en=f"{decoy_b2.label.en} (To {sample_b2_dest.label.en})",
+                hi=f"{decoy_b2.label.hi} ({sample_b2_dest.label.hi} हेतु)"
+                if decoy_b2.label.hi
+                else None,
+                regional=f"{decoy_b2.label.regional} ({sample_b2_dest.label.regional})"
+                if decoy_b2.label.regional and sample_b2_dest.label.regional
+                else decoy_b2.label.regional,
+                regional_script=decoy_b2.label.regional_script,
+            )
+            board1_entries = [
+                BoardEntry(
+                    dest_id=hub_b.id,
+                    label=_filter_label(dir1_label_b, active_knobs.scripts),
+                    arrow_angle=cast_bearing(relative_bearing(b_ab, heading)),
+                    status="open",
+                    source="permanent",
+                ),
+                BoardEntry(
+                    dest_id=decoy_b2.id,
+                    label=_filter_label(dir1_label_b2, active_knobs.scripts),
+                    arrow_angle=cast_bearing(relative_bearing(b_ab2, heading)),
+                    status="open",
+                    source="permanent",
+                ),
+            ]
+            if int(rng.integers(0, 2)) == 1:
+                board1_entries.reverse()
+
+            multihop_knobs = active_knobs.model_copy(update={"template": "board_multihop"})
+            scene_id = (
+                f"scene_{venue.id}_{hub_b.id}_{qtype.lower()}_{int(rng.integers(10000, 99999))}"
+            )
+            distractors = generate_distractors(0, "board_multihop", rng)
+
+            scene = Scene(
+                scene_id=scene_id,
+                venue_id=venue.id,
+                junction_id=hub_b.id,
+                heading=arrival_heading,
+                entries=entries,
+                distractors=distractors,
+                knobs=multihop_knobs,
+                closed_edges=[],
+                board1_entries=board1_entries,
+                branch_entries=branch_entries,
+                hop1_junction_name=junction.label.en,
+                active_board_name=hub_b.label.en,
+                branch_board_name=decoy_b2.label.en,
             )
             return SceneBuild(scene=scene, target_dest_id=target_node.id, qtype=qtype)
 

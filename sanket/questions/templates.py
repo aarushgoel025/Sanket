@@ -18,7 +18,9 @@ from sanket.schema import (
     Venue,
 )
 
-QuestionType = Literal["DIRECT", "BINDING", "CLOSURE", "OVERRIDE", "EGOCENTRIC", "ABSENT"]
+QuestionType = Literal[
+    "DIRECT", "BINDING", "CLOSURE", "OVERRIDE", "EGOCENTRIC", "ABSENT", "MULTI_HOP"
+]
 
 BASE_SKILL_TAGS: dict[str, list[str]] = {
     "DIRECT": ["arrow_reading"],
@@ -27,6 +29,7 @@ BASE_SKILL_TAGS: dict[str, list[str]] = {
     "OVERRIDE": ["arrow_reading", "override_reasoning"],
     "EGOCENTRIC": ["arrow_reading", "egocentric_rotation"],
     "ABSENT": ["absence_detection"],
+    "MULTI_HOP": ["arrow_reading", "multi_hop_navigation"],
 }
 
 EGOCENTRIC_TURNS: list[tuple[int, str]] = [
@@ -42,7 +45,15 @@ def _infer_qtype(sb: SceneBuild) -> QuestionType:
         return sb.qtype.upper()  # type: ignore[return-value]
 
     sid = sb.scene.scene_id.upper()
-    for candidate in ("DIRECT", "BINDING", "CLOSURE", "OVERRIDE", "EGOCENTRIC", "ABSENT"):
+    for candidate in (
+        "MULTI_HOP",
+        "DIRECT",
+        "BINDING",
+        "CLOSURE",
+        "OVERRIDE",
+        "EGOCENTRIC",
+        "ABSENT",
+    ):
         if f"_{candidate}_" in sid or sid.endswith(f"_{candidate}"):
             return candidate  # type: ignore[return-value]
 
@@ -99,6 +110,11 @@ def format_question(
             f"Does this board show a way to {dest_name}? "
             f"If it does, give the direction; if the board does not mention it, answer NOT_INDICATED."
         )
+    elif q == "MULTI_HOP":
+        return (
+            f"Use Board 1 to find which concourse zone serves {dest_name}, then read that zone's "
+            f"signboard along your arrival heading. Which way should you go from that zone to reach {dest_name}?"
+        )
     else:
         raise ValueError(f"Unknown question type: {qtype}")
 
@@ -142,7 +158,23 @@ def make_task(
         turn_idx = int(rng.integers(0, len(EGOCENTRIC_TURNS)))
         turn_cw, turn_phrase = EGOCENTRIC_TURNS[turn_idx]
 
-    question = format_question(qtype, dest_name, turn_phrase)
+    # Break prompt-template leakage by also using CLOSURE/ABSENT templates on open, listed
+    # targets and neutral direct templates on some CLOSURE/ABSENT targets.
+    if qtype in ("DIRECT", "BINDING"):
+        template_roll = float(rng.random())
+        if template_roll < 0.25:
+            question = format_question("CLOSURE", dest_name)
+        elif template_roll < 0.50:
+            question = format_question("ABSENT", dest_name)
+        else:
+            question = format_question(qtype, dest_name, turn_phrase)
+    elif qtype in ("CLOSURE", "ABSENT"):
+        if float(rng.random()) < 0.40:
+            question = format_question("DIRECT", dest_name)
+        else:
+            question = format_question(qtype, dest_name, turn_phrase)
+    else:
+        question = format_question(qtype, dest_name, turn_phrase)
 
     # Derive reference gold answer solely from the venue graph solver
     is_listed = qtype != "ABSENT"

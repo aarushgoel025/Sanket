@@ -1,14 +1,14 @@
 {
-  "scene_id": "scene_railway_station_j_fob_direct_61892",
-  "venue_id": "railway_station",
-  "junction_id": "j_fob",
-  "heading": 180,
+  "scene_id": "scene_hospital_j_corridor_west_binding_43653",
+  "venue_id": "hospital",
+  "junction_id": "j_corridor_west",
+  "heading": 90,
   "entries": [
     {
-      "dest_id": "d_ticket",
+      "dest_id": "d_pharmacy",
       "label": {
-        "en": "Ticket Counter",
-        "hi": "टिकट खिड़की",
+        "en": "Pharmacy",
+        "hi": "दवाखाना",
         "regional": null,
         "regional_script": null
       },
@@ -17,34 +17,22 @@
       "source": "permanent"
     },
     {
-      "dest_id": "d_p2",
+      "dest_id": "d_radiology",
       "label": {
-        "en": "Platform 2",
-        "hi": "प्लेटफ़ॉर्म 2",
+        "en": "Radiology",
+        "hi": "रेडियोलॉजी",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 135,
+      "arrow_angle": 315,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_p1",
+      "dest_id": "d_reception",
       "label": {
-        "en": "Platform 1",
-        "hi": "प्लेटफ़ॉर्म 1",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 90,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_waiting",
-      "label": {
-        "en": "Waiting Hall",
-        "hi": "प्रतीक्षालय",
+        "en": "Reception",
+        "hi": "स्वागत कक्ष",
         "regional": null,
         "regional_script": null
       },
@@ -53,14 +41,38 @@
       "source": "permanent"
     },
     {
-      "dest_id": "d_p4",
+      "dest_id": "d_opd",
       "label": {
-        "en": "Platform 4",
-        "hi": "प्लेटफ़ॉर्म 4",
+        "en": "OPD",
+        "hi": "बाह्य रोगी विभाग",
         "regional": null,
         "regional_script": null
       },
       "arrow_angle": 225,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_lab",
+      "label": {
+        "en": "Pathology Lab",
+        "hi": "जांच प्रयोगशाला",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 315,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_emergency",
+      "label": {
+        "en": "Emergency",
+        "hi": "आपातकालीन",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 180,
       "status": "open",
       "source": "permanent"
     }
@@ -68,55 +80,78 @@
   "distractors": [
     {
       "id": "distractor_1",
-      "kind": "icon",
-      "content": "dustbin",
+      "kind": "ad",
+      "content": "Express Luggage Cloakroom",
       "position": [
-        0.44,
-        0.04
+        0.94,
+        0.92
       ]
     },
     {
       "id": "distractor_2",
-      "kind": "icon",
-      "content": "no_smoking",
+      "kind": "number",
+      "content": "Pillar 14",
       "position": [
-        0.92,
-        0.04
+        0.72,
+        0.92
       ]
     },
     {
       "id": "distractor_3",
-      "kind": "ad",
-      "content": "Fast Track Courier Service",
+      "kind": "number",
+      "content": "Terminal 2",
       "position": [
-        0.32,
-        0.04
+        0.84,
+        0.92
       ]
     },
     {
       "id": "distractor_4",
       "kind": "ad",
-      "content": "Sanket Water - 100% Pure & Safe",
+      "content": "Express Luggage Cloakroom",
       "position": [
-        0.68,
-        0.04
+        0.22,
+        0.92
+      ]
+    },
+    {
+      "id": "distractor_5",
+      "kind": "text",
+      "content": "Mind the gap",
+      "position": [
+        0.48,
+        0.92
+      ]
+    },
+    {
+      "id": "distractor_6",
+      "kind": "icon",
+      "content": "cctv_in_operation",
+      "position": [
+        0.6,
+        0.92
       ]
     }
   ],
   "knobs": {
-    "n_entries": 5,
+    "n_entries": 6,
     "scripts": [
       "en",
       "hi"
     ],
-    "perspective_deg": 21.7,
-    "blur": 1.31,
-    "noise": 0.0397,
-    "lighting": 0.05,
-    "clutter": 4,
+    "perspective_deg": 13.11,
+    "blur": 1.65,
+    "noise": 0.0082,
+    "lighting": 0.12,
+    "clutter": 6,
     "occlusion": 0.027,
-    "jpeg_quality": 70,
-    "template": "board_list"
+    "jpeg_quality": 84,
+    "template": "board_gantry"
   },
-  "closed_edges": []
+  "closed_edges": [],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

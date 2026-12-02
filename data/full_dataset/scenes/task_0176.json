@@ -1,19 +1,43 @@
 {
-  "scene_id": "scene_hospital_j_corridor_west_closure_49216",
+  "scene_id": "scene_hospital_j_north_wing_binding_62844",
   "venue_id": "hospital",
-  "junction_id": "j_corridor_west",
-  "heading": 315,
+  "junction_id": "j_north_wing",
+  "heading": 90,
   "entries": [
     {
-      "dest_id": "d_exit",
+      "dest_id": "d_lift",
       "label": {
-        "en": "Main Exit",
-        "hi": "निकास",
-        "regional": null,
-        "regional_script": null
+        "en": "Lift",
+        "hi": "लिफ्ट",
+        "regional": "மின்தூக்கி",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 135,
-      "status": "closed",
+      "arrow_angle": 45,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_lab",
+      "label": {
+        "en": "Pathology Lab",
+        "hi": "जांच प्रयोगशाला",
+        "regional": "ஆய்வகம்",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 225,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_canteen",
+      "label": {
+        "en": "Canteen",
+        "hi": "कैंटीन",
+        "regional": "உணவகம்",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 45,
+      "status": "open",
       "source": "permanent"
     },
     {
@@ -21,10 +45,10 @@
       "label": {
         "en": "Radiology",
         "hi": "रेडियोलॉजी",
-        "regional": null,
-        "regional_script": null
+        "regional": "கதிரியக்கவியல்",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 90,
+      "arrow_angle": 270,
       "status": "open",
       "source": "permanent"
     }
@@ -32,60 +56,61 @@
   "distractors": [
     {
       "id": "distractor_1",
-      "kind": "text",
-      "content": "Beware of pickpockets",
+      "kind": "icon",
+      "content": "first_aid",
       "position": [
-        0.2,
-        0.04
+        0.48,
+        0.92
       ]
     },
     {
       "id": "distractor_2",
       "kind": "number",
-      "content": "Bay 07",
+      "content": "Pillar 14",
       "position": [
-        0.32,
-        0.04
+        0.35,
+        0.92
       ]
     },
     {
       "id": "distractor_3",
       "kind": "ad",
-      "content": "Fast Track Courier Service",
+      "content": "Chai & Snacks - Platform 1",
       "position": [
-        0.44,
-        0.04
+        0.72,
+        0.92
       ]
     },
     {
       "id": "distractor_4",
-      "kind": "number",
-      "content": "Bay 07",
+      "kind": "ad",
+      "content": "City Transit Card - Tap & Go",
       "position": [
-        0.56,
-        0.04
+        0.84,
+        0.92
       ]
     }
   ],
   "knobs": {
-    "n_entries": 2,
+    "n_entries": 4,
     "scripts": [
       "en",
-      "hi"
+      "hi",
+      "regional"
     ],
-    "perspective_deg": 15.92,
-    "blur": 0.39,
-    "noise": 0.0504,
-    "lighting": 0.34,
+    "perspective_deg": 3.94,
+    "blur": 2.1,
+    "noise": 0.0503,
+    "lighting": 0.13,
     "clutter": 4,
     "occlusion": 0.11,
-    "jpeg_quality": 72,
-    "template": "board_list"
+    "jpeg_quality": 79,
+    "template": "board_gantry"
   },
-  "closed_edges": [
-    [
-      "j_atrium",
-      "d_exit"
-    ]
-  ]
+  "closed_edges": [],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

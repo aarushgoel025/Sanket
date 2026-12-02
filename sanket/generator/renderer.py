@@ -20,15 +20,18 @@ TEMPLATE_MAP = {
     "board_list": "board_list.html.j2",
     "board_grid": "board_grid.html.j2",
     "board_gantry": "board_gantry.html.j2",
+    "board_multihop": "board_multihop.html.j2",
     "list": "board_list.html.j2",
     "grid": "board_grid.html.j2",
     "gantry": "board_gantry.html.j2",
+    "multihop": "board_multihop.html.j2",
 }
 
 VENUE_COLORS = {
     "railway": "#12355B",
     "hospital": "#0F5132",
-    "metro": "#2E3338",
+    "metro": "#1F2937",
+    "airport": "#1E293B",
 }
 
 
@@ -64,6 +67,7 @@ def _render_page(page: Any, tmp_html_path: Path) -> tuple[list[dict[str, Any]], 
             await document.fonts.load('bold 16px "Noto Sans"');
             await document.fonts.load('16px "Noto Sans Devanagari"');
             await document.fonts.load('bold 16px "Noto Sans Devanagari"');
+            await Promise.all(Array.from(document.fonts).map((f) => f.load()));
             await document.fonts.ready;
             for (const f of document.fonts) {
                 if (f.status !== 'loaded') {
@@ -184,16 +188,24 @@ def render_scene(
     template = env.get_template(template_file)
 
     # Font URLs (file:// URI)
+    tamil_reg = fonts_dir / "NotoSansTamil-Regular.ttf"
+    tamil_bold = fonts_dir / "NotoSansTamil-Bold.ttf"
     font_files = {
         "font_noto_sans": (fonts_dir / "NotoSans-Regular.ttf").resolve().as_uri(),
         "font_noto_sans_bold": (fonts_dir / "NotoSans-Bold.ttf").resolve().as_uri(),
         "font_noto_devanagari": (fonts_dir / "NotoSansDevanagari-Regular.ttf").resolve().as_uri(),
         "font_noto_devanagari_bold": (fonts_dir / "NotoSansDevanagari-Bold.ttf").resolve().as_uri(),
+        "font_noto_tamil": tamil_reg.resolve().as_uri() if tamil_reg.exists() else "",
+        "font_noto_tamil_bold": tamil_bold.resolve().as_uri() if tamil_bold.exists() else "",
     }
 
     # Split permanent vs notice entries
     permanent_entries = [e for e in scene.entries if e.source == "permanent"]
     notice_entries = [e for e in scene.entries if e.source == "temporary_notice"]
+
+    scripts_lower = {s.lower() for s in scene.knobs.scripts}
+    has_non_en = any(e.label.hi or e.label.regional for e in scene.entries)
+    show_en = ("en" in scripts_lower) or ("latin" in scripts_lower) or not has_non_en
 
     board_bg = VENUE_COLORS.get(venue.kind, "#12355B")
 
@@ -204,6 +216,7 @@ def render_scene(
         notice_entries=notice_entries,
         distractors=scene.distractors,
         board_bg=board_bg,
+        show_en=show_en,
         **font_files,
     )
 

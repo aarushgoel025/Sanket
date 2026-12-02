@@ -120,7 +120,7 @@ class Venue(BaseModel):
 
     id: str
     name: str
-    kind: Literal["railway", "hospital", "metro"]
+    kind: Literal["railway", "hospital", "metro", "airport"]
     nodes: list[Node]
     edges: list[Edge]
 
@@ -215,6 +215,11 @@ class Scene(BaseModel):
     distractors: list[Distractor] = []
     knobs: Knobs
     closed_edges: list[tuple[str, str]] = []
+    board1_entries: list[BoardEntry] = []
+    branch_entries: list[BoardEntry] = []
+    hop1_junction_name: str | None = None
+    active_board_name: str | None = None
+    branch_board_name: str | None = None
 
     @field_validator("heading")
     @classmethod
@@ -236,6 +241,8 @@ class Receipt(BaseModel):
     fidelity_ok: bool
     visibility_ok: bool
     evidence_visible_ratio: float
+    pixel_ok: bool | None = None
+    pixel_contrast: float | None = None
     blind_correct_rate: float | None = None
     blind_rejected: bool = False
     pair_verified: bool | None = None

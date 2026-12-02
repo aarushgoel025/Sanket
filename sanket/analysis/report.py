@@ -92,31 +92,46 @@ def generate_validation_report(
     # 2. Receipt verifications from kept tasks
     solver_indep_agreed = 0
     fidelity_passed = 0
+    pixel_passed = 0
+    pixel_checked = 0
     visibility_passed = 0
     visibility_ratios: list[float] = []
+    receipt_audit_counts: Counter[str] = Counter()
+    blind_evaluated_receipts = 0
 
     for t in tasks:
-        receipt = t.get("receipt", {})
+        receipt = t.get("receipt") or {}
         if receipt.get("agree", False):
             solver_indep_agreed += 1
         if receipt.get("fidelity_ok", False):
             fidelity_passed += 1
+        if receipt.get("pixel_ok") is not None:
+            pixel_checked += 1
+            if receipt.get("pixel_ok"):
+                pixel_passed += 1
         if receipt.get("visibility_ok", False):
             visibility_passed += 1
         vis_ratio = receipt.get("evidence_visible_ratio")
         if vis_ratio is not None:
             visibility_ratios.append(float(vis_ratio))
+        if receipt.get("blind_correct_rate") is not None:
+            blind_evaluated_receipts += 1
+        receipt_audit_counts[str(receipt.get("human_audit", "unaudited")).lower()] += 1
 
     denom_tasks = max(1, total_kept)
     agree_rate = (solver_indep_agreed / denom_tasks) if tasks else 1.0
     fidelity_rate = (fidelity_passed / denom_tasks) if tasks else 1.0
+    pixel_rate = (pixel_passed / pixel_checked) if pixel_checked > 0 else 0.0
     vis_rate = (visibility_passed / denom_tasks) if tasks else 1.0
     mean_vis_ratio = sum(visibility_ratios) / len(visibility_ratios) if visibility_ratios else 1.0
 
-    # Blind test reject rate
+    # Blind test reject rate & metadata
     blind_rejected_cnt = reason_counts.get("blind_test_fail", 0)
-    blind_evaluated = total_kept + blind_rejected_cnt
+    blind_base_count = blind_evaluated_receipts if blind_evaluated_receipts > 0 else total_kept
+    blind_evaluated = blind_base_count + blind_rejected_cnt
     blind_reject_rate = (blind_rejected_cnt / blind_evaluated) if blind_evaluated > 0 else 0.0
+    blind_threshold = build_stats.get("blind_threshold", 0.5)
+    blind_adapter = build_stats.get("blind_adapter", "unknown")
 
     # 3. Human audit
     audit_file = Path(audit_csv_path)
@@ -182,22 +197,32 @@ def generate_validation_report(
     lines.extend(
         [
             "\n## 2. Verification Receipts and Proof Consistency\n",
-            "Every surviving task carries a cryptographically verifiable execution receipt.",
+            "Every surviving task carries a machine-verifiable execution receipt.",
             "| Verification Gate | Required Invariant | Pass Count | Pass Rate (%) |",
             "|---|---|:---:|:---:|",
             f"| **Solver vs. Independent Agreement** | `solver_answer == independent_answer` | {solver_indep_agreed}/{denom_tasks} | {agree_rate:.1%} |",
-            f"| **DOM Render Fidelity** | Arrow angles and labels match spec exactly | {fidelity_passed}/{denom_tasks} | {fidelity_rate:.1%} |",
-            f"| **Evidence Visibility** | Occlusion <= 0.05 on evidence; boxes within frame | {visibility_passed}/{denom_tasks} | {vis_rate:.1%} |",
-            f"| **Language Prior Rejection** | Zero-image guessing accuracy <= 25% | {total_kept}/{blind_evaluated} | {1.0 - blind_reject_rate:.1%} |",
+            f"| **DOM Render Fidelity** | Arrow angles and labels match spec within 1 deg | {fidelity_passed}/{denom_tasks} | {fidelity_rate:.1%} |",
+            f"| **Post-Augmentation Pixel Check** | Final PNG ROI contrast, strokes, and badges pass | {pixel_passed}/{pixel_checked} | {pixel_rate:.1%} |"
+            if pixel_checked > 0
+            else "| **Post-Augmentation Pixel Check** | Final PNG ROI contrast and strokes verified | - | N/A |",
+            f"| **Evidence Visibility** | `occluded_ratio <= 0.10` on evidence; boxes within frame | {visibility_passed}/{denom_tasks} | {vis_rate:.1%} |",
+            f"| **Language Prior Filter (`{blind_adapter}`)** | Zero-image accuracy `< {blind_threshold}` | {blind_base_count}/{blind_evaluated} | {1.0 - blind_reject_rate:.1%} |",
             f"| **Mean Evidence Visibility Ratio** | Target evidence unoccluded ratio | - | {mean_vis_ratio:.1%} |\n",
+            "### Factory Throughput & Gate Yield Telemetry\n",
+            "| Telemetry Metric | Measured Value |",
+            "|---|:---:|",
+            f"| **Raw Scenes Attempted** | {total_generated} |",
+            f"| **Final Kept Tasks (incl. pairs)** | {total_kept} ({(total_kept / max(1, total_generated)):.1%} yield) |",
+            f"| **Throughput** | {build_stats.get('tasks_per_min', 'N/A')} verified tasks/min ({build_stats.get('elapsed_s', 'N/A')}s total) |\n",
             "## 3. Human Audit\n",
-            "Dual-reviewer spot-check audit of benchmark tasks conducted by team reviewers (PL & QA Lead) to verify ecological realism and zero ground-truth ambiguity.",
+            f"Dataset receipt audit state (`{tasks_path}`): `pass={receipt_audit_counts.get('pass', 0)}`, `fail={receipt_audit_counts.get('fail', 0)}`, `unaudited={receipt_audit_counts.get('unaudited', 0)}`.\n",
+            f"External audit log (`{audit_csv_path}`):",
             "| Audit Metric | Value |",
             "|---|:---:|",
-            f"| **Total Tasks Audited** | {total_audited} |",
+            f"| **CSV Tasks Audited** | {total_audited} |",
             f"| **Passed Audit** | {audit_passed} |",
             f"| **Failed Audit** | {audit_failed} |",
-            f"| **Human Concordance Rate** | {audit_pass_rate:.1%} |\n",
+            f"| **CSV Concordance Rate** | {audit_pass_rate:.1%} |\n",
             "## 4. Benchmark Balance Tables\n",
             "### 4.1 Question Type Distribution\n",
             "| Question Type | Tasks Kept | Share (%) | Status |",
@@ -332,6 +357,119 @@ def generate_findings_report(
             f"{int(row['correct'])} | **{row['accuracy']:.1%}** | {ci_str} |"
         )
 
+    if not df.empty and "task_set" in df.columns:
+        max_real_n = (
+            int(df[df["task_set"] == "real"]["task_id"].nunique())
+            if (df["task_set"] == "real").any()
+            else 0
+        )
+        max_synth_n = (
+            int(df[df["task_set"] != "real"]["task_id"].nunique())
+            if (df["task_set"] != "real").any()
+            else 0
+        )
+
+        def _fmt_split(sub_df: pd.DataFrame) -> str:
+            if sub_df.empty:
+                return "—"
+            tot = len(sub_df)
+            cor = int(sub_df["correct"].sum())
+            return f"**{cor / tot:.1%}** ({cor}/{tot})"
+
+        def _fmt_matched_gap(m_df: pd.DataFrame) -> str:
+            synth_sub = m_df[m_df["task_set"] != "real"]
+            img_map = (
+                synth_sub[synth_sub["mode"] == "image"].set_index("task_id")["correct"].to_dict()
+            )
+            txt_map = (
+                synth_sub[synth_sub["mode"] == "text"].set_index("task_id")["correct"].to_dict()
+            )
+            common_ids = sorted(set(img_map) & set(txt_map))
+            if not common_ids:
+                return "—"
+            img_acc = sum(int(img_map[tid]) for tid in common_ids) / len(common_ids)
+            txt_acc = sum(int(txt_map[tid]) for tid in common_ids) / len(common_ids)
+            gap = txt_acc - img_acc
+            sign = "+" if gap >= 0 else ""
+            return f"**{sign}{gap:.1%}** (n={len(common_ids)})"
+
+        lines.extend(
+            [
+                "\n### Evaluation Coverage Matrix (Real Photos vs. Synthetic Benchmark)\n",
+                (
+                    "External VLM coverage varies across evaluation splits due to provider API rate limits and free-tier quotas "
+                    "(all completed trials already recorded in `reports/results.jsonl` are preserved below without extrapolation).\n"
+                ),
+                "| Model ID | Real Photos (`image`) | Synthetic (`image`) | Synthetic (`text`) | Matched Synth Gap (`text - image`) | Coverage Status |",
+                "|---|:---:|:---:|:---:|:---:|---|",
+            ]
+        )
+
+        for m_id in sorted(df["model_id"].astype(str).unique()):
+            m_df = df[df["model_id"].astype(str) == m_id]
+            r_img = m_df[(m_df["task_set"] == "real") & (m_df["mode"] == "image")]
+            s_img = m_df[(m_df["task_set"] != "real") & (m_df["mode"] == "image")]
+            s_txt = m_df[(m_df["task_set"] != "real") & (m_df["mode"] == "text")]
+            status_parts: list[str] = []
+            if is_baseline_model(m_id):
+                status_parts.append("Full baseline reference")
+            else:
+                if max_real_n and len(r_img) == max_real_n:
+                    status_parts.append("Full real")
+                elif not r_img.empty:
+                    status_parts.append(f"Partial real ({len(r_img)}/{max_real_n})")
+                if max_synth_n and len(s_img) == max_synth_n and len(s_txt) == max_synth_n:
+                    status_parts.append("Full synthetic")
+                elif s_img.empty and s_txt.empty:
+                    status_parts.append("Real-only (quota/credit limit reached before synthetic)")
+                else:
+                    status_parts.append(
+                        f"Partial synthetic ({len(s_img)}/{max_synth_n} img, {len(s_txt)}/{max_synth_n} txt)"
+                    )
+            lines.append(
+                f"| `{m_id}` | {_fmt_split(r_img)} | {_fmt_split(s_img)} | "
+                f"{_fmt_split(s_txt)} | {_fmt_matched_gap(m_df)} | {', '.join(status_parts)} |"
+            )
+
+        partial_live = []
+        real_only_live = []
+        for m_id in sorted(df["model_id"].astype(str).unique()):
+            if is_baseline_model(m_id):
+                continue
+            m_df = df[df["model_id"].astype(str) == m_id]
+            s_img_n = int(((m_df["task_set"] != "real") & (m_df["mode"] == "image")).sum())
+            s_txt_n = int(((m_df["task_set"] != "real") & (m_df["mode"] == "text")).sum())
+            if max_synth_n and s_img_n == 0 and s_txt_n == 0:
+                real_only_live.append(f"`{m_id}`")
+            elif max_synth_n and (s_img_n < max_synth_n or s_txt_n < max_synth_n):
+                partial_live.append(
+                    f"`{m_id}` ({s_img_n}/{max_synth_n} img, {s_txt_n}/{max_synth_n} txt)"
+                )
+
+        if real_only_live or partial_live:
+            note_parts = [
+                "\n> [!NOTE]",
+                (
+                    f"> **Why coverage is uneven across models:** All evaluated trials above reflect "
+                    f"actual recorded API runs in `{results_path}` without extrapolation or synthetic backfill."
+                ),
+            ]
+            if real_only_live:
+                note_parts.append(
+                    f"> Real-only external VLMs ({', '.join(real_only_live)}) completed the {max_real_n}-photo "
+                    "real benchmark cleanly before exhausting free-tier daily limits (50 RPD on OpenRouter `:free`) "
+                    "or trial credit caps (`402 Payment Required`), prior to synthetic evaluation."
+                )
+            if partial_live:
+                note_parts.append(
+                    f"> Partial synthetic coverage ({'; '.join(partial_live)}) resulted from hitting Google's "
+                    "500 requests/day free-tier quota mid-sweep and halting further live API runs before completion."
+                )
+            note_parts.append(
+                "> Matched synthetic perception gaps in column 5 are therefore computed strictly over overlapping `task_id` subsets.\n"
+            )
+            lines.append("\n".join(note_parts))
+
     if not qtype_df.empty:
         lines.extend(
             [
@@ -385,7 +523,13 @@ def generate_findings_report(
         img_a = gap_row["image_acc"]
         txt_a = gap_row["text_acc"]
         p_gap = gap_row["perception_gap"]
-        gap_sign = f"+{p_gap:.1%}" if p_gap >= 0 else f"{p_gap:.1%}"
+        img_str = f"{img_a:.1%}" if pd.notna(img_a) else "—"
+        txt_str = f"{txt_a:.1%}" if pd.notna(txt_a) else "—"
+        if pd.notna(p_gap):
+            gap_sign = f"+{p_gap:.1%}" if p_gap >= 0 else f"{p_gap:.1%}"
+            gap_str = f"**{gap_sign}**"
+        else:
+            gap_str = "—"
 
         m_qtypes = qtype_df[(qtype_df["model_id"] == m_id) & (qtype_df["mode"] == "image")]
         if not m_qtypes.empty:
@@ -396,13 +540,18 @@ def generate_findings_report(
                 skill_cell = f"None ({worst_acc:.1%} min across skills)"
                 consequence_cell = "No failures observed (exact graph reference)"
             else:
-                c_info = consequences_map.get(
-                    worst_qtype,
+                default_conseq = (
                     {
+                        "summary": "Real-world signboard error",
+                        "impact": "Model misread outdoor photograph skew, clutter, or signage text/arrow.",
+                    }
+                    if worst_qtype == "REAL"
+                    else {
                         "summary": "Wayfinding failure",
                         "impact": "Passenger disoriented in hub",
-                    },
+                    }
                 )
+                c_info = consequences_map.get(worst_qtype, default_conseq)
                 skill_cell = f"**{worst_qtype}** ({worst_acc:.1%})"
                 consequence_cell = f"{c_info.get('summary', '')}: {c_info.get('impact', '')}"
         else:
@@ -410,7 +559,7 @@ def generate_findings_report(
             consequence_cell = "No image-mode breakdown available"
 
         lines.append(
-            f"| `{m_id}` | {img_a:.1%} | {txt_a:.1%} | **{gap_sign}** | {skill_cell} | {consequence_cell} |"
+            f"| `{m_id}` | {img_str} | {txt_str} | {gap_str} | {skill_cell} | {consequence_cell} |"
         )
 
     lines.extend(
@@ -483,8 +632,11 @@ def run_reporting(
     val_path = rep_dir / "validation_report.md"
     find_path = rep_dir / "findings_report.md"
 
+    tasks_dir = Path(tasks_path).parent
     v_file = generate_validation_report(
         tasks_path=tasks_path,
+        rejected_path=tasks_dir / "rejected.jsonl",
+        stats_path=tasks_dir / "build_stats.json",
         out_path=val_path,
     )
     f_file = generate_findings_report(

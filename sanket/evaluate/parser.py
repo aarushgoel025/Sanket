@@ -21,7 +21,7 @@ for opt in ANSWER_OPTIONS:
 # Regex to match final line: 'ANSWER: <OPTION>'
 # Case-insensitive, allowing extra spaces, hyphens, and underscores
 ANSWER_PATTERN = re.compile(
-    r"^\s*ANSWER\s*:\s*([A-Za-z0-9_\-\s]+?)\s*$",
+    r"^\s*ANSWER\s*:\s*([A-Za-z0-9_\-\s]+?)\s*[.!?;,]*\s*$",
     re.IGNORECASE,
 )
 

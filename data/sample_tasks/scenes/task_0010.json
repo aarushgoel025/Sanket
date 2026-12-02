@@ -1,14 +1,26 @@
 {
-  "scene_id": "scene_railway_station_j_exit_hall_egocentric_60776",
-  "venue_id": "railway_station",
-  "junction_id": "j_exit_hall",
+  "scene_id": "scene_hospital_j_corridor_east_override_86848",
+  "venue_id": "hospital",
+  "junction_id": "j_corridor_east",
   "heading": 90,
   "entries": [
     {
-      "dest_id": "d_toilets",
+      "dest_id": "d_lab",
       "label": {
-        "en": "Toilets",
-        "hi": "शौचालय",
+        "en": "Pathology Lab",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 225,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_exit",
+      "label": {
+        "en": "Main Exit",
+        "hi": null,
         "regional": null,
         "regional_script": null
       },
@@ -17,85 +29,121 @@
       "source": "permanent"
     },
     {
-      "dest_id": "d_p3",
+      "dest_id": "d_opd",
       "label": {
-        "en": "Platform 3",
-        "hi": "प्लेटफ़ॉर्म 3",
+        "en": "OPD",
+        "hi": null,
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 180,
+      "arrow_angle": 225,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_p4",
+      "dest_id": "d_pharmacy",
       "label": {
-        "en": "Platform 4",
-        "hi": "प्लेटफ़ॉर्म 4",
+        "en": "Pharmacy",
+        "hi": null,
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 180,
+      "arrow_angle": 225,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_p6",
+      "dest_id": "d_exit",
       "label": {
-        "en": "Platform 6",
-        "hi": "प्लेटफ़ॉर्म 6",
+        "en": "Main Exit",
+        "hi": null,
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 270,
+      "arrow_angle": 225,
       "status": "open",
-      "source": "permanent"
+      "source": "temporary_notice"
     }
   ],
   "distractors": [
     {
       "id": "distractor_1",
-      "kind": "text",
-      "content": "Authorized personnel only",
+      "kind": "number",
+      "content": "Zone 4B",
       "position": [
-        0.22,
-        0.92
+        0.44,
+        0.04
       ]
     },
     {
       "id": "distractor_2",
-      "kind": "icon",
-      "content": "cctv_in_operation",
+      "kind": "number",
+      "content": "Gate 18",
       "position": [
-        0.72,
-        0.92
+        0.8,
+        0.04
       ]
     },
     {
       "id": "distractor_3",
       "kind": "number",
-      "content": "Bay 07",
+      "content": "Helpline: 139",
       "position": [
-        0.1,
-        0.92
+        0.2,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_4",
+      "kind": "number",
+      "content": "Gate 18",
+      "position": [
+        0.08,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_5",
+      "kind": "text",
+      "content": "Do not lean against glass",
+      "position": [
+        0.68,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_6",
+      "kind": "text",
+      "content": "Silence zone",
+      "position": [
+        0.56,
+        0.04
       ]
     }
   ],
   "knobs": {
     "n_entries": 4,
     "scripts": [
-      "en",
-      "hi"
+      "en"
     ],
-    "perspective_deg": 13.62,
-    "blur": 0.84,
-    "noise": 0.0216,
-    "lighting": 0.27,
-    "clutter": 3,
+    "perspective_deg": 13.33,
+    "blur": 1.36,
+    "noise": 0.0201,
+    "lighting": 0.14,
+    "clutter": 6,
     "occlusion": 0.071,
-    "jpeg_quality": 77,
-    "template": "board_gantry"
+    "jpeg_quality": 83,
+    "template": "board_list"
   },
-  "closed_edges": []
+  "closed_edges": [
+    [
+      "j_corridor_east",
+      "j_atrium"
+    ]
+  ],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

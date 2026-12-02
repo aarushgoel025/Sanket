@@ -7,12 +7,13 @@ COPY frontend/ ./
 RUN npm run build
 
 # Stage 2: Runtime Python container
-FROM python:3.11-slim
+FROM python:3.12-slim
 
 WORKDIR /app
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
-    PYTHONUNBUFFERED=1
+    PYTHONUNBUFFERED=1 \
+    PYTHONIOENCODING=utf-8
 
 # Install system packages needed by Chromium, Playwright, fonts, and Makefile execution
 RUN apt-get update && apt-get install -y --no-install-recommends \

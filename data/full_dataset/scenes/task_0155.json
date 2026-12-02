@@ -1,54 +1,66 @@
 {
-  "scene_id": "scene_hospital_j_corridor_east_absent_97023",
-  "venue_id": "hospital",
-  "junction_id": "j_corridor_east",
-  "heading": 225,
+  "scene_id": "scene_metro_interchange_j_interchange_hub_binding_97023",
+  "venue_id": "metro_interchange",
+  "junction_id": "j_interchange_hub",
+  "heading": 90,
   "entries": [
     {
-      "dest_id": "d_pharmacy",
+      "dest_id": "d_helpdesk",
       "label": {
-        "en": "Pharmacy",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
+        "en": "Customer Care",
+        "hi": "ग्राहक सेवा केंद्र",
+        "regional": "பயணிகள் உதவி மையம்",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 45,
+      "arrow_angle": 90,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_lift",
+      "dest_id": "d_magenta_south",
       "label": {
-        "en": "Lift",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
+        "en": "Magenta Line Southbound",
+        "hi": "मैजेंटा लाइन दक्षिण दिशा",
+        "regional": "மெஜந்தா வழித்தடம் தெற்கு",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 180,
+      "arrow_angle": 225,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_opd",
+      "dest_id": "d_gate2",
       "label": {
-        "en": "OPD",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
+        "en": "Gate 2 Bus Bay",
+        "hi": "गेट 2 बस बे",
+        "regional": "வாயில் 2 பேருந்து நிறுத்தம்",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 45,
+      "arrow_angle": 90,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_exit",
+      "dest_id": "d_blue_east",
       "label": {
-        "en": "Main Exit",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
+        "en": "Blue Line Eastbound",
+        "hi": "ब्लू लाइन पूर्व दिशा",
+        "regional": "நீல வழித்தடம் கிழக்கு",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 45,
+      "arrow_angle": 0,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_blue_west",
+      "label": {
+        "en": "Blue Line Westbound",
+        "hi": "ब्लू लाइन पश्चिम दिशा",
+        "regional": "நீல வழித்தடம் மேற்கு",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 0,
       "status": "open",
       "source": "permanent"
     }
@@ -56,26 +68,26 @@
   "distractors": [
     {
       "id": "distractor_1",
-      "kind": "icon",
-      "content": "cctv_in_operation",
+      "kind": "ad",
+      "content": "Kashi Souvenirs & Book Depot",
       "position": [
-        0.8,
+        0.08,
         0.04
       ]
     },
     {
       "id": "distractor_2",
       "kind": "text",
-      "content": "Beware of pickpockets",
+      "content": "Queue here",
       "position": [
-        0.32,
+        0.68,
         0.04
       ]
     },
     {
       "id": "distractor_3",
-      "kind": "ad",
-      "content": "City Health Checkup - 20% Off",
+      "kind": "icon",
+      "content": "cctv_in_operation",
       "position": [
         0.44,
         0.04
@@ -84,44 +96,33 @@
     {
       "id": "distractor_4",
       "kind": "text",
-      "content": "Keep premises clean",
+      "content": "Beware of pickpockets",
       "position": [
         0.2,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_5",
-      "kind": "number",
-      "content": "Zone 4B",
-      "position": [
-        0.08,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_6",
-      "kind": "text",
-      "content": "Keep premises clean",
-      "position": [
-        0.92,
         0.04
       ]
     }
   ],
   "knobs": {
-    "n_entries": 4,
+    "n_entries": 5,
     "scripts": [
-      "en"
+      "en",
+      "hi",
+      "regional"
     ],
-    "perspective_deg": 14.85,
-    "blur": 2.14,
-    "noise": 0.0184,
-    "lighting": 0.11,
-    "clutter": 6,
+    "perspective_deg": 21.39,
+    "blur": 0.77,
+    "noise": 0.017,
+    "lighting": 0.19,
+    "clutter": 4,
     "occlusion": 0.088,
-    "jpeg_quality": 76,
-    "template": "board_list"
+    "jpeg_quality": 71,
+    "template": "board_grid"
   },
-  "closed_edges": []
+  "closed_edges": [],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

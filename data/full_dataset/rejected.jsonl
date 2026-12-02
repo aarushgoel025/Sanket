@@ -1,16 +1,87 @@
-{"details": "perceptual_near_duplicate: phash distance 4 <= 4 to task 'task_0045'", "qtype": "OVERRIDE", "reason": "duplicate", "seed": 1194879358, "task_id": "task_0051"}
-{"details": "perceptual_near_duplicate: phash distance 4 <= 4 to task 'task_0039'", "qtype": "OVERRIDE", "reason": "duplicate", "seed": 3946636076, "task_id": "task_0069"}
-{"details": "perceptual_near_duplicate: phash distance 4 <= 4 to task 'task_0085'", "qtype": "EGOCENTRIC", "reason": "duplicate", "seed": 2874557399, "task_id": "task_0094"}
-{"details": "perceptual_near_duplicate: phash distance 4 <= 4 to task 'task_0039'", "qtype": "OVERRIDE", "reason": "duplicate", "seed": 1776785334, "task_id": "task_0165"}
-{"details": "perceptual_near_duplicate: phash distance 2 <= 4 to task 'task_0009'", "qtype": "OVERRIDE", "reason": "duplicate", "seed": 269858928, "task_id": "task_0171"}
-{"details": "perceptual_near_duplicate: phash distance 4 <= 4 to task 'task_0187'", "qtype": "BINDING", "reason": "duplicate", "seed": 307317454, "task_id": "task_0199"}
-{"details": "perceptual_near_duplicate: phash distance 4 <= 4 to task 'task_0128'", "qtype": "DIRECT", "reason": "duplicate", "seed": 2851925922, "task_id": "task_0216"}
-{"details": "perceptual_near_duplicate: phash distance 4 <= 4 to task 'task_0136'", "qtype": "EGOCENTRIC", "reason": "duplicate", "seed": 329777543, "task_id": "task_0262"}
-{"details": "perceptual_near_duplicate: phash distance 4 <= 4 to task 'task_0231'", "qtype": "OVERRIDE", "reason": "duplicate", "seed": 3205784535, "task_id": "task_0291"}
-{"details": "perceptual_near_duplicate: phash distance 4 <= 4 to task 'task_0075'", "qtype": "OVERRIDE", "reason": "duplicate", "seed": 1052764125, "task_id": "task_0321"}
-{"details": "perceptual_near_duplicate: phash distance 2 <= 4 to task 'task_0016'", "qtype": "EGOCENTRIC", "reason": "duplicate", "seed": 1143427181, "task_id": "task_0352"}
-{"details": "perceptual_near_duplicate: phash distance 4 <= 4 to task 'task_0233'", "qtype": "BINDING", "reason": "duplicate", "seed": 1035740113, "task_id": "task_0409"}
-{"details": "perceptual_near_duplicate: phash distance 2 <= 4 to task 'task_0260'", "qtype": "EGOCENTRIC", "reason": "duplicate", "seed": 1372716971, "task_id": "task_0418"}
-{"details": "perceptual_near_duplicate: phash distance 4 <= 4 to task 'task_0231'", "qtype": "OVERRIDE", "reason": "duplicate", "seed": 1546180163, "task_id": "task_0423"}
-{"details": "perceptual_near_duplicate: phash distance 4 <= 4 to task 'task_0231'", "qtype": "OVERRIDE", "reason": "duplicate", "seed": 2452287886, "task_id": "task_0447"}
-{"details": "perceptual_near_duplicate: phash distance 4 <= 4 to task 'task_0275'", "qtype": "BINDING", "reason": "duplicate", "seed": 3094138267, "task_id": "task_0451"}
+{"details": "perceptual_near_duplicate: phash distance 4 <= 4 to task 'task_0005'", "qtype": "EGOCENTRIC", "reason": "duplicate", "seed": 3544756241, "task_id": "task_0151"}
+{"details": "perceptual_near_duplicate: phash distance 4 <= 4 to task 'task_0022'", "qtype": "BINDING", "reason": "duplicate", "seed": 2906924694, "task_id": "task_0169"}
+{"details": "perceptual_near_duplicate: phash distance 4 <= 4 to task 'task_0096'", "qtype": "DIRECT", "reason": "duplicate", "seed": 1871458480, "task_id": "task_0231"}
+{"details": "perceptual_near_duplicate: phash distance 4 <= 4 to task 'task_0105'", "qtype": "CLOSURE", "reason": "duplicate", "seed": 751479036, "task_id": "task_0310"}
+{"details": "perceptual_near_duplicate: phash distance 4 <= 4 to task 'task_0159'", "qtype": "DIRECT", "reason": "duplicate", "seed": 37331244, "task_id": "task_0322"}
+{"details": "perceptual_near_duplicate: phash distance 4 <= 4 to task 'task_0165'", "qtype": "BINDING", "reason": "duplicate", "seed": 896767380, "task_id": "task_0365"}
+{"details": "perceptual_near_duplicate: phash distance 4 <= 4 to task 'task_0213'", "qtype": "OVERRIDE", "reason": "duplicate", "seed": 4160128884, "task_id": "task_0381"}
+{"details": "perceptual_near_duplicate: phash distance 2 <= 4 to task 'task_0248'", "qtype": "OVERRIDE", "reason": "duplicate", "seed": 2760662353, "task_id": "task_0402"}
+{"details": "blind_rate=0.6667 >= 0.5", "qtype": "BINDING", "reason": "blind_test_fail", "seed": 1975487959, "task_id": "task_0001"}
+{"details": "blind_rate=1.0 >= 0.5", "qtype": "ABSENT", "reason": "blind_test_fail", "seed": 3511093403, "task_id": "task_0005"}
+{"details": "blind_rate=1.0 >= 0.5", "qtype": "ABSENT", "reason": "blind_test_fail", "seed": 3086725883, "task_id": "task_0012"}
+{"details": "blind_rate=0.6667 >= 0.5", "qtype": "OVERRIDE", "reason": "blind_test_fail", "seed": 2047061281, "task_id": "task_0017"}
+{"details": "blind_rate=1.0 >= 0.5", "qtype": "ABSENT", "reason": "blind_test_fail", "seed": 3531077106, "task_id": "task_0026"}
+{"details": "blind_rate=0.6667 >= 0.5", "qtype": "MULTI_HOP", "reason": "blind_test_fail", "seed": 3477267940, "task_id": "task_0027"}
+{"details": "blind_rate=1.0 >= 0.5", "qtype": "ABSENT", "reason": "blind_test_fail", "seed": 1743072571, "task_id": "task_0033"}
+{"details": "blind_rate=0.6667 >= 0.5", "qtype": "MULTI_HOP", "reason": "blind_test_fail", "seed": 1963599626, "task_id": "task_0041"}
+{"details": "blind_rate=1.0 >= 0.5", "qtype": "ABSENT", "reason": "blind_test_fail", "seed": 3170710032, "task_id": "task_0047"}
+{"details": "blind_rate=0.6667 >= 0.5", "qtype": "OVERRIDE", "reason": "blind_test_fail", "seed": 1078077421, "task_id": "task_0052"}
+{"details": "blind_rate=1.0 >= 0.5", "qtype": "ABSENT", "reason": "blind_test_fail", "seed": 3622975993, "task_id": "task_0054"}
+{"details": "blind_rate=1.0 >= 0.5", "qtype": "MULTI_HOP", "reason": "blind_test_fail", "seed": 3423838178, "task_id": "task_0055"}
+{"details": "blind_rate=1.0 >= 0.5", "qtype": "ABSENT", "reason": "blind_test_fail", "seed": 3948311891, "task_id": "task_0061"}
+{"details": "blind_rate=1.0 >= 0.5", "qtype": "EGOCENTRIC", "reason": "blind_test_fail", "seed": 1915960403, "task_id": "task_0067"}
+{"details": "blind_rate=0.6667 >= 0.5", "qtype": "BINDING", "reason": "blind_test_fail", "seed": 615563859, "task_id": "task_0078"}
+{"details": "blind_rate=1.0 >= 0.5", "qtype": "ABSENT", "reason": "blind_test_fail", "seed": 4183806719, "task_id": "task_0082"}
+{"details": "blind_rate=1.0 >= 0.5", "qtype": "OVERRIDE", "reason": "blind_test_fail", "seed": 2958287098, "task_id": "task_0087"}
+{"details": "blind_rate=1.0 >= 0.5", "qtype": "ABSENT", "reason": "blind_test_fail", "seed": 2808401901, "task_id": "task_0110"}
+{"details": "blind_rate=1.0 >= 0.5", "qtype": "ABSENT", "reason": "blind_test_fail", "seed": 3619388032, "task_id": "task_0117"}
+{"details": "blind_rate=0.6667 >= 0.5", "qtype": "DIRECT", "reason": "blind_test_fail", "seed": 193655982, "task_id": "task_0119"}
+{"details": "blind_rate=1.0 >= 0.5", "qtype": "ABSENT", "reason": "blind_test_fail", "seed": 985237959, "task_id": "task_0124"}
+{"details": "blind_rate=1.0 >= 0.5", "qtype": "ABSENT", "reason": "blind_test_fail", "seed": 4215746585, "task_id": "task_0131"}
+{"details": "blind_rate=1.0 >= 0.5", "qtype": "ABSENT", "reason": "blind_test_fail", "seed": 2421860876, "task_id": "task_0138"}
+{"details": "blind_rate=0.6667 >= 0.5", "qtype": "ABSENT", "reason": "blind_test_fail", "seed": 2830033735, "task_id": "task_0152"}
+{"details": "blind_rate=1.0 >= 0.5", "qtype": "ABSENT", "reason": "blind_test_fail", "seed": 2645525472, "task_id": "task_0159"}
+{"details": "blind_rate=1.0 >= 0.5", "qtype": "ABSENT", "reason": "blind_test_fail", "seed": 3083133943, "task_id": "task_0166"}
+{"details": "blind_rate=1.0 >= 0.5", "qtype": "CLOSURE", "reason": "blind_test_fail", "seed": 1992055942, "task_id": "task_0177"}
+{"details": "blind_rate=1.0 >= 0.5", "qtype": "ABSENT", "reason": "blind_test_fail", "seed": 3541894616, "task_id": "task_0187"}
+{"details": "blind_rate=1.0 >= 0.5", "qtype": "ABSENT", "reason": "blind_test_fail", "seed": 1263244677, "task_id": "task_0194"}
+{"details": "blind_rate=1.0 >= 0.5", "qtype": "MULTI_HOP", "reason": "blind_test_fail", "seed": 1470271909, "task_id": "task_0195"}
+{"details": "blind_rate=1.0 >= 0.5", "qtype": "ABSENT", "reason": "blind_test_fail", "seed": 903128398, "task_id": "task_0201"}
+{"details": "blind_rate=1.0 >= 0.5", "qtype": "ABSENT", "reason": "blind_test_fail", "seed": 1559809677, "task_id": "task_0208"}
+{"details": "blind_rate=1.0 >= 0.5", "qtype": "EGOCENTRIC", "reason": "blind_test_fail", "seed": 3813014687, "task_id": "task_0214"}
+{"details": "blind_rate=1.0 >= 0.5", "qtype": "ABSENT", "reason": "blind_test_fail", "seed": 2382799007, "task_id": "task_0215"}
+{"details": "blind_rate=1.0 >= 0.5", "qtype": "BINDING", "reason": "blind_test_fail", "seed": 4071797664, "task_id": "task_0218"}
+{"details": "blind_rate=0.6667 >= 0.5", "qtype": "BINDING", "reason": "blind_test_fail", "seed": 2722792747, "task_id": "task_0225"}
+{"details": "blind_rate=0.6667 >= 0.5", "qtype": "CLOSURE", "reason": "blind_test_fail", "seed": 1933168049, "task_id": "task_0226"}
+{"details": "blind_rate=0.6667 >= 0.5", "qtype": "ABSENT", "reason": "blind_test_fail", "seed": 352256785, "task_id": "task_0229"}
+{"details": "blind_rate=0.6667 >= 0.5", "qtype": "MULTI_HOP", "reason": "blind_test_fail", "seed": 2199199993, "task_id": "task_0237"}
+{"details": "blind_rate=1.0 >= 0.5", "qtype": "ABSENT", "reason": "blind_test_fail", "seed": 2372549161, "task_id": "task_0243"}
+{"details": "blind_rate=1.0 >= 0.5", "qtype": "ABSENT", "reason": "blind_test_fail", "seed": 915328753, "task_id": "task_0250"}
+{"details": "blind_rate=1.0 >= 0.5", "qtype": "BINDING", "reason": "blind_test_fail", "seed": 3004466129, "task_id": "task_0253"}
+{"details": "blind_rate=1.0 >= 0.5", "qtype": "EGOCENTRIC", "reason": "blind_test_fail", "seed": 227745699, "task_id": "task_0256"}
+{"details": "blind_rate=1.0 >= 0.5", "qtype": "MULTI_HOP", "reason": "blind_test_fail", "seed": 1636262607, "task_id": "task_0279"}
+{"details": "blind_rate=1.0 >= 0.5", "qtype": "EGOCENTRIC", "reason": "blind_test_fail", "seed": 3205784535, "task_id": "task_0291"}
+{"details": "blind_rate=1.0 >= 0.5", "qtype": "ABSENT", "reason": "blind_test_fail", "seed": 544709655, "task_id": "task_0292"}
+{"details": "blind_rate=1.0 >= 0.5", "qtype": "ABSENT", "reason": "blind_test_fail", "seed": 1105360536, "task_id": "task_0299"}
+{"details": "blind_rate=1.0 >= 0.5", "qtype": "BINDING", "reason": "blind_test_fail", "seed": 1736710765, "task_id": "task_0302"}
+{"details": "blind_rate=1.0 >= 0.5", "qtype": "ABSENT", "reason": "blind_test_fail", "seed": 1173917742, "task_id": "task_0313"}
+{"details": "blind_rate=1.0 >= 0.5", "qtype": "ABSENT", "reason": "blind_test_fail", "seed": 3003643274, "task_id": "task_0320"}
+{"details": "blind_rate=1.0 >= 0.5", "qtype": "MULTI_HOP", "reason": "blind_test_fail", "seed": 1626340579, "task_id": "task_0335"}
+{"details": "blind_rate=0.6667 >= 0.5", "qtype": "CLOSURE", "reason": "blind_test_fail", "seed": 772810506, "task_id": "task_0338"}
+{"details": "blind_rate=0.6667 >= 0.5", "qtype": "ABSENT", "reason": "blind_test_fail", "seed": 3510997740, "task_id": "task_0341"}
+{"details": "blind_rate=1.0 >= 0.5", "qtype": "MULTI_HOP", "reason": "blind_test_fail", "seed": 271071481, "task_id": "task_0342"}
+{"details": "blind_rate=1.0 >= 0.5", "qtype": "ABSENT", "reason": "blind_test_fail", "seed": 3175265930, "task_id": "task_0348"}
+{"details": "blind_rate=0.6667 >= 0.5", "qtype": "MULTI_HOP", "reason": "blind_test_fail", "seed": 217116724, "task_id": "task_0349"}
+{"details": "blind_rate=0.6667 >= 0.5", "qtype": "CLOSURE", "reason": "blind_test_fail", "seed": 1143427181, "task_id": "task_0352"}
+{"details": "blind_rate=1.0 >= 0.5", "qtype": "ABSENT", "reason": "blind_test_fail", "seed": 3526746561, "task_id": "task_0355"}
+{"details": "blind_rate=0.6667 >= 0.5", "qtype": "MULTI_HOP", "reason": "blind_test_fail", "seed": 3402442861, "task_id": "task_0356"}
+{"details": "blind_rate=1.0 >= 0.5", "qtype": "ABSENT", "reason": "blind_test_fail", "seed": 3548394165, "task_id": "task_0362"}
+{"details": "blind_rate=1.0 >= 0.5", "qtype": "ABSENT", "reason": "blind_test_fail", "seed": 4170200554, "task_id": "task_0369"}
+{"details": "blind_rate=1.0 >= 0.5", "qtype": "ABSENT", "reason": "blind_test_fail", "seed": 711162138, "task_id": "task_0376"}
+{"details": "blind_rate=0.6667 >= 0.5", "qtype": "MULTI_HOP", "reason": "blind_test_fail", "seed": 2626340164, "task_id": "task_0384"}
+{"details": "blind_rate=1.0 >= 0.5", "qtype": "OVERRIDE", "reason": "blind_test_fail", "seed": 2523651951, "task_id": "task_0395"}
+{"details": "blind_rate=1.0 >= 0.5", "qtype": "ABSENT", "reason": "blind_test_fail", "seed": 1106481964, "task_id": "task_0397"}
+{"details": "blind_rate=0.6667 >= 0.5", "qtype": "MULTI_HOP", "reason": "blind_test_fail", "seed": 1827024691, "task_id": "task_0398"}
+{"details": "blind_rate=1.0 >= 0.5", "qtype": "ABSENT", "reason": "blind_test_fail", "seed": 4046560054, "task_id": "task_0404"}
+{"details": "blind_rate=1.0 >= 0.5", "qtype": "DIRECT", "reason": "blind_test_fail", "seed": 4203135636, "task_id": "task_0413"}
+{"details": "blind_rate=0.6667 >= 0.5", "qtype": "BINDING", "reason": "blind_test_fail", "seed": 2340377446, "task_id": "task_0414"}
+{"details": "blind_rate=0.6667 >= 0.5", "qtype": "EGOCENTRIC", "reason": "blind_test_fail", "seed": 3001058737, "task_id": "task_0417"}
+{"details": "blind_rate=1.0 >= 0.5", "qtype": "ABSENT", "reason": "blind_test_fail", "seed": 1372716971, "task_id": "task_0418"}
+{"details": "blind_rate=1.0 >= 0.5", "qtype": "ABSENT", "reason": "blind_test_fail", "seed": 2042757502, "task_id": "task_0425"}
+{"details": "blind_rate=0.6667 >= 0.5", "qtype": "MULTI_HOP", "reason": "blind_test_fail", "seed": 1908438248, "task_id": "task_0426"}
+{"details": "blind_rate=1.0 >= 0.5", "qtype": "MULTI_HOP", "reason": "blind_test_fail", "seed": 702303877, "task_id": "task_0440"}
+{"details": "blind_rate=1.0 >= 0.5", "qtype": "ABSENT", "reason": "blind_test_fail", "seed": 2959349190, "task_id": "task_0446"}
+{"details": "blind_rate=0.6667 >= 0.5", "qtype": "DIRECT", "reason": "blind_test_fail", "seed": 3589102838, "task_id": "task_0448"}
+{"details": "blind_rate=1.0 >= 0.5", "qtype": "EGOCENTRIC", "reason": "blind_test_fail", "seed": 1701814, "task_id": "task_0452"}
+{"details": "blind_rate=1.0 >= 0.5", "qtype": "ABSENT", "reason": "blind_test_fail", "seed": 4080135377, "task_id": "task_0453"}
+{"details": "gold 'RIGHT' reached 25% cap (8) for type 'MULTI_HOP'", "qtype": "MULTI_HOP", "reason": "imbalanced", "seed": 139340367, "task_id": "task_0230"}

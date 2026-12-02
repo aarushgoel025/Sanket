@@ -1,17 +1,28 @@
 {
+  "base_kept": 205,
+  "blind_adapter": "openai/gpt-4o-mini",
+  "blind_samples": 3,
+  "blind_threshold": 0.5,
+  "elapsed_s": 2421.63,
   "master_seed": 1234,
-  "pairs_built": 72,
+  "pairs_built": 62,
   "per_type_counts": {
-    "ABSENT": 40,
-    "BINDING": 72,
-    "CLOSURE": 40,
-    "DIRECT": 80,
-    "EGOCENTRIC": 40,
-    "OVERRIDE": 40
+    "ABSENT": 25,
+    "BINDING": 43,
+    "CLOSURE": 41,
+    "DIRECT": 43,
+    "EGOCENTRIC": 43,
+    "MULTI_HOP": 42,
+    "OVERRIDE": 30
   },
   "rejected_by_reason": {
-    "duplicate": 16
+    "blind_test_fail": 78,
+    "duplicate": 8,
+    "imbalanced": 1
   },
-  "total_generated": 480,
-  "total_kept": 312
+  "stage1_passed": 447,
+  "stage2_blind_passed": 369,
+  "tasks_per_min": 6.62,
+  "total_generated": 455,
+  "total_kept": 267
 }

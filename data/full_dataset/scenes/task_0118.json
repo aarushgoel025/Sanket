@@ -1,131 +1,140 @@
 {
-  "scene_id": "scene_hospital_j_corridor_east_egocentric_22022",
-  "venue_id": "hospital",
-  "junction_id": "j_corridor_east",
-  "heading": 315,
+  "scene_id": "scene_airport_terminal_j_security_hub_multi_hop_34056",
+  "venue_id": "airport_terminal",
+  "junction_id": "j_security_hub",
+  "heading": 225,
   "entries": [
     {
-      "dest_id": "d_lab",
+      "dest_id": "d_forex",
       "label": {
-        "en": "Pathology Lab",
-        "hi": "जांच प्रयोगशाला",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 0,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_emergency",
-      "label": {
-        "en": "Emergency",
-        "hi": "आपातकालीन",
-        "regional": null,
-        "regional_script": null
+        "en": "Currency Exchange",
+        "hi": "मुद्रा विनिमय",
+        "regional": "நாணய மாற்று மையம்",
+        "regional_script": "Tamil"
       },
       "arrow_angle": 315,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_canteen",
+      "dest_id": "d_baggage",
       "label": {
-        "en": "Canteen",
-        "hi": "कैंटीन",
-        "regional": null,
-        "regional_script": null
+        "en": "Baggage Claim",
+        "hi": "सामान प्राप्ति",
+        "regional": "பொருட்கள் பெறுமிடம்",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 315,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_immigration",
+      "label": {
+        "en": "Immigration",
+        "hi": "आव्रजन कक्ष",
+        "regional": "குடியேற்றப் பிரிவு",
+        "regional_script": "Tamil"
       },
       "arrow_angle": 135,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_reception",
+      "dest_id": "d_express",
       "label": {
-        "en": "Reception",
-        "hi": "स्वागत कक्ष",
-        "regional": null,
-        "regional_script": null
+        "en": "Airport Express",
+        "hi": "एयरपोर्ट एक्सप्रेस",
+        "regional": "விமான நிலைய எக்ஸ்பிரஸ்",
+        "regional_script": "Tamil"
       },
       "arrow_angle": 315,
       "status": "open",
       "source": "permanent"
-    },
+    }
+  ],
+  "distractors": [],
+  "knobs": {
+    "n_entries": 4,
+    "scripts": [
+      "hi",
+      "regional"
+    ],
+    "perspective_deg": 6.35,
+    "blur": 1.03,
+    "noise": 0.0565,
+    "lighting": 0.05,
+    "clutter": 2,
+    "occlusion": 0.143,
+    "jpeg_quality": 61,
+    "template": "board_multihop"
+  },
+  "closed_edges": [],
+  "board1_entries": [
     {
-      "dest_id": "d_radiology",
+      "dest_id": "j_check_in",
       "label": {
-        "en": "Radiology",
-        "hi": "रेडियोलॉजी",
-        "regional": null,
-        "regional_script": null
+        "en": "Check-In Atrium (To Currency Exchange)",
+        "hi": "चेक-इन कक्ष (मुद्रा विनिमय हेतु)",
+        "regional": "உள்நுழைவு கூடம் (நாணய மாற்று மையம்)",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 0,
+      "arrow_angle": 180,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_opd",
+      "dest_id": "j_security_hub",
       "label": {
-        "en": "OPD",
-        "hi": "बाह्य रोगी विभाग",
-        "regional": null,
-        "regional_script": null
+        "en": "Security Transfer Hub (To Immigration)",
+        "hi": "सुरक्षा जांच केंद्र (आव्रजन कक्ष हेतु)",
+        "regional": "பாதுகாப்பு சோதனை மையம் (குடியேற்றப் பிரிவு)",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 315,
+      "arrow_angle": 135,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "branch_entries": [
+    {
+      "dest_id": "d_forex",
+      "label": {
+        "en": "Currency Exchange",
+        "hi": "मुद्रा विनिमय",
+        "regional": "நாணய மாற்று மையம்",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 225,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_lift",
+      "dest_id": "d_gates_a1",
       "label": {
-        "en": "Lift",
-        "hi": "लिफ्ट",
-        "regional": null,
-        "regional_script": null
+        "en": "Gates A1-A5",
+        "hi": "गेट A1-A5",
+        "regional": "வாயில்கள் A1-A5",
+        "regional_script": "Tamil"
       },
       "arrow_angle": 90,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_exit",
+      "dest_id": "d_gates_a6",
       "label": {
-        "en": "Main Exit",
-        "hi": "निकास",
-        "regional": null,
-        "regional_script": null
+        "en": "Gates A6-A10",
+        "hi": "गेट A6-A10",
+        "regional": "வாயில்கள் A6-A10",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 315,
+      "arrow_angle": 90,
       "status": "open",
       "source": "permanent"
     }
   ],
-  "distractors": [
-    {
-      "id": "distractor_1",
-      "kind": "ad",
-      "content": "Sanket Water - 100% Pure & Safe",
-      "position": [
-        0.68,
-        0.04
-      ]
-    }
-  ],
-  "knobs": {
-    "n_entries": 8,
-    "scripts": [
-      "en",
-      "hi"
-    ],
-    "perspective_deg": 10.33,
-    "blur": 2.35,
-    "noise": 0.0073,
-    "lighting": 0.02,
-    "clutter": 1,
-    "occlusion": 0.143,
-    "jpeg_quality": 79,
-    "template": "board_list"
-  },
-  "closed_edges": []
+  "hop1_junction_name": "South Boarding Pier",
+  "active_board_name": "Security Transfer Hub",
+  "branch_board_name": "Check-In Atrium"
 }

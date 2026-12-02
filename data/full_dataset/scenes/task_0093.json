@@ -1,5 +1,5 @@
 {
-  "scene_id": "scene_hospital_j_corridor_east_override_90194",
+  "scene_id": "scene_hospital_j_corridor_east_closure_90194",
   "venue_id": "hospital",
   "junction_id": "j_corridor_east",
   "heading": 90,
@@ -8,19 +8,19 @@
       "dest_id": "d_lab",
       "label": {
         "en": "Pathology Lab",
-        "hi": null,
+        "hi": "जांच प्रयोगशाला",
         "regional": null,
         "regional_script": null
       },
       "arrow_angle": 225,
-      "status": "open",
+      "status": "closed",
       "source": "permanent"
     },
     {
       "dest_id": "d_lift",
       "label": {
         "en": "Lift",
-        "hi": null,
+        "hi": "लिफ्ट",
         "regional": null,
         "regional_script": null
       },
@@ -32,7 +32,7 @@
       "dest_id": "d_canteen",
       "label": {
         "en": "Canteen",
-        "hi": null,
+        "hi": "कैंटीन",
         "regional": null,
         "regional_script": null
       },
@@ -44,7 +44,7 @@
       "dest_id": "d_opd",
       "label": {
         "en": "OPD",
-        "hi": null,
+        "hi": "बाह्य रोगी विभाग",
         "regional": null,
         "regional_script": null
       },
@@ -56,7 +56,7 @@
       "dest_id": "d_emergency",
       "label": {
         "en": "Emergency",
-        "hi": null,
+        "hi": "आपातकालीन",
         "regional": null,
         "regional_script": null
       },
@@ -68,7 +68,7 @@
       "dest_id": "d_reception",
       "label": {
         "en": "Reception",
-        "hi": null,
+        "hi": "स्वागत कक्ष",
         "regional": null,
         "regional_script": null
       },
@@ -80,7 +80,7 @@
       "dest_id": "d_pharmacy",
       "label": {
         "en": "Pharmacy",
-        "hi": null,
+        "hi": "दवाखाना",
         "regional": null,
         "regional_script": null
       },
@@ -92,25 +92,13 @@
       "dest_id": "d_exit",
       "label": {
         "en": "Main Exit",
-        "hi": null,
+        "hi": "निकास",
         "regional": null,
         "regional_script": null
       },
       "arrow_angle": 180,
       "status": "open",
       "source": "permanent"
-    },
-    {
-      "dest_id": "d_lab",
-      "label": {
-        "en": "Pathology Lab",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 180,
-      "status": "open",
-      "source": "temporary_notice"
     }
   ],
   "distractors": [
@@ -127,7 +115,8 @@
   "knobs": {
     "n_entries": 8,
     "scripts": [
-      "en"
+      "en",
+      "hi"
     ],
     "perspective_deg": 19.92,
     "blur": 0.53,
@@ -140,8 +129,13 @@
   },
   "closed_edges": [
     [
-      "j_corridor_east",
-      "j_north_wing"
+      "j_north_wing",
+      "d_lab"
     ]
-  ]
+  ],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

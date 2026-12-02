@@ -18,3 +18,6 @@ consequences:
   ABSENT:
     summary: "Hallucinated direction for unlisted destination"
     impact: "Model fabricates confidence on unlisted service; passenger wanders in transit hub without assistance."
+  MULTI_HOP:
+    summary: "Failed sequential route transfer across chained signboards"
+    impact: "Model misreads first-hop transfer or final gate arrow; passenger boards wrong concourse or loops between boards."

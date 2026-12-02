@@ -41,7 +41,16 @@ export const Playground: React.FC<PlaygroundProps> = ({ tasks, venues, onTasksUp
     setImageError(false);
   }, [selectedTaskId]);
 
-  const QUESTION_TYPES = ["All", "DIRECT", "BINDING", "CLOSURE", "OVERRIDE", "EGOCENTRIC", "ABSENT"];
+  const QUESTION_TYPES = [
+    "All",
+    "DIRECT",
+    "BINDING",
+    "CLOSURE",
+    "OVERRIDE",
+    "EGOCENTRIC",
+    "ABSENT",
+    "MULTI_HOP",
+  ];
 
   const filteredTasks = tasks.filter((t) => {
     if (qtypeFilter !== "All" && t.qtype !== qtypeFilter) return false;

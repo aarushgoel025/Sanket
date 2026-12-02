@@ -27,20 +27,32 @@ def fidelity_ok(scene: Scene, geometry: Geometry) -> tuple[bool, str]:
     if not geometry.elements:
         return False, "Geometry contains no elements"
 
+    scripts_lower = {s.lower() for s in scene.knobs.scripts}
+    has_non_en = any(e.label.hi or e.label.regional for e in scene.entries)
+    show_en = ("en" in scripts_lower) or ("latin" in scripts_lower) or not has_non_en
+
     for entry in scene.entries:
         dest_id = entry.dest_id
 
-        # 1. Label check
+        # 1. Label check across active rendered scripts
         labels = [e for e in geometry.elements if e.role == "label" and e.dest_id == dest_id]
         if not labels:
             return False, f"Missing label element for destination '{dest_id}'"
 
-        expected_en = entry.label.en.strip().lower()
-        if not any(e.text and expected_en in e.text.strip().lower() for e in labels):
-            return (
-                False,
-                f"Label text for '{dest_id}' does not contain expected English name '{entry.label.en}'",
-            )
+        expected_tokens: list[str] = []
+        if show_en or not (entry.label.hi or entry.label.regional):
+            expected_tokens.append(entry.label.en.strip().lower())
+        if entry.label.hi:
+            expected_tokens.append(entry.label.hi.strip().lower())
+        if entry.label.regional:
+            expected_tokens.append(entry.label.regional.strip().lower())
+
+        for token in expected_tokens:
+            if not any(e.text and token in e.text.strip().lower() for e in labels):
+                return (
+                    False,
+                    f"Label text for '{dest_id}' does not contain expected label '{token}'",
+                )
 
         # 2. Arrow angle check
         matching_arrows = [

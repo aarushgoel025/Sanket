@@ -1,19 +1,19 @@
 {
-  "scene_id": "scene_railway_station_j_exit_hall_closure_39725",
+  "scene_id": "scene_railway_station_j_exit_hall_binding_39725",
   "venue_id": "railway_station",
   "junction_id": "j_exit_hall",
   "heading": 135,
   "entries": [
     {
-      "dest_id": "d_p4",
+      "dest_id": "d_p6",
       "label": {
-        "en": "Platform 4",
-        "hi": "प्लेटफ़ॉर्म 4",
-        "regional": null,
-        "regional_script": null
+        "en": "Platform 6",
+        "hi": "प्लेटफ़ॉर्म 6",
+        "regional": "நடைமேடை 6",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 135,
-      "status": "closed",
+      "arrow_angle": 225,
+      "status": "open",
       "source": "permanent"
     },
     {
@@ -21,10 +21,22 @@
       "label": {
         "en": "Platform 1",
         "hi": "प्लेटफ़ॉर्म 1",
-        "regional": null,
-        "regional_script": null
+        "regional": "நடைமேடை 1",
+        "regional_script": "Tamil"
       },
       "arrow_angle": 135,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_p5",
+      "label": {
+        "en": "Platform 5",
+        "hi": "प्लेटफ़ॉर्म 5",
+        "regional": "நடைமேடை 5",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 225,
       "status": "open",
       "source": "permanent"
     },
@@ -33,32 +45,8 @@
       "label": {
         "en": "Ticket Counter",
         "hi": "टिकट खिड़की",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 135,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_p2",
-      "label": {
-        "en": "Platform 2",
-        "hi": "प्लेटफ़ॉर्म 2",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 135,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_waiting",
-      "label": {
-        "en": "Waiting Hall",
-        "hi": "प्रतीक्षालय",
-        "regional": null,
-        "regional_script": null
+        "regional": "பயணச்சீட்டு முகப்பு",
+        "regional_script": "Tamil"
       },
       "arrow_angle": 135,
       "status": "open",
@@ -69,20 +57,44 @@
       "label": {
         "en": "Platform 3",
         "hi": "प्लेटफ़ॉर्म 3",
-        "regional": null,
-        "regional_script": null
+        "regional": "நடைமேடை 3",
+        "regional_script": "Tamil"
       },
       "arrow_angle": 135,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_toilets",
+      "dest_id": "d_lift",
       "label": {
-        "en": "Toilets",
-        "hi": "शौचालय",
-        "regional": null,
-        "regional_script": null
+        "en": "Lift",
+        "hi": "लिफ्ट",
+        "regional": "மின்தூக்கி",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 135,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_p4",
+      "label": {
+        "en": "Platform 4",
+        "hi": "प्लेटफ़ॉर्म 4",
+        "regional": "நடைமேடை 4",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 135,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_p2",
+      "label": {
+        "en": "Platform 2",
+        "hi": "प्लेटफ़ॉर्म 2",
+        "regional": "நடைமேடை 2",
+        "regional_script": "Tamil"
       },
       "arrow_angle": 135,
       "status": "open",
@@ -92,78 +104,60 @@
   "distractors": [
     {
       "id": "distractor_1",
-      "kind": "text",
-      "content": "Silence zone",
+      "kind": "ad",
+      "content": "Metro Cafe - Fresh Coffee & Tea",
       "position": [
-        0.68,
-        0.04
+        0.22,
+        0.92
       ]
     },
     {
       "id": "distractor_2",
-      "kind": "text",
-      "content": "Authorized personnel only",
+      "kind": "icon",
+      "content": "dustbin",
       "position": [
-        0.44,
-        0.04
+        0.6,
+        0.92
       ]
     },
     {
       "id": "distractor_3",
-      "kind": "icon",
-      "content": "first_aid",
+      "kind": "text",
+      "content": "Silence zone",
       "position": [
-        0.32,
-        0.04
+        0.72,
+        0.92
       ]
     },
     {
       "id": "distractor_4",
       "kind": "text",
-      "content": "Keep premises clean",
+      "content": "Authorized personnel only",
       "position": [
-        0.56,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_5",
-      "kind": "number",
-      "content": "Sign ID: #402",
-      "position": [
-        0.08,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_6",
-      "kind": "icon",
-      "content": "wifi",
-      "position": [
-        0.8,
-        0.04
+        0.1,
+        0.92
       ]
     }
   ],
   "knobs": {
-    "n_entries": 7,
+    "n_entries": 8,
     "scripts": [
-      "en",
-      "hi"
+      "hi",
+      "regional"
     ],
-    "perspective_deg": 14.94,
-    "blur": 2.32,
-    "noise": 0.0526,
-    "lighting": 0.24,
-    "clutter": 6,
+    "perspective_deg": 23.16,
+    "blur": 2.19,
+    "noise": 0.036,
+    "lighting": 0.04,
+    "clutter": 4,
     "occlusion": 0.071,
-    "jpeg_quality": 63,
-    "template": "board_list"
+    "jpeg_quality": 74,
+    "template": "board_gantry"
   },
-  "closed_edges": [
-    [
-      "j_fob",
-      "d_p4"
-    ]
-  ]
+  "closed_edges": [],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

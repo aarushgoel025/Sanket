@@ -1,74 +1,62 @@
 {
-  "scene_id": "scene_hospital_j_corridor_east_direct_98646",
-  "venue_id": "hospital",
-  "junction_id": "j_corridor_east",
+  "scene_id": "scene_airport_terminal_j_pier_north_closure_98646",
+  "venue_id": "airport_terminal",
+  "junction_id": "j_pier_north",
   "heading": 135,
   "entries": [
     {
-      "dest_id": "d_exit",
+      "dest_id": "d_forex",
       "label": {
-        "en": "Main Exit",
-        "hi": null,
+        "en": "Currency Exchange",
+        "hi": "मुद्रा विनिमय",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 135,
+      "arrow_angle": 0,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_opd",
+      "dest_id": "d_express",
       "label": {
-        "en": "OPD",
-        "hi": null,
+        "en": "Airport Express",
+        "hi": "एयरपोर्ट एक्सप्रेस",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 135,
+      "arrow_angle": 0,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_reception",
+      "dest_id": "d_lounge",
       "label": {
-        "en": "Reception",
-        "hi": null,
+        "en": "Executive Lounge",
+        "hi": "विश्राम लाउंज",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 135,
+      "arrow_angle": 0,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_lift",
+      "dest_id": "d_gates_a6",
       "label": {
-        "en": "Lift",
-        "hi": null,
+        "en": "Gates A6-A10",
+        "hi": "गेट A6-A10",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 270,
-      "status": "open",
+      "arrow_angle": 225,
+      "status": "closed",
       "source": "permanent"
     },
     {
-      "dest_id": "d_lab",
+      "dest_id": "d_gates_b6",
       "label": {
-        "en": "Pathology Lab",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 180,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_canteen",
-      "label": {
-        "en": "Canteen",
-        "hi": null,
+        "en": "Gates B6-B10",
+        "hi": "गेट B6-B10",
         "regional": null,
         "regional_script": null
       },
@@ -77,14 +65,26 @@
       "source": "permanent"
     },
     {
-      "dest_id": "d_radiology",
+      "dest_id": "d_customs_exit",
       "label": {
-        "en": "Radiology",
-        "hi": null,
+        "en": "Customs Exit",
+        "hi": "कस्टम निकास",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 180,
+      "arrow_angle": 0,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_gates_a1",
+      "label": {
+        "en": "Gates A1-A5",
+        "hi": "गेट A1-A5",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 135,
       "status": "open",
       "source": "permanent"
     }
@@ -148,7 +148,8 @@
   "knobs": {
     "n_entries": 7,
     "scripts": [
-      "en"
+      "en",
+      "hi"
     ],
     "perspective_deg": 15.8,
     "blur": 0.04,
@@ -159,5 +160,15 @@
     "jpeg_quality": 75,
     "template": "board_list"
   },
-  "closed_edges": []
+  "closed_edges": [
+    [
+      "j_pier_north",
+      "d_gates_a6"
+    ]
+  ],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

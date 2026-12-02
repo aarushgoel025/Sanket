@@ -1,68 +1,68 @@
 {
-  "scene_id": "scene_railway_station_j_fob_override_79497",
-  "venue_id": "railway_station",
-  "junction_id": "j_fob",
-  "heading": 0,
+  "scene_id": "scene_metro_interchange_j_blue_concourse_binding_62680",
+  "venue_id": "metro_interchange",
+  "junction_id": "j_blue_concourse",
+  "heading": 225,
   "entries": [
     {
-      "dest_id": "d_toilets",
+      "dest_id": "d_elevator",
       "label": {
-        "en": "Toilets",
-        "hi": "शौचालय",
+        "en": "Station Lift",
+        "hi": "स्टेशन लिफ्ट",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 90,
+      "arrow_angle": 45,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_p5",
+      "dest_id": "d_restroom",
       "label": {
-        "en": "Platform 5",
-        "hi": "प्लेटफ़ॉर्म 5",
+        "en": "Restrooms",
+        "hi": "प्रसाधन कक्ष",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 90,
+      "arrow_angle": 45,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_ticket",
+      "dest_id": "d_magenta_north",
       "label": {
-        "en": "Ticket Counter",
-        "hi": "टिकट खिड़की",
+        "en": "Magenta Line Northbound",
+        "hi": "मैजेंटा लाइन उत्तर दिशा",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 180,
+      "arrow_angle": 45,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_waiting",
+      "dest_id": "d_blue_east",
       "label": {
-        "en": "Waiting Hall",
-        "hi": "प्रतीक्षालय",
+        "en": "Blue Line Eastbound",
+        "hi": "ब्लू लाइन पूर्व दिशा",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 90,
+      "arrow_angle": 225,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_ticket",
+      "dest_id": "d_blue_west",
       "label": {
-        "en": "Ticket Counter",
-        "hi": "टिकट खिड़की",
+        "en": "Blue Line Westbound",
+        "hi": "ब्लू लाइन पश्चिम दिशा",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 90,
+      "arrow_angle": 270,
       "status": "open",
-      "source": "temporary_notice"
+      "source": "permanent"
     }
   ],
   "distractors": [
@@ -80,39 +80,29 @@
       "kind": "number",
       "content": "Zone 4B",
       "position": [
-        0.32,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_3",
-      "kind": "text",
-      "content": "Beware of pickpockets",
-      "position": [
         0.56,
         0.04
       ]
     }
   ],
   "knobs": {
-    "n_entries": 4,
+    "n_entries": 5,
     "scripts": [
-      "en",
       "hi"
     ],
-    "perspective_deg": 8.0,
-    "blur": 1.41,
-    "noise": 0.0101,
-    "lighting": 0.27,
-    "clutter": 3,
+    "perspective_deg": 14.06,
+    "blur": 0.42,
+    "noise": 0.0412,
+    "lighting": 0.06,
+    "clutter": 2,
     "occlusion": 0.06,
-    "jpeg_quality": 65,
-    "template": "board_list"
+    "jpeg_quality": 84,
+    "template": "board_grid"
   },
-  "closed_edges": [
-    [
-      "j_fob",
-      "j_concourse"
-    ]
-  ]
+  "closed_edges": [],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

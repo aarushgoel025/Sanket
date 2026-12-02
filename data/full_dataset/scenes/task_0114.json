@@ -1,54 +1,54 @@
 {
-  "scene_id": "scene_hospital_j_corridor_east_direct_51733",
-  "venue_id": "hospital",
-  "junction_id": "j_corridor_east",
+  "scene_id": "scene_airport_terminal_j_pier_north_closure_51733",
+  "venue_id": "airport_terminal",
+  "junction_id": "j_pier_north",
   "heading": 180,
   "entries": [
     {
-      "dest_id": "d_lab",
+      "dest_id": "d_gates_a1",
       "label": {
-        "en": "Pathology Lab",
-        "hi": "जांच प्रयोगशाला",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 135,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_exit",
-      "label": {
-        "en": "Main Exit",
-        "hi": "निकास",
+        "en": "Gates A1-A5",
+        "hi": "गेट A1-A5",
         "regional": null,
         "regional_script": null
       },
       "arrow_angle": 90,
+      "status": "closed",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_express",
+      "label": {
+        "en": "Airport Express",
+        "hi": "एयरपोर्ट एक्सप्रेस",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 315,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_radiology",
+      "dest_id": "d_forex",
       "label": {
-        "en": "Radiology",
-        "hi": "रेडियोलॉजी",
+        "en": "Currency Exchange",
+        "hi": "मुद्रा विनिमय",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 135,
+      "arrow_angle": 315,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_emergency",
+      "dest_id": "d_customs_exit",
       "label": {
-        "en": "Emergency",
-        "hi": "आपातकालीन",
+        "en": "Customs Exit",
+        "hi": "कस्टम निकास",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 90,
+      "arrow_angle": 315,
       "status": "open",
       "source": "permanent"
     }
@@ -76,9 +76,7 @@
   "knobs": {
     "n_entries": 4,
     "scripts": [
-      "en",
-      "hi",
-      "regional"
+      "hi"
     ],
     "perspective_deg": 24.69,
     "blur": 0.57,
@@ -89,5 +87,15 @@
     "jpeg_quality": 70,
     "template": "board_list"
   },
-  "closed_edges": []
+  "closed_edges": [
+    [
+      "j_pier_north",
+      "d_gates_a1"
+    ]
+  ],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

@@ -1,66 +1,66 @@
 {
-  "scene_id": "scene_railway_station_j_fob_direct_27619",
-  "venue_id": "railway_station",
-  "junction_id": "j_fob",
+  "scene_id": "scene_airport_terminal_j_pier_south_direct_27619",
+  "venue_id": "airport_terminal",
+  "junction_id": "j_pier_south",
   "heading": 315,
   "entries": [
     {
-      "dest_id": "d_p4",
+      "dest_id": "d_gates_a1",
       "label": {
-        "en": "Platform 4",
-        "hi": "प्लेटफ़ॉर्म 4",
-        "regional": null,
-        "regional_script": null
+        "en": "Gates A1-A5",
+        "hi": "गेट A1-A5",
+        "regional": "வாயில்கள் A1-A5",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 315,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_gates_b6",
+      "label": {
+        "en": "Gates B6-B10",
+        "hi": "गेट B6-B10",
+        "regional": "வாயில்கள் B6-B10",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_forex",
+      "label": {
+        "en": "Currency Exchange",
+        "hi": "मुद्रा विनिमय",
+        "regional": "நாணய மாற்று மையம்",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 315,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_gates_b1",
+      "label": {
+        "en": "Gates B1-B5",
+        "hi": "गेट B1-B5",
+        "regional": "வாயில்கள் B1-B5",
+        "regional_script": "Tamil"
       },
       "arrow_angle": 90,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_p6",
+      "dest_id": "d_lounge",
       "label": {
-        "en": "Platform 6",
-        "hi": "प्लेटफ़ॉर्म 6",
-        "regional": null,
-        "regional_script": null
+        "en": "Executive Lounge",
+        "hi": "विश्राम लाउंज",
+        "regional": "சிறப்பு ஓய்வறை",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 135,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_p2",
-      "label": {
-        "en": "Platform 2",
-        "hi": "प्लेटफ़ॉर्म 2",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 0,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_ticket",
-      "label": {
-        "en": "Ticket Counter",
-        "hi": "टिकट खिड़की",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 225,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_waiting",
-      "label": {
-        "en": "Waiting Hall",
-        "hi": "प्रतीक्षालय",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 225,
+      "arrow_angle": 270,
       "status": "open",
       "source": "permanent"
     }
@@ -124,7 +124,6 @@
   "knobs": {
     "n_entries": 5,
     "scripts": [
-      "en",
       "hi",
       "regional"
     ],
@@ -137,5 +136,10 @@
     "jpeg_quality": 92,
     "template": "board_list"
   },
-  "closed_edges": []
+  "closed_edges": [],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

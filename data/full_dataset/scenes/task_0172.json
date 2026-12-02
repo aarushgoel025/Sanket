@@ -1,28 +1,28 @@
 {
-  "scene_id": "scene_railway_station_j_fob_egocentric_65197",
-  "venue_id": "railway_station",
-  "junction_id": "j_fob",
+  "scene_id": "scene_airport_terminal_j_pier_south_egocentric_65197",
+  "venue_id": "airport_terminal",
+  "junction_id": "j_pier_south",
   "heading": 90,
   "entries": [
     {
-      "dest_id": "d_p3",
+      "dest_id": "d_gates_a1",
       "label": {
-        "en": "Platform 3",
-        "hi": "प्लेटफ़ॉर्म 3",
-        "regional": null,
-        "regional_script": null
+        "en": "Gates A1-A5",
+        "hi": "गेट A1-A5",
+        "regional": "வாயில்கள் A1-A5",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 270,
+      "arrow_angle": 180,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_p1",
+      "dest_id": "d_customs_exit",
       "label": {
-        "en": "Platform 1",
-        "hi": "प्लेटफ़ॉर्म 1",
-        "regional": null,
-        "regional_script": null
+        "en": "Customs Exit",
+        "hi": "कस्टम निकास",
+        "regional": "சுங்க வெளியேற்றம்",
+        "regional_script": "Tamil"
       },
       "arrow_angle": 180,
       "status": "open",
@@ -43,7 +43,6 @@
   "knobs": {
     "n_entries": 2,
     "scripts": [
-      "en",
       "hi",
       "regional"
     ],
@@ -56,5 +55,10 @@
     "jpeg_quality": 84,
     "template": "board_list"
   },
-  "closed_edges": []
+  "closed_edges": [],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

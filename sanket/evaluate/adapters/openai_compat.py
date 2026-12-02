@@ -8,12 +8,15 @@ import base64
 import logging
 import os
 import time
-from pathlib import Path
 
 import httpx
 from dotenv import load_dotenv
 
-from sanket.evaluate.adapters.base import BaseAdapter
+from sanket.evaluate.adapters.base import (
+    BaseAdapter,
+    detect_image_mime_type,
+    resolve_task_image_path,
+)
 from sanket.evaluate.prompts import build_prompt
 from sanket.schema import RawResponse, Task
 
@@ -21,7 +24,7 @@ logger = logging.getLogger(__name__)
 
 
 class OpenAICompatAdapter(BaseAdapter):
-    """Adapter querying OpenAI-compatible endpoints (e.g. OpenRouter)."""
+    """Adapter querying OpenAI-compatible endpoints (OpenRouter, Mistral AI, OpenAI, Groq)."""
 
     def __init__(
         self,
@@ -30,6 +33,7 @@ class OpenAICompatAdapter(BaseAdapter):
         rpm: int = 10,
         name: str = "openai_compat",
         api_key: str | None = None,
+        api_key_env: str | None = None,
         timeout: float = 60.0,
     ) -> None:
         """Initialize OpenAI-compatible adapter.
@@ -40,25 +44,46 @@ class OpenAICompatAdapter(BaseAdapter):
             rpm: Requests per minute throttle limit.
             name: Model name.
             api_key: Optional explicit API key.
+            api_key_env: Optional explicit environment variable name for API key lookup.
             timeout: HTTP request timeout in seconds.
         """
         super().__init__(model_id=model_id, rpm=rpm, name=name)
         self.base_url = base_url.rstrip("/")
         self.timeout = timeout
+        self.api_key_env = api_key_env
         load_dotenv()
-        self._api_key = (
-            api_key or os.environ.get("OPENROUTER_API_KEY") or os.environ.get("OPENAI_API_KEY")
+        self._api_key = api_key or self._lookup_env_key()
+
+    def _lookup_env_key(self) -> str | None:
+        """Resolve API key from explicit env var or provider-specific defaults."""
+        if self.api_key_env:
+            val = os.environ.get(self.api_key_env)
+            if val:
+                return val
+        if "mistral.ai" in self.base_url.lower():
+            return os.environ.get("MISTRAL_API_KEY")
+        if "openrouter.ai" in self.base_url.lower():
+            return os.environ.get("OPENROUTER_API_KEY") or os.environ.get("OPENAI_API_KEY")
+        return (
+            os.environ.get("OPENAI_API_KEY")
+            or os.environ.get("OPENROUTER_API_KEY")
+            or os.environ.get("MISTRAL_API_KEY")
         )
 
     def _get_api_key(self) -> str:
         """Retrieve API key from instance or environment."""
         if not self._api_key:
             load_dotenv()
-            self._api_key = os.environ.get("OPENROUTER_API_KEY") or os.environ.get("OPENAI_API_KEY")
+            self._api_key = self._lookup_env_key()
         if not self._api_key:
+            expected = self.api_key_env or (
+                "MISTRAL_API_KEY"
+                if "mistral.ai" in self.base_url.lower()
+                else "OPENROUTER_API_KEY or OPENAI_API_KEY"
+            )
             raise ValueError(
-                "API key not set for OpenAI-compatible endpoint. "
-                "Set OPENROUTER_API_KEY or OPENAI_API_KEY in environment."
+                f"API key not set for OpenAI-compatible endpoint ({self.base_url}). "
+                f"Set {expected} in environment."
             )
         return self._api_key
 
@@ -77,17 +102,10 @@ class OpenAICompatAdapter(BaseAdapter):
         prompt_text = build_prompt(task, mode=mode, version=prompt_version)
 
         if mode == "image":
-            img_path = Path(task.image_path)
-            if not img_path.exists():
-                candidate = Path("data/real_photos") / img_path
-                if candidate.exists():
-                    img_path = candidate
-                else:
-                    candidate2 = Path("data/real_photos/images") / img_path.name
-                    if candidate2.exists():
-                        img_path = candidate2
+            img_path = resolve_task_image_path(task.image_path)
             if not img_path.exists():
                 raise FileNotFoundError(f"Image not found at {task.image_path}")
+            mime_type = detect_image_mime_type(img_path)
             b64_image = base64.b64encode(img_path.read_bytes()).decode("utf-8")
             messages = [
                 {
@@ -96,7 +114,7 @@ class OpenAICompatAdapter(BaseAdapter):
                         {"type": "text", "text": prompt_text},
                         {
                             "type": "image_url",
-                            "image_url": {"url": f"data:image/png;base64,{b64_image}"},
+                            "image_url": {"url": f"data:{mime_type};base64,{b64_image}"},
                         },
                     ],
                 }

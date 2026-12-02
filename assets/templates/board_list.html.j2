@@ -27,6 +27,20 @@
   font-weight: bold;
   font-style: normal;
 }
+{% if font_noto_tamil %}
+@font-face {
+  font-family: 'Noto Sans Tamil';
+  src: url('{{ font_noto_tamil }}') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Noto Sans Tamil';
+  src: url('{{ font_noto_tamil_bold }}') format('truetype');
+  font-weight: bold;
+  font-style: normal;
+}
+{% endif %}
 
 * {
   box-sizing: border-box;
@@ -38,8 +52,8 @@ body {
   width: 1280px;
   height: 720px;
   overflow: hidden;
-  background-color: #E2E6EA;
-  font-family: 'Noto Sans', 'Noto Sans Devanagari', sans-serif;
+  background: radial-gradient(circle at 25% 20%, #EBEEF2 0%, #D5DCE3 55%, #C4CDD6 100%);
+  font-family: 'Noto Sans', 'Noto Sans Devanagari', 'Noto Sans Tamil', sans-serif;
   display: flex;
   justify-content: {% if notice_entries %}flex-start{% else %}center{% endif %};
   align-items: center;
@@ -49,12 +63,14 @@ body {
 
 #board {
   width: {% if notice_entries %}830px{% else %}900px{% endif %};
-  min-height: 520px;
-  background-color: {{ board_bg | default('#12355B') }};
+  min-height: 460px;
+  max-height: 670px;
+  background: linear-gradient(165deg, {{ board_bg | default('#12355B') }} 0%, rgba(12, 24, 38, 0.96) 100%);
   color: #FFFFFF;
   border-radius: 12px;
-  padding: 24px 32px;
-  box-shadow: 0 16px 36px rgba(0,0,0,0.35);
+  border: 3px solid rgba(255,255,255,0.22);
+  padding: {% if permanent_entries|length > 5 %}16px 28px{% else %}22px 32px{% endif %};
+  box-shadow: 0 22px 44px rgba(0,0,0,0.42), inset 0 1px 0 rgba(255,255,255,0.2);
   display: flex;
   flex-direction: column;
   position: relative;
@@ -63,8 +79,8 @@ body {
 
 .board-header {
   border-bottom: 2px solid rgba(255,255,255,0.25);
-  padding-bottom: 12px;
-  margin-bottom: 16px;
+  padding-bottom: {% if permanent_entries|length > 5 %}8px{% else %}12px{% endif %};
+  margin-bottom: {% if permanent_entries|length > 5 %}10px{% else %}16px{% endif %};
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -80,23 +96,23 @@ body {
 .entries-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: {% if permanent_entries|length > 5 %}7px{% else %}12px{% endif %};
   flex: 1;
 }
 
 .entry-row {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: {% if permanent_entries|length > 5 %}16px{% else %}24px{% endif %};
   background-color: rgba(255,255,255,0.06);
   border-radius: 8px;
-  padding: 10px 18px;
+  padding: {% if permanent_entries|length > 5 %}6px 14px{% else %}10px 18px{% endif %};
   position: relative;
 }
 
 .arrow-container {
-  width: 52px;
-  height: 52px;
+  width: {% if permanent_entries|length > 5 %}42px{% else %}52px{% endif %};
+  height: {% if permanent_entries|length > 5 %}42px{% else %}52px{% endif %};
   display: flex;
   justify-content: center;
   align-items: center;
@@ -104,30 +120,44 @@ body {
 }
 
 .arrow-svg {
-  width: 48px;
-  height: 48px;
+  width: {% if permanent_entries|length > 5 %}38px{% else %}48px{% endif %};
+  height: {% if permanent_entries|length > 5 %}38px{% else %}48px{% endif %};
   display: block;
 }
 
 .label-container {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: {% if permanent_entries|length > 5 %}2px{% else %}4px{% endif %};
   flex: 1;
 }
 
+.sub-scripts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 14px;
+}
+
 .dest-en {
-  font-size: 22px;
+  font-size: {% if permanent_entries|length > 5 %}19px{% else %}22px{% endif %};
   font-weight: bold;
   color: #FFFFFF;
-  line-height: 1.2;
+  line-height: 1.15;
 }
 
 .dest-hi {
-  font-size: 19px;
+  font-size: {% if permanent_entries|length > 5 %}16px{% else %}19px{% endif %};
   font-family: 'Noto Sans Devanagari', sans-serif;
   color: #E0E7FF;
-  line-height: 1.2;
+  line-height: 1.15;
+}
+
+.dest-regional {
+  font-size: {% if permanent_entries|length > 5 %}15px{% else %}17px{% endif %};
+  font-family: 'Noto Sans Tamil', sans-serif;
+  color: #FDE68A;
+  line-height: 1.15;
 }
 
 .icon-container {
@@ -261,9 +291,18 @@ body {
       </div>
 
       <div class="label-container" data-role="label" data-dest-id="{{ entry.dest_id }}">
+        {% if show_en or not (entry.label.hi or entry.label.regional) %}
         <div class="dest-en">{{ entry.label.en }}</div>
-        {% if entry.label.hi %}
-        <div class="dest-hi">{{ entry.label.hi }}</div>
+        {% endif %}
+        {% if entry.label.hi or entry.label.regional %}
+        <div class="sub-scripts">
+          {% if entry.label.hi %}
+          <div class="dest-hi">{{ entry.label.hi }}</div>
+          {% endif %}
+          {% if entry.label.regional %}
+          <div class="dest-regional">{{ entry.label.regional }}</div>
+          {% endif %}
+        </div>
         {% endif %}
       </div>
 
@@ -288,9 +327,14 @@ body {
       <polyline points="12,22 24,10 36,22" fill="none" stroke="#111111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
     <div class="label-container" data-role="label" data-dest-id="{{ notice.dest_id }}">
+      {% if show_en or not (notice.label.hi or notice.label.regional) %}
       <div class="dest-en" style="color: #111111;">{{ notice.label.en }}</div>
+      {% endif %}
       {% if notice.label.hi %}
       <div class="dest-hi" style="color: #222222;">{{ notice.label.hi }}</div>
+      {% endif %}
+      {% if notice.label.regional %}
+      <div class="dest-regional" style="color: #333333;">{{ notice.label.regional }}</div>
       {% endif %}
     </div>
   </div>

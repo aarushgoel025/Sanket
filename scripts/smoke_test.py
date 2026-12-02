@@ -27,9 +27,11 @@ from sanket.generator.renderer import render_scene
 from sanket.generator.scene_builder import build_scene, sample_knobs
 from sanket.graph.venue import load_venue
 from sanket.questions.templates import make_task
-from sanket.schema import Receipt, Task
+from sanket.schema import Task
 from sanket.verify.fidelity import fidelity_ok
 from sanket.verify.independent import independent_answer
+from sanket.verify.pixel_verify import pixel_ok
+from sanket.verify.receipt import build_receipt
 from sanket.verify.visibility import visibility_ok
 
 QUESTION_TYPES = ["DIRECT", "BINDING", "CLOSURE", "OVERRIDE", "EGOCENTRIC", "ABSENT"]
@@ -91,8 +93,8 @@ def run_smoke_test(out_dir: Path | str = "data/smoke_test") -> list[Task]:
             rng=rng,
             task_id=task_id,
             seed=seed,
-            image_path=str(final_png),
-            scene_path=str(scene_path),
+            image_path=final_png.as_posix(),
+            scene_path=scene_path.as_posix(),
         )
 
         # 6. Independent Dual-Path Verification
@@ -113,13 +115,18 @@ def run_smoke_test(out_dir: Path | str = "data/smoke_test") -> list[Task]:
                 f"[{task_id}] Target visibility check failed (ratio={vis_ratio:.2f})."
             )
 
-        task.receipt = Receipt(
+        pix_ok, pix_contrast, pix_reason = pixel_ok(final_png, sb.scene, task, aug_geo)
+        if not pix_ok:
+            raise RuntimeError(f"[{task_id}] Pixel verification failed: {pix_reason}")
+
+        task.receipt = build_receipt(
+            task=task,
+            scene=sb.scene,
             solver_answer=task.gold,
             independent_answer=indep_ans,
-            agree=agree,
-            fidelity_ok=fid_ok,
-            visibility_ok=vis_ok,
-            evidence_visible_ratio=vis_ratio,
+            fidelity=(fid_ok, fid_reason),
+            visibility=(vis_ok, vis_ratio),
+            pixel=(pix_ok, pix_contrast, pix_reason),
             blind_correct_rate=0.0,
             blind_rejected=False,
             human_audit="unaudited",

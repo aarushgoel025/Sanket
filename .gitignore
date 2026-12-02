@@ -3,27 +3,41 @@
 .env.*
 !.env.example
 
-# Cache and build artifacts
+# Cache, bytecode, and test/lint artifacts
 __pycache__/
 *.py[cod]
 *$py.class
 .pytest_cache/
 .ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
 *.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.log
 
 # Virtual environments
 .venv/
 venv/
 ENV/
 
-# Data cache (keep .gitkeep)
+# Generated runtime caches & temp smoke outputs (keep .gitkeep)
 data/cache/*
 !data/cache/.gitkeep
 data/generated/
+data/smoke_test/
 
 # Frontend dependencies and builds
 frontend/node_modules/
 frontend/.tmp/
 frontend/dist/
 build/
+dist/
 *.egg-info/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

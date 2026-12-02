@@ -24,7 +24,7 @@ Project rules for everyone on the team and for every AI agent. Place at `docs/ru
 
 ## 3. Code rules
 
-13. Python 3.11, type hints on public functions, `ruff` clean.
+13. Python 3.12+, type hints on public functions, `ruff` clean.
 14. Data models live only in `sanket/schema.py`.
 15. Functions do one thing; modules stay under about 300 lines.
 16. Errors carry context (task id, path, model id); no bare `except`, no silent fallback.

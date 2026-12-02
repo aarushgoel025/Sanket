@@ -1,28 +1,28 @@
 {
-  "scene_id": "scene_hospital_j_atrium_closure_69940",
-  "venue_id": "hospital",
-  "junction_id": "j_atrium",
+  "scene_id": "scene_metro_interchange_j_blue_concourse_closure_69940",
+  "venue_id": "metro_interchange",
+  "junction_id": "j_blue_concourse",
   "heading": 225,
   "entries": [
     {
-      "dest_id": "d_emergency",
+      "dest_id": "d_blue_west",
       "label": {
-        "en": "Emergency",
-        "hi": "आपातकालीन",
-        "regional": null,
-        "regional_script": null
+        "en": "Blue Line Westbound",
+        "hi": "ब्लू लाइन पश्चिम दिशा",
+        "regional": "நீல வழித்தடம் மேற்கு",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 45,
+      "arrow_angle": 270,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_canteen",
+      "dest_id": "d_blue_east",
       "label": {
-        "en": "Canteen",
-        "hi": "कैंटीन",
-        "regional": null,
-        "regional_script": null
+        "en": "Blue Line Eastbound",
+        "hi": "ब्लू लाइन पूर्व दिशा",
+        "regional": "நீல வழித்தடம் கிழக்கு",
+        "regional_script": "Tamil"
       },
       "arrow_angle": 225,
       "status": "closed",
@@ -80,7 +80,8 @@
     "n_entries": 2,
     "scripts": [
       "en",
-      "hi"
+      "hi",
+      "regional"
     ],
     "perspective_deg": 3.54,
     "blur": 1.85,
@@ -93,8 +94,13 @@
   },
   "closed_edges": [
     [
-      "j_corridor_east",
-      "d_canteen"
+      "j_blue_concourse",
+      "d_blue_east"
     ]
-  ]
+  ],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

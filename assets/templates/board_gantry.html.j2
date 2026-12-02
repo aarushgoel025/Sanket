@@ -27,6 +27,20 @@
   font-weight: bold;
   font-style: normal;
 }
+{% if font_noto_tamil %}
+@font-face {
+  font-family: 'Noto Sans Tamil';
+  src: url('{{ font_noto_tamil }}') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Noto Sans Tamil';
+  src: url('{{ font_noto_tamil_bold }}') format('truetype');
+  font-weight: bold;
+  font-style: normal;
+}
+{% endif %}
 
 * {
   box-sizing: border-box;
@@ -38,8 +52,8 @@ body {
   width: 1280px;
   height: 720px;
   overflow: hidden;
-  background-color: #DDE2E6;
-  font-family: 'Noto Sans', 'Noto Sans Devanagari', sans-serif;
+  background: radial-gradient(circle at 50% 10%, #E7ECF0 0%, #CFD6DD 65%, #BCC5CE 100%);
+  font-family: 'Noto Sans', 'Noto Sans Devanagari', 'Noto Sans Tamil', sans-serif;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
@@ -62,12 +76,12 @@ body {
 #board {
   width: {% if notice_entries %}840px{% else %}1180px{% endif %};
   min-height: 440px;
-  background-color: {{ board_bg | default('#2E3338') }};
+  background: linear-gradient(175deg, {{ board_bg | default('#2E3338') }} 0%, rgba(15, 23, 34, 0.97) 100%);
   color: #FFFFFF;
   border: 4px solid #495057;
   border-radius: 10px;
   padding: 24px 32px;
-  box-shadow: 0 20px 40px rgba(0,0,0,0.45);
+  box-shadow: 0 22px 44px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.18);
   display: flex;
   flex-direction: column;
   position: relative;
@@ -141,6 +155,13 @@ body {
   font-size: 18px;
   font-family: 'Noto Sans Devanagari', sans-serif;
   color: #F8F9FA;
+  line-height: 1.2;
+}
+
+.dest-regional {
+  font-size: 16px;
+  font-family: 'Noto Sans Tamil', sans-serif;
+  color: #FDE68A;
   line-height: 1.2;
 }
 
@@ -246,9 +267,14 @@ body {
       </div>
 
       <div class="label-container" data-role="label" data-dest-id="{{ entry.dest_id }}">
+        {% if show_en or not (entry.label.hi or entry.label.regional) %}
         <div class="dest-en">{{ entry.label.en }}</div>
+        {% endif %}
         {% if entry.label.hi %}
         <div class="dest-hi">{{ entry.label.hi }}</div>
+        {% endif %}
+        {% if entry.label.regional %}
+        <div class="dest-regional">{{ entry.label.regional }}</div>
         {% endif %}
       </div>
 
@@ -273,9 +299,14 @@ body {
       <polyline points="12,22 24,10 36,22" fill="none" stroke="#111111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
     <div class="label-container" data-role="label" data-dest-id="{{ notice.dest_id }}">
+      {% if show_en or not (notice.label.hi or notice.label.regional) %}
       <div class="dest-en" style="color: #111111;">{{ notice.label.en }}</div>
+      {% endif %}
       {% if notice.label.hi %}
       <div class="dest-hi" style="color: #222222;">{{ notice.label.hi }}</div>
+      {% endif %}
+      {% if notice.label.regional %}
+      <div class="dest-regional" style="color: #333333;">{{ notice.label.regional }}</div>
       {% endif %}
     </div>
   </div>

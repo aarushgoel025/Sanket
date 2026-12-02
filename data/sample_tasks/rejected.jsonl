@@ -1,1 +1,4 @@
-{"details": "gold 'LEFT' reached 25% cap (1) for type 'BINDING'", "qtype": "BINDING", "reason": "imbalanced", "seed": 22677781, "task_id": "task_0013"}
+{"details": "blind_rate=0.6667 >= 0.5", "qtype": "CLOSURE", "reason": "blind_test_fail", "seed": 313418192, "task_id": "task_0030"}
+{"details": "blind_rate=0.6667 >= 0.5", "qtype": "BINDING", "reason": "blind_test_fail", "seed": 1778894778, "task_id": "task_0043"}
+{"details": "gold 'RIGHT' reached 25% cap (1) for type 'MULTI_HOP'", "qtype": "MULTI_HOP", "reason": "imbalanced", "seed": 354614058, "task_id": "task_0020"}
+{"details": "gold 'RIGHT' reached 25% cap (1) for type 'MULTI_HOP'", "qtype": "MULTI_HOP", "reason": "imbalanced", "seed": 2227987160, "task_id": "task_0027"}

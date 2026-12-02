@@ -1,26 +1,14 @@
 {
-  "scene_id": "scene_railway_station_j_exit_hall_direct_48635",
-  "venue_id": "railway_station",
-  "junction_id": "j_exit_hall",
+  "scene_id": "scene_hospital_j_corridor_east_absent_71739",
+  "venue_id": "hospital",
+  "junction_id": "j_corridor_east",
   "heading": 135,
   "entries": [
     {
-      "dest_id": "d_p5",
+      "dest_id": "d_pharmacy",
       "label": {
-        "en": "Platform 5",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 225,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_p2",
-      "label": {
-        "en": "Platform 2",
-        "hi": null,
+        "en": "Pharmacy",
+        "hi": "दवाखाना",
         "regional": null,
         "regional_script": null
       },
@@ -32,7 +20,19 @@
       "dest_id": "d_lift",
       "label": {
         "en": "Lift",
-        "hi": null,
+        "hi": "लिफ्ट",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 270,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_exit",
+      "label": {
+        "en": "Main Exit",
+        "hi": "निकास",
         "regional": null,
         "regional_script": null
       },
@@ -45,9 +45,9 @@
     {
       "id": "distractor_1",
       "kind": "number",
-      "content": "Sign ID: #402",
+      "content": "Gate 18",
       "position": [
-        0.56,
+        0.32,
         0.04
       ]
     }
@@ -55,7 +55,8 @@
   "knobs": {
     "n_entries": 3,
     "scripts": [
-      "en"
+      "en",
+      "hi"
     ],
     "perspective_deg": 1.62,
     "blur": 0.86,
@@ -66,5 +67,10 @@
     "jpeg_quality": 72,
     "template": "board_list"
   },
-  "closed_edges": []
+  "closed_edges": [],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

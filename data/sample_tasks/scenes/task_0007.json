@@ -1,26 +1,26 @@
 {
-  "scene_id": "scene_hospital_j_corridor_east_binding_89616",
+  "scene_id": "scene_hospital_j_atrium_direct_89616",
   "venue_id": "hospital",
-  "junction_id": "j_corridor_east",
-  "heading": 45,
+  "junction_id": "j_atrium",
+  "heading": 135,
   "entries": [
-    {
-      "dest_id": "d_radiology",
-      "label": {
-        "en": "Radiology",
-        "hi": "रेडियोलॉजी",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 270,
-      "status": "open",
-      "source": "permanent"
-    },
     {
       "dest_id": "d_emergency",
       "label": {
         "en": "Emergency",
-        "hi": "आपातकालीन",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 135,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_lab",
+      "label": {
+        "en": "Pathology Lab",
+        "hi": null,
         "regional": null,
         "regional_script": null
       },
@@ -29,10 +29,10 @@
       "source": "permanent"
     },
     {
-      "dest_id": "d_lift",
+      "dest_id": "d_pharmacy",
       "label": {
-        "en": "Lift",
-        "hi": "लिफ्ट",
+        "en": "Pharmacy",
+        "hi": null,
         "regional": null,
         "regional_script": null
       },
@@ -44,23 +44,11 @@
       "dest_id": "d_exit",
       "label": {
         "en": "Main Exit",
-        "hi": "निकास",
+        "hi": null,
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 225,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_lab",
-      "label": {
-        "en": "Pathology Lab",
-        "hi": "जांच प्रयोगशाला",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 270,
+      "arrow_angle": 90,
       "status": "open",
       "source": "permanent"
     },
@@ -68,11 +56,11 @@
       "dest_id": "d_reception",
       "label": {
         "en": "Reception",
-        "hi": "स्वागत कक्ष",
+        "hi": null,
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 225,
+      "arrow_angle": 45,
       "status": "open",
       "source": "permanent"
     },
@@ -80,11 +68,23 @@
       "dest_id": "d_opd",
       "label": {
         "en": "OPD",
-        "hi": "बाह्य रोगी विभाग",
+        "hi": null,
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 225,
+      "arrow_angle": 135,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_lift",
+      "label": {
+        "en": "Lift",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 315,
       "status": "open",
       "source": "permanent"
     }
@@ -130,18 +130,21 @@
   "knobs": {
     "n_entries": 7,
     "scripts": [
-      "en",
-      "hi",
-      "regional"
+      "en"
     ],
-    "perspective_deg": 22.61,
-    "blur": 0.96,
-    "noise": 0.0027,
-    "lighting": 0.28,
+    "perspective_deg": 16.77,
+    "blur": 2.26,
+    "noise": 0.0231,
+    "lighting": 0.02,
     "clutter": 4,
     "occlusion": 0.064,
-    "jpeg_quality": 65,
-    "template": "board_grid"
+    "jpeg_quality": 85,
+    "template": "board_list"
   },
-  "closed_edges": []
+  "closed_edges": [],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

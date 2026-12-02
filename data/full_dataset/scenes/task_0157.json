@@ -1,122 +1,140 @@
 {
-  "scene_id": "scene_railway_station_j_fob_binding_79026",
-  "venue_id": "railway_station",
-  "junction_id": "j_fob",
-  "heading": 315,
+  "scene_id": "scene_metro_interchange_j_magenta_concourse_override_82509",
+  "venue_id": "metro_interchange",
+  "junction_id": "j_magenta_concourse",
+  "heading": 225,
   "entries": [
     {
-      "dest_id": "d_p2",
+      "dest_id": "d_magenta_south",
       "label": {
-        "en": "Platform 2",
-        "hi": "प्लेटफ़ॉर्म 2",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 0,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_p5",
-      "label": {
-        "en": "Platform 5",
-        "hi": "प्लेटफ़ॉर्म 5",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 135,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_p6",
-      "label": {
-        "en": "Platform 6",
-        "hi": "प्लेटफ़ॉर्म 6",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 135,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_p4",
-      "label": {
-        "en": "Platform 4",
-        "hi": "प्लेटफ़ॉर्म 4",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 90,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_p3",
-      "label": {
-        "en": "Platform 3",
-        "hi": "प्लेटफ़ॉर्म 3",
+        "en": "Magenta Line Southbound",
+        "hi": "मैजेंटा लाइन दक्षिण दिशा",
         "regional": null,
         "regional_script": null
       },
       "arrow_angle": 45,
       "status": "open",
       "source": "permanent"
+    },
+    {
+      "dest_id": "d_tvm",
+      "label": {
+        "en": "Ticket Vending",
+        "hi": "टिकट मशीन",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 270,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_gate2",
+      "label": {
+        "en": "Gate 2 Bus Bay",
+        "hi": "गेट 2 बस बे",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 225,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_restroom",
+      "label": {
+        "en": "Restrooms",
+        "hi": "प्रसाधन कक्ष",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 270,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_tvm",
+      "label": {
+        "en": "Ticket Vending",
+        "hi": "टिकट मशीन",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 225,
+      "status": "open",
+      "source": "temporary_notice"
     }
   ],
   "distractors": [
     {
       "id": "distractor_1",
-      "kind": "ad",
-      "content": "Sanket Water - 100% Pure & Safe",
+      "kind": "text",
+      "content": "Queue here",
       "position": [
-        0.84,
-        0.92
+        0.68,
+        0.04
       ]
     },
     {
       "id": "distractor_2",
       "kind": "icon",
-      "content": "fire_extinguisher",
+      "content": "wifi",
       "position": [
-        0.1,
-        0.92
+        0.8,
+        0.04
       ]
     },
     {
       "id": "distractor_3",
-      "kind": "text",
-      "content": "Silence zone",
+      "kind": "ad",
+      "content": "City Transit Card - Tap & Go",
       "position": [
-        0.22,
-        0.92
+        0.92,
+        0.04
       ]
     },
     {
       "id": "distractor_4",
-      "kind": "number",
-      "content": "Terminal 2",
+      "kind": "text",
+      "content": "Luggage inspection mandatory",
       "position": [
-        0.94,
-        0.92
+        0.56,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_5",
+      "kind": "icon",
+      "content": "dustbin",
+      "position": [
+        0.2,
+        0.04
       ]
     }
   ],
   "knobs": {
-    "n_entries": 5,
+    "n_entries": 4,
     "scripts": [
-      "en",
       "hi"
     ],
-    "perspective_deg": 1.79,
-    "blur": 1.64,
-    "noise": 0.0229,
-    "lighting": 0.06,
-    "clutter": 4,
+    "perspective_deg": 14.91,
+    "blur": 0.18,
+    "noise": 0.0393,
+    "lighting": 0.15,
+    "clutter": 5,
     "occlusion": 0.108,
-    "jpeg_quality": 94,
-    "template": "board_gantry"
+    "jpeg_quality": 65,
+    "template": "board_list"
   },
-  "closed_edges": []
+  "closed_edges": [
+    [
+      "j_interchange_hub",
+      "j_gate_hall"
+    ]
+  ],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

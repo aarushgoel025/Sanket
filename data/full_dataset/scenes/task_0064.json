@@ -1,30 +1,54 @@
 {
-  "scene_id": "scene_railway_station_j_exit_hall_egocentric_13877",
-  "venue_id": "railway_station",
-  "junction_id": "j_exit_hall",
+  "scene_id": "scene_hospital_j_corridor_east_binding_62113",
+  "venue_id": "hospital",
+  "junction_id": "j_corridor_east",
   "heading": 45,
   "entries": [
     {
-      "dest_id": "d_p1",
+      "dest_id": "d_lab",
       "label": {
-        "en": "Platform 1",
-        "hi": null,
+        "en": "Pathology Lab",
+        "hi": "जांच प्रयोगशाला",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 225,
+      "arrow_angle": 270,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_exit",
+      "dest_id": "d_radiology",
       "label": {
-        "en": "Main Exit",
-        "hi": null,
+        "en": "Radiology",
+        "hi": "रेडियोलॉजी",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 90,
+      "arrow_angle": 270,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_canteen",
+      "label": {
+        "en": "Canteen",
+        "hi": "कैंटीन",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 45,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_opd",
+      "label": {
+        "en": "OPD",
+        "hi": "बाह्य रोगी विभाग",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 225,
       "status": "open",
       "source": "permanent"
     }
@@ -33,10 +57,10 @@
     {
       "id": "distractor_1",
       "kind": "text",
-      "content": "Silence zone",
+      "content": "Do not lean against glass",
       "position": [
-        0.92,
-        0.04
+        0.35,
+        0.92
       ]
     },
     {
@@ -44,24 +68,25 @@
       "kind": "icon",
       "content": "escalator",
       "position": [
-        0.2,
-        0.04
+        0.72,
+        0.92
       ]
     },
     {
       "id": "distractor_3",
-      "kind": "text",
-      "content": "Do not lean against glass",
+      "kind": "icon",
+      "content": "first_aid",
       "position": [
-        0.56,
-        0.04
+        0.22,
+        0.92
       ]
     }
   ],
   "knobs": {
-    "n_entries": 2,
+    "n_entries": 4,
     "scripts": [
-      "en"
+      "en",
+      "hi"
     ],
     "perspective_deg": 11.85,
     "blur": 1.5,
@@ -70,7 +95,12 @@
     "clutter": 3,
     "occlusion": 0.095,
     "jpeg_quality": 80,
-    "template": "board_list"
+    "template": "board_gantry"
   },
-  "closed_edges": []
+  "closed_edges": [],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

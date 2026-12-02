@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face {
+  font-family: 'Noto Sans';
+  src: url('{{ font_noto_sans }}') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Noto Sans';
+  src: url('{{ font_noto_sans_bold }}') format('truetype');
+  font-weight: bold;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Noto Sans Devanagari';
+  src: url('{{ font_noto_devanagari }}') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Noto Sans Devanagari';
+  src: url('{{ font_noto_devanagari_bold }}') format('truetype');
+  font-weight: bold;
+  font-style: normal;
+}
+{% if font_noto_tamil %}
+@font-face {
+  font-family: 'Noto Sans Tamil';
+  src: url('{{ font_noto_tamil }}') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Noto Sans Tamil';
+  src: url('{{ font_noto_tamil_bold }}') format('truetype');
+  font-weight: bold;
+  font-style: normal;
+}
+{% endif %}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  width: 1280px;
+  height: 720px;
+  overflow: hidden;
+  background: radial-gradient(circle at 30% 15%, #EBEEF2 0%, #D4DCE3 65%, #C1CBD4 100%);
+  font-family: 'Noto Sans', 'Noto Sans Devanagari', 'Noto Sans Tamil', sans-serif;
+  padding: 28px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  position: relative;
+}
+
+.hop-panel {
+  background: linear-gradient(165deg, {{ board_bg | default('#12355B') }} 0%, rgba(12, 24, 38, 0.96) 100%);
+  color: #FFFFFF;
+  border-radius: 12px;
+  border: 3px solid rgba(255,255,255,0.22);
+  padding: 16px 22px;
+  box-shadow: 0 14px 30px rgba(0,0,0,0.34);
+  position: relative;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid rgba(255,255,255,0.22);
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+}
+
+.panel-title {
+  font-size: 16px;
+  font-weight: bold;
+  letter-spacing: 0.8px;
+  color: #F8FAFC;
+}
+
+.panel-tag {
+  background: rgba(255,255,255,0.16);
+  color: #FDE68A;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.hop1-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.boards-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  flex: 1;
+}
+
+.entry-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.entry-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background-color: rgba(255,255,255,0.08);
+  border-radius: 8px;
+  padding: 8px 12px;
+  position: relative;
+}
+
+.arrow-container {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.arrow-svg {
+  width: 36px;
+  height: 36px;
+  display: block;
+}
+
+.label-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+
+.dest-en { font-size: 16px; font-weight: bold; color: #FFFFFF; line-height: 1.15; }
+.dest-hi { font-size: 14px; font-family: 'Noto Sans Devanagari', sans-serif; color: #E0E7FF; line-height: 1.15; }
+.dest-regional { font-size: 13px; font-family: 'Noto Sans Tamil', sans-serif; color: #FDE68A; line-height: 1.15; }
+
+.closed-mark-container {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(179, 38, 30, 0.30);
+  border: 2px solid #B3261E;
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 20;
+}
+
+.closed-badge {
+  background-color: #B3261E;
+  color: #FFFFFF;
+  font-weight: bold;
+  font-size: 13px;
+  padding: 3px 10px;
+  border-radius: 4px;
+}
+
+.synthetic-mark {
+  position: absolute;
+  bottom: 8px;
+  right: 16px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: rgba(255,255,255,0.45);
+  font-weight: bold;
+}
+
+.distractor-elem {
+  position: absolute;
+  z-index: 100;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 5px 10px;
+  border-radius: 6px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.16);
+  transform: translate(-50%, -50%);
+}
+.distractor-ad { background: #FFF3CD; color: #856404; border: 1px solid #FFEBAA; }
+.distractor-number { background: #D1ECF1; color: #0C5460; border: 1px solid #BEE5EB; }
+.distractor-icon { background: #E2E3E5; color: #383D41; border: 1px solid #D6D8DB; }
+.distractor-text { background: #F8D7DA; color: #721C24; border: 1px solid #F5C6CB; }
+</style>
+</head>
+<body>
+
+<div class="hop-panel">
+  <div class="panel-header">
+    <div class="panel-title">BOARD 1 — {{ venue.name }} ({{ scene.hop1_junction_name or 'Concourse Directory' }})</div>
+    <span class="panel-tag">STEP 1: SELECT TRANSFER ZONE</span>
+  </div>
+  <div class="hop1-grid">
+    {% for entry in scene.board1_entries %}
+    <div class="entry-row" data-role="hop1_entry" data-dest-id="{{ entry.dest_id }}">
+      <div class="arrow-container">
+        <svg class="arrow-svg" viewBox="0 0 48 48" style="transform: rotate({{ entry.arrow_angle }}deg);">
+          <line x1="24" y1="42" x2="24" y2="10" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+          <polyline points="12,22 24,10 36,22" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="label-container">
+        {% if show_en or not (entry.label.hi or entry.label.regional) %}
+        <div class="dest-en">{{ entry.label.en }}</div>
+        {% endif %}
+        {% if entry.label.hi %}
+        <div class="dest-hi">{{ entry.label.hi }}</div>
+        {% endif %}
+        {% if entry.label.regional %}
+        <div class="dest-regional">{{ entry.label.regional }}</div>
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+{% set active_right = ((scene.entries|length + scene.heading) % 2 == 0) %}
+<div class="boards-row">
+  {% if active_right %}
+    {# Left: Branch decoy board 2A #}
+    <div class="hop-panel">
+      <div class="panel-header">
+        <div class="panel-title">BOARD 2A — {{ scene.branch_board_name or 'Alternate Zone' }}</div>
+        <span class="panel-tag">ARRIVAL CORRIDOR VIEW</span>
+      </div>
+      <div class="entry-list">
+        {% for entry in scene.branch_entries %}
+        <div class="entry-row" data-role="branch_entry">
+          <div class="arrow-container">
+            <svg class="arrow-svg" viewBox="0 0 48 48" style="transform: rotate({{ entry.arrow_angle }}deg);">
+              <line x1="24" y1="42" x2="24" y2="10" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+              <polyline points="12,22 24,10 36,22" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="label-container">
+            {% if show_en or not (entry.label.hi or entry.label.regional) %}
+            <div class="dest-en">{{ entry.label.en }}</div>
+            {% endif %}
+            {% if entry.label.hi %}
+            <div class="dest-hi">{{ entry.label.hi }}</div>
+            {% endif %}
+            {% if entry.label.regional %}
+            <div class="dest-regional">{{ entry.label.regional }}</div>
+            {% endif %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+
+  {# Active target zone board #}
+  <div id="board" class="hop-panel">
+    <div class="panel-header">
+      <div class="panel-title">BOARD {{ '2B' if active_right else '2A' }} — {{ scene.active_board_name or 'Zone Signboard' }}</div>
+      <span class="panel-tag">ARRIVAL CORRIDOR VIEW</span>
+    </div>
+    <div class="entry-list">
+      {% for entry in permanent_entries %}
+      <div class="entry-row" data-role="entry" data-dest-id="{{ entry.dest_id }}">
+        <div class="arrow-container">
+          <svg class="arrow-svg" viewBox="0 0 48 48" data-role="arrow" data-dest-id="{{ entry.dest_id }}" data-angle="{{ entry.arrow_angle }}" style="transform: rotate({{ entry.arrow_angle }}deg);">
+            <line x1="24" y1="42" x2="24" y2="10" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+            <polyline points="12,22 24,10 36,22" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="label-container" data-role="label" data-dest-id="{{ entry.dest_id }}">
+          {% if show_en or not (entry.label.hi or entry.label.regional) %}
+          <div class="dest-en">{{ entry.label.en }}</div>
+          {% endif %}
+          {% if entry.label.hi %}
+          <div class="dest-hi">{{ entry.label.hi }}</div>
+          {% endif %}
+          {% if entry.label.regional %}
+          <div class="dest-regional">{{ entry.label.regional }}</div>
+          {% endif %}
+        </div>
+        {% if entry.status == 'closed' %}
+        <div class="closed-mark-container" data-role="closed_mark" data-dest-id="{{ entry.dest_id }}">
+          <div class="closed-badge">CLOSED / बंद</div>
+        </div>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    <div class="synthetic-mark">SYNTHETIC</div>
+  </div>
+
+  {% if not active_right %}
+    {# Right: Branch decoy board 2B #}
+    <div class="hop-panel">
+      <div class="panel-header">
+        <div class="panel-title">BOARD 2B — {{ scene.branch_board_name or 'Alternate Zone' }}</div>
+        <span class="panel-tag">ARRIVAL CORRIDOR VIEW</span>
+      </div>
+      <div class="entry-list">
+        {% for entry in scene.branch_entries %}
+        <div class="entry-row" data-role="branch_entry">
+          <div class="arrow-container">
+            <svg class="arrow-svg" viewBox="0 0 48 48" style="transform: rotate({{ entry.arrow_angle }}deg);">
+              <line x1="24" y1="42" x2="24" y2="10" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+              <polyline points="12,22 24,10 36,22" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="label-container">
+            {% if show_en or not (entry.label.hi or entry.label.regional) %}
+            <div class="dest-en">{{ entry.label.en }}</div>
+            {% endif %}
+            {% if entry.label.hi %}
+            <div class="dest-hi">{{ entry.label.hi }}</div>
+            {% endif %}
+            {% if entry.label.regional %}
+            <div class="dest-regional">{{ entry.label.regional }}</div>
+            {% endif %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+</div>
+
+{% for distractor in distractors %}
+<div class="distractor-elem distractor-{{ distractor.kind }}" data-role="distractor" data-distractor-id="{{ distractor.id }}" style="left: {{ distractor.position[0] * 100 }}%; top: {{ distractor.position[1] * 100 }}%;">
+  <span>{{ distractor.content }}</span>
+</div>
+{% endfor %}
+
+</body>
+</html>

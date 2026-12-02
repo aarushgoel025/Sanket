@@ -1,42 +1,42 @@
 {
-  "scene_id": "scene_hospital_j_north_wing_egocentric_32939",
-  "venue_id": "hospital",
-  "junction_id": "j_north_wing",
-  "heading": 0,
+  "scene_id": "scene_airport_terminal_j_check_in_closure_42661",
+  "venue_id": "airport_terminal",
+  "junction_id": "j_check_in",
+  "heading": 270,
   "entries": [
     {
-      "dest_id": "d_lab",
+      "dest_id": "d_baggage",
       "label": {
-        "en": "Pathology Lab",
-        "hi": null,
+        "en": "Baggage Claim",
+        "hi": "सामान प्राप्ति",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 315,
+      "arrow_angle": 270,
+      "status": "closed",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_gates_a6",
+      "label": {
+        "en": "Gates A6-A10",
+        "hi": "गेट A6-A10",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 90,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_lift",
+      "dest_id": "d_gates_a1",
       "label": {
-        "en": "Lift",
-        "hi": null,
+        "en": "Gates A1-A5",
+        "hi": "गेट A1-A5",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 135,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_canteen",
-      "label": {
-        "en": "Canteen",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 135,
+      "arrow_angle": 90,
       "status": "open",
       "source": "permanent"
     }
@@ -44,10 +44,55 @@
   "distractors": [
     {
       "id": "distractor_1",
+      "kind": "text",
+      "content": "Queue here",
+      "position": [
+        0.68,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_2",
+      "kind": "number",
+      "content": "Helpline: 139",
+      "position": [
+        0.2,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_3",
       "kind": "ad",
-      "content": "Chai & Snacks - Platform 1",
+      "content": "City Health Checkup - 20% Off",
+      "position": [
+        0.56,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_4",
+      "kind": "number",
+      "content": "Helpline: 139",
       "position": [
         0.08,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_5",
+      "kind": "text",
+      "content": "Do not lean against glass",
+      "position": [
+        0.8,
+        0.04
+      ]
+    },
+    {
+      "id": "distractor_6",
+      "kind": "icon",
+      "content": "first_aid",
+      "position": [
+        0.44,
         0.04
       ]
     }
@@ -55,16 +100,26 @@
   "knobs": {
     "n_entries": 3,
     "scripts": [
-      "en"
+      "hi"
     ],
-    "perspective_deg": 12.82,
-    "blur": 1.7,
-    "noise": 0.0068,
-    "lighting": 0.22,
-    "clutter": 1,
+    "perspective_deg": 5.42,
+    "blur": 1.28,
+    "noise": 0.0407,
+    "lighting": 0.05,
+    "clutter": 6,
     "occlusion": 0.111,
-    "jpeg_quality": 67,
+    "jpeg_quality": 79,
     "template": "board_list"
   },
-  "closed_edges": []
+  "closed_edges": [
+    [
+      "j_check_in",
+      "d_baggage"
+    ]
+  ],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

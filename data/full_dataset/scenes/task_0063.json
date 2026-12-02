@@ -1,56 +1,44 @@
 {
-  "scene_id": "scene_railway_station_j_platform_end_override_30688",
-  "venue_id": "railway_station",
-  "junction_id": "j_platform_end",
+  "scene_id": "scene_hospital_j_north_wing_direct_30688",
+  "venue_id": "hospital",
+  "junction_id": "j_north_wing",
   "heading": 270,
   "entries": [
     {
-      "dest_id": "d_p1",
+      "dest_id": "d_emergency",
       "label": {
-        "en": "Platform 1",
+        "en": "Emergency",
         "hi": null,
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 0,
+      "arrow_angle": 315,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_waiting",
+      "dest_id": "d_radiology",
       "label": {
-        "en": "Waiting Hall",
+        "en": "Radiology",
         "hi": null,
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 270,
+      "arrow_angle": 90,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_exit",
+      "dest_id": "d_canteen",
       "label": {
-        "en": "Main Exit",
+        "en": "Canteen",
         "hi": null,
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 0,
+      "arrow_angle": 225,
       "status": "open",
       "source": "permanent"
-    },
-    {
-      "dest_id": "d_waiting",
-      "label": {
-        "en": "Waiting Hall",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 0,
-      "status": "open",
-      "source": "temporary_notice"
     }
   ],
   "distractors": [
@@ -105,10 +93,10 @@
     "jpeg_quality": 75,
     "template": "board_list"
   },
-  "closed_edges": [
-    [
-      "j_platform_end",
-      "j_exit_hall"
-    ]
-  ]
+  "closed_edges": [],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

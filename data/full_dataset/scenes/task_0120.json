@@ -1,14 +1,38 @@
 {
-  "scene_id": "scene_railway_station_j_concourse_direct_27407",
-  "venue_id": "railway_station",
-  "junction_id": "j_concourse",
-  "heading": 225,
+  "scene_id": "scene_hospital_j_corridor_west_binding_21371",
+  "venue_id": "hospital",
+  "junction_id": "j_corridor_west",
+  "heading": 90,
   "entries": [
     {
-      "dest_id": "d_toilets",
+      "dest_id": "d_lift",
       "label": {
-        "en": "Toilets",
-        "hi": "शौचालय",
+        "en": "Lift",
+        "hi": "लिफ्ट",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 0,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_pharmacy",
+      "label": {
+        "en": "Pharmacy",
+        "hi": "दवाखाना",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 0,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_canteen",
+      "label": {
+        "en": "Canteen",
+        "hi": "कैंटीन",
         "regional": null,
         "regional_script": null
       },
@@ -24,15 +48,15 @@
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 225,
+      "arrow_angle": 0,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_ticket",
+      "dest_id": "d_radiology",
       "label": {
-        "en": "Ticket Counter",
-        "hi": "टिकट खिड़की",
+        "en": "Radiology",
+        "hi": "रेडियोलॉजी",
         "regional": null,
         "regional_script": null
       },
@@ -41,50 +65,38 @@
       "source": "permanent"
     },
     {
-      "dest_id": "d_p1",
+      "dest_id": "d_lab",
       "label": {
-        "en": "Platform 1",
-        "hi": "प्लेटफ़ॉर्म 1",
+        "en": "Pathology Lab",
+        "hi": "जांच प्रयोगशाला",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 135,
+      "arrow_angle": 315,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_waiting",
+      "dest_id": "d_emergency",
       "label": {
-        "en": "Waiting Hall",
-        "hi": "प्रतीक्षालय",
+        "en": "Emergency",
+        "hi": "आपातकालीन",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 45,
+      "arrow_angle": 180,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_p6",
+      "dest_id": "d_opd",
       "label": {
-        "en": "Platform 6",
-        "hi": "प्लेटफ़ॉर्म 6",
+        "en": "OPD",
+        "hi": "बाह्य रोगी विभाग",
         "regional": null,
         "regional_script": null
       },
       "arrow_angle": 225,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_p4",
-      "label": {
-        "en": "Platform 4",
-        "hi": "प्लेटफ़ॉर्म 4",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 135,
       "status": "open",
       "source": "permanent"
     }
@@ -92,47 +104,69 @@
   "distractors": [
     {
       "id": "distractor_1",
-      "kind": "number",
-      "content": "Sign ID: #402",
+      "kind": "ad",
+      "content": "Fast Track Courier Service",
       "position": [
-        0.92,
-        0.04
+        0.48,
+        0.92
       ]
     },
     {
       "id": "distractor_2",
-      "kind": "number",
-      "content": "Terminal 2",
+      "kind": "icon",
+      "content": "drinking_water",
       "position": [
-        0.68,
-        0.04
+        0.72,
+        0.92
       ]
     },
     {
       "id": "distractor_3",
       "kind": "number",
-      "content": "Helpline: 139",
+      "content": "Bay 07",
       "position": [
-        0.08,
-        0.04
+        0.84,
+        0.92
+      ]
+    },
+    {
+      "id": "distractor_4",
+      "kind": "ad",
+      "content": "Express Luggage Cloakroom",
+      "position": [
+        0.22,
+        0.92
+      ]
+    },
+    {
+      "id": "distractor_5",
+      "kind": "text",
+      "content": "Mind the gap",
+      "position": [
+        0.6,
+        0.92
       ]
     }
   ],
   "knobs": {
-    "n_entries": 7,
+    "n_entries": 8,
     "scripts": [
       "en",
-      "hi",
-      "regional"
+      "hi"
     ],
-    "perspective_deg": 21.01,
-    "blur": 1.12,
-    "noise": 0.0188,
-    "lighting": 0.27,
-    "clutter": 3,
+    "perspective_deg": 11.24,
+    "blur": 0.78,
+    "noise": 0.0411,
+    "lighting": 0.02,
+    "clutter": 5,
     "occlusion": 0.101,
     "jpeg_quality": 61,
-    "template": "board_list"
+    "template": "board_gantry"
   },
-  "closed_edges": []
+  "closed_edges": [],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

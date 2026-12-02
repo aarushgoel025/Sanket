@@ -1,281 +1,148 @@
-# Innodata AI Hackathon — Final Submission Package
+# Innodata AI Hackathon — Final Submission (Track 2: Visual Task Factory)
 
-**Project Name:** Sanket (संकेत) — Verified Multimodal Benchmark Factory & Harbor Task Generation Pipeline  
-**Tracks Covered:**
-- **Track 1:** Automated Task Generation & Containerized Harbor Benchmark Package (`pallets/click`)
-- **Track 2:** Visual Problem Formulation & Multimodal Model Evaluation Benchmark Factory
+**Project Name:** Sanket (संकेत) — Verified Multimodal Benchmark Factory for Wayfinding & Directional Signage  
+**Track:** **Track 2 — Visual Task Factory**  
 **Event:** Innodata AI Hackathon (Hack2Skill)  
-**Live Application URL:** `http://localhost:8501`  
-**Repository Structure:** Unified Monorepo (Harbor Task Package + Python Graph Engine + FastAPI Backend + React/Vite Frontend)
+**Interactive Demo App:** `make demo` -> `http://localhost:8501`  
+**Repository Architecture:** Python Package + Headless Chromium Rendering Engine + FastAPI Backend + React/TypeScript Frontend
 
 ---
 
 ## Executive Summary
 
-Sanket bridges two critical challenges in modern AI benchmarking:
-1. **Track 1 (Automated Task Generation & Harbor Packaging):** Teams were tasked with cloning one of three designated open-source repositories (`pallets/click`, `colinhacks/zod`, or `open-source-parsers/jsoncpp`) at a verified baseline commit and engineering a compliant task-generation pipeline using **Harbor v0.25.x**. We targeted **`pallets/click`** (commit `2d3a933f04a9803cd58a7f72ad47826d13cf9f3d`, tag `8.1.7`) and engineered the containerized task package `tasks/click-octant-bearing/`, introducing a formal directional navigation parameter type (`BEARING`) to Click. The package conforms 100% to Harbor v0.25.x schema requirements, passing `harbor lint` with **0 findings**.
-2. **Track 2 (Visual Problem & Multimodal Model Evaluation):** Wayfinding signage in transit hubs and hospitals is safety-critical. We engineered an end-to-end benchmark factory that procedurally renders bilingual (Hindi + English) signboards, queries, and ground-truth answers derived **strictly from venue topology graph algorithms (Dijkstra shortest path)—never from another AI model**. Every generated task carries a cryptographic verification receipt with dual-path solver validation, DOM render fidelity, and visibility checks.
+Frontier vision-language models score high on clean optical character recognition (OCR), yet **reading text is not visual wayfinding**. In railway stations, metro interchanges, hospitals, and airport terminals, misbinding an adjacent arrow, ignoring a pasted temporary detour notice, missing a closure badge, failing an egocentric viewer turn, or hallucinating directions for absent destinations causes dangerous real-world routing errors.
+
+**Sanket** is an automated **Visual Task Factory** built around one strict invariant: **ground-truth answers are computed deterministically from architectural venue topology graphs (`Dijkstra shortest path` + standalone 2D vector verification) and never derived from an AI model**. Every generated task emits machine-verifiable receipts spanning independent math verification, Playwright DOM geometry fidelity, post-augmentation OpenCV pixel inspection, evidence visibility, perceptual deduplication, and **live zero-image LLM blind filtering**.
+
+### Verified Benchmark & Evaluation Highlights
+
+- **Pipeline Yield & Cost Telemetry:** `455` raw scene candidates built into **`267` verified synthetic tasks** (`58.7%` yield at `6.62` tasks/min across `2421.63s` with live LLM blind filtering), plus **`62` counterfactual minimal pairs** (`124` paired tasks) and **`50` EXIF-stripped real-world signage photographs** (`R001`–`R050`).
+- **Live LLM Blind Filter Impact:** Querying `openai/gpt-4o-mini` without images (threshold `< 0.5` across `3` samples) caught and rejected **`78` leaked tasks** (`40` `ABSENT`, `14` `MULTI_HOP`, `7` `BINDING`, `6` `EGOCENTRIC`, `4` `OVERRIDE`, `4` `CLOSURE`, `3` `DIRECT`), leaving only genuinely visually necessary tasks.
+- **No-Saturation Multi-VLM Signal (`3,091` recorded trials, `0` failed API error rows retained):**
+  - Across **50/50 real photos**, external VLM architectures span a wide **`30.0%` -> `92.0%`** range (`z-ai/glm-5.3-flash` **92.0%**, `qwen/qwen3.7-flash` **90.0%**, `gemini-3.1-flash-lite` **84.0%**, `nvidia/nemotron-3.5-super-vl:free` **80.0%**, `gemini-2.5-flash` **74.0%**, `amazon/nova-lite-v1` **30.0%**).
+  - On the **267-task multilingual/multi-hop synthetic benchmark**, `gemini-2.5-flash` drops to **`55.6%`** (`148/266` image mode), exposing major bottlenecks in **`OVERRIDE` (26.7%)**, **`EGOCENTRIC` (34.9%)**, **`MULTI_HOP` (47.6%)**, and **`BINDING` (51.2%)**.
+  - On the matched `184`-task synthetic overlap, `gemini-2.5-flash` achieves **`90.2%`** (`text` mode) vs. **`52.7%`** (`image` mode) — a **`+37.5 pp` Perception Gap** proving reasoning knowledge exists while visual perception breaks down.
 
 ---
 
 ## Deliverables Matrix
 
-This unified submission satisfies all guidelines from the Innodata AI Hackathon Participant Guide and Submission Instructions:
-
-| Track / Deliverable | Description | Key Artifact Path(s) | Verification Command / Result |
+| Deliverable | Description | Artifact Path(s) | Measured Verification |
 |---|---|---|---|
-| **Track 1: Harbor Task Package** | Standardized containerized task package for `pallets/click` | • [`tasks/click-octant-bearing/task.toml`](tasks/click-octant-bearing/task.toml)<br>• [`tasks/click-octant-bearing/instruction.md`](tasks/click-octant-bearing/instruction.md)<br>• [`tasks/click-octant-bearing/environment/Dockerfile`](tasks/click-octant-bearing/environment/Dockerfile)<br>• [`tasks/click-octant-bearing/tests/`](tasks/click-octant-bearing/tests/)<br>• [`tasks/click-octant-bearing/solution/`](tasks/click-octant-bearing/solution/) | `harbor lint tasks/click-octant-bearing`<br>👉 **0 Findings (Clean)** |
-| **Track 1: Oracle & Nop Contract** | Fulfills Harbor evaluation matrix: unpatched code fails (`nop = 0.0`), patched passes (`oracle = 1.0`) | • [`tasks/click-octant-bearing/tests/test_bearing_type.py`](tasks/click-octant-bearing/tests/test_bearing_type.py)<br>• [`tasks/click-octant-bearing/solution/patch.diff`](tasks/click-octant-bearing/solution/patch.diff)<br>• [`tasks/click-octant-bearing/tests/fail_to_pass.json`](tasks/click-octant-bearing/tests/fail_to_pass.json) | Unit tests pass 5/5 under oracle; `fail_to_pass` correctly registered |
-| **Track 2: Runnable Code** | Full-stack Python + Node monorepo with CLI & multi-stage Docker container | • [`Makefile`](Makefile)<br>• [`Dockerfile`](Dockerfile)<br>• [`pyproject.toml`](pyproject.toml)<br>• [`sanket/api/main.py`](sanket/api/main.py) | `make test` / `make verify-all`<br>👉 **290/290 Tests Passing** |
-| **Track 2: Generated Benchmark & Real Photos** | 312 verified synthetic tasks (railway & hospital, 72 minimal pairs) + 23 samples + 50 CC/CC0/PD real signage photos | • [`data/full_dataset/tasks.jsonl`](data/full_dataset/tasks.jsonl)<br>• [`data/sample_tasks/tasks.jsonl`](data/sample_tasks/tasks.jsonl)<br>• [`data/real_photos/real_tasks.jsonl`](data/real_photos/real_tasks.jsonl)<br>• [`data/real_photos/SOURCES.md`](data/real_photos/SOURCES.md) | Verified cleanly (`check_real_tasks.py`, 0 EXIF, 0 orphan images) |
-| **Track 2: Validation Evidence** | Verification receipts, dual-path solver agreement, DOM render fidelity, team spot-check audit | • [`reports/validation_report.md`](reports/validation_report.md)<br>• [`data/human_audit.csv`](data/human_audit.csv)<br>• [`reports/figures/`](reports/figures/) | **312/312 (100%)** Solver Agreement & Fidelity, **23/23** Audit |
-| **Track 2: Technical Explanation** | Comprehensive mathematical formulation, graph solver, and dataset card | • [`docs/architecture.md`](docs/architecture.md)<br>• [`docs/dataset_card.md`](docs/dataset_card.md)<br>• [`reports/findings_report.md`](reports/findings_report.md) | Exhaustive documentation |
-| **Track 2: Walkthrough Demo** | Single-command full-stack UI (FastAPI Backend + React Frontend) | • `http://localhost:8501`<br>• [`frontend/src/`](frontend/src/) | Live interactive route solver, target highlighter, and synthesizer |
+| **Visual Task Factory** | Graph-grounded procedural signboard generator across **4 venues** (`railway_station`, `hospital`, `metro_interchange`, `airport_terminal`) and **7 skills** (incl. 2-board `MULTI_HOP`) | • [`sanket/pipeline/build_dataset.py`](sanket/pipeline/build_dataset.py)<br>• [`config/venues/`](config/venues/)<br>• [`assets/templates/`](assets/templates/) | `make build` -> **267/267** verified tasks, `62` counterfactual pairs |
+| **Dual-Path & Pixel Verification** | Standalone cosine/dot trigonometry in `independent.py` (0 imports from `sanket.graph`), Playwright DOM check, OpenCV PNG verification, and mutation tests | • [`sanket/verify/independent.py`](sanket/verify/independent.py)<br>• [`sanket/verify/pixel_verify.py`](sanket/verify/pixel_verify.py)<br>• [`tests/test_mutation_verifier.py`](tests/test_mutation_verifier.py) | **100.0%** (`267/267`) solver agreement, DOM fidelity, and OpenCV pixel checks |
+| **Live Blind-Test Filter** | Zero-image LLM guessing filter with cross-template phrasing invariance across `DIRECT`/`CLOSURE`/`ABSENT` | • [`sanket/verify/blind_test.py`](sanket/verify/blind_test.py)<br>• [`sanket/questions/templates.py`](sanket/questions/templates.py)<br>• [`data/full_dataset/rejected.jsonl`](data/full_dataset/rejected.jsonl) | **78** leaky candidates rejected by `openai/gpt-4o-mini` (`blind_test_fail`) |
+| **Real + Synthetic Evaluation Harness** | Cached, resumable evaluator (`prompt_version=v2`), real-photo benchmark (`R001`–`R050`), RLVR/Inspect exports, and publication figures (`F1`–`F6`) | • [`reports/findings_report.md`](reports/findings_report.md)<br>• [`reports/validation_report.md`](reports/validation_report.md)<br>• [`reports/figures/`](reports/figures/)<br>• [`sanket/cli.py`](sanket/cli.py) | **3,091** recorded trials; `267` tasks exported to RLVR & Inspect JSONL |
+| **Full-Stack Containerized UI** | Python 3.12 Docker image (`fastapi`, `uvicorn`, Playwright Chromium, React/Vite bundle) serving interactive route map, target highlighter, live synthesizer, and findings | • [`Dockerfile`](Dockerfile)<br>• [`sanket/api/main.py`](sanket/api/main.py)<br>• [`frontend/src/`](frontend/src/) | `make demo` -> `http://localhost:8501` (`vite build` + `tsc` green) |
+
+*(Historical note: The single companion CLI Harbor package for `pallets/click` and early prompt scratchpads have been moved cleanly into [`docs/archive/`](docs/archive/) while retaining `click.BEARING` inside `sanket eval --direction`.)*
 
 ---
 
-# PART I: TRACK 1 — HARBOR v0.25.x AUTOMATED TASK PACKAGE
-
-## 1. Selected Repository & Target Baseline
-
-Per the hackathon requirement to clone one of the three designated repositories:
-- **Designated Repository:** `https://github.com/pallets/click` (`pallets/click`)
-- **Verified Baseline Commit:** `2d3a933f04a9803cd58a7f72ad47826d13cf9f3d` (Click release tag `8.1.7`)
-- **Task ID:** `sanket/click-octant-bearing`
-- **Harbor Specification Version:** `1.4` (Harbor `v0.25.0`)
-
-## 2. Problem Statement for Harbor Task
-
-Command-line utilities and autonomous agents operating in navigation, robotics, and logistics must parse directional headings and octant bearings (e.g. `--direction AHEAD_RIGHT` or `--bearing 45`). Standard Click provides numeric types (`INT`, `FLOAT`) and discrete choices (`Choice`), but lacks a specialized **directional parameter type** capable of normalizing human wayfinding aliases, case-insensitive string representations, and degrees into canonical integer azimuths $[0, 45, 90, 135, 180, 225, 270, 315]$.
-
-The agent is asked to implement `click.BEARING` (an instance of `BearingParamType`) in `click/types.py` and expose it at the package root `click.__init__`.
-
-## 3. Package Architecture & Harbor Compliance
-
-The task directory `tasks/click-octant-bearing/` adheres strictly to Harbor v0.25.x structure:
-
-```
-tasks/click-octant-bearing/
-├── task.toml                  # Harbor package metadata, schema_version 1.4, verifier & agent config
-├── instruction.md             # Natural language agent task specification
-├── environment/
-│   └── Dockerfile             # Container definition: python:3.11-slim, clones pallets/click @ 2d3a933,
-│                              # pinned pytest==8.3.4 and pytest-json-ctrf==0.1.2
-├── tests/
-│   ├── test_bearing_type.py   # Comprehensive pytest suite testing 5 core behavioral invariants
-│   ├── test.sh                # Verifier test script executing pytest and writing /logs/verifier/reward.txt
-│   ├── fail_to_pass.json      # Test IDs that must transition from fail to pass
-│   └── pass_to_pass.json      # Existing regression tests that must remain passing
-└── solution/
-    ├── patch.diff             # Reference unified git diff implementing BearingParamType
-    └── solve.sh               # Reference solver applying patch.diff to /workspace
-```
-
-### Verification with `harbor lint`
-The task package was validated with the Harbor CLI linter:
-```bash
-harbor lint tasks/click-octant-bearing
-# Result: 0 errors, 0 warnings (100% compliant)
-```
-
-## 4. Evaluation Semantics (Nop vs. Oracle)
-
-- **Baseline (`nop` agent):** Without code changes, `click.BEARING` does not exist. Tests in `tests/test_bearing_type.py` raise `AttributeError: module 'click' has no attribute 'BEARING'`. The verifier writes `0` to `/logs/verifier/reward.txt` and exits with code 1. Score = `0.0`.
-- **Oracle Solution (`solve.sh` + `patch.diff`):** Applies the clean implementation to `src/click/types.py` and `src/click/__init__.py`. All 5 unit test functions pass alongside existing Click regression tests (`test_basic.py`). The verifier writes `1` to `/logs/verifier/reward.txt` and exits with code 0. Score = `1.0`.
-
-## 5. How to Run Harbor Evaluation
-
-```bash
-# Step 1: Validate package configuration
-harbor lint tasks/click-octant-bearing
-
-# Step 2: Run evaluation using Harbor runner
-harbor run --task tasks/click-octant-bearing --agent oracle
-```
-
----
-
-# PART II: TRACK 2 — SANKET MULTIMODAL BENCHMARK FACTORY
-
-## 1. The Visual Problem: The Failure of Multimodal Models in Wayfinding
-
-Millions of travelers, elderly individuals, visually impaired people, and tourists in transit hubs rely on multimodal AI vision assistants (e.g. Google Lens, smart glasses, assistive apps) to navigate unfamiliar spaces. When an AI misinterprets a sign:
-- It can cause someone to miss an express train.
-- In hospitals, it can route an emergency patient down a closed or barricaded corridor.
-
-### Why Existing AI Fails
-Frontier vision-language models (VLMs like GPT-4o, Gemini, Claude) achieve 90%+ on standard OCR benchmarks because they can *read text*. But **reading text is not wayfinding**. When tested on complex real-world wayfinding signage:
-1. **Symbol Binding:** Stacking 6+ arrows confuses arrow-to-text assignment.
-2. **Temporary Overrides:** Paper notices pasted over permanent signs are ignored.
-3. **Route Closures:** Red tape or maintenance crosses are overlooked.
-4. **Egocentric Rotation:** Models struggle to orient 3D space after a viewer turns 90° or 180°.
-5. **Hallucination on Absent Destinations:** Models invent directions rather than stating `NOT_INDICATED`.
-
-### The Sanket Solution
-Sanket is a **procedural visual task factory** that generates realistic multi-script (Hindi + English) signboards, questions, and ground-truth answers derived **strictly from architectural venue topology graphs using Dijkstra's shortest path algorithm—never from another AI model**. Every single task carries a cryptographic audit receipt verifying dual-path solver agreement, render fidelity, and visibility.
-
----
-
-## 2. System Architecture & "Ground Truth by Construction"
+## System Architecture
 
 ```mermaid
 flowchart TD
     subgraph Venue_Graph [1. Venue Topology Graph]
-        G[Nodes & Edges with 45° Headings] --> D[Dijkstra Shortest Path]
-        D --> A1[Solver Gold Relative Bearing]
+        G[4 Venue Graphs with 45 deg Headings] --> D[Dijkstra Shortest Path]
+        D --> A1[Solver Gold Answer]
     end
 
-    subgraph Procedural_Renderer [2. Headless Chromium Engine]
-        SC[Scene & Board Spec] --> HTML[Jinja2 + CSS Template]
+    subgraph Procedural_Renderer [2. Headless Chromium + Scripts]
+        SC[Scene + Multi-Hop + En/Hi/Tamil] --> HTML[Jinja2 + CSS Templates]
         HTML --> PW[Playwright Chromium]
-        PW --> DOM[DOM Bounding Box Extraction]
-        DOM --> PNG[Stripped PNG Render]
+        PW --> DOM[DOM Bounding Boxes + Metadata Strip]
+        DOM --> AUG[3D Tilt, Blur, Noise, Lighting, Clutter]
     end
 
-    subgraph Independent_Auditor [3. Dual-Path Verification]
-        PNG --> IND[Independent Direct Reader]
-        IND --> A2[Independent Answer]
-        A1 --> CMP{Do A1 & A2 Match?}
-        A2 --> CMP
-        CMP -->|Yes| REC[Generate Audit Receipt]
-        CMP -->|No| REJ[Reject Task]
+    subgraph Independent_Verifier [3. Independent Multi-Gate Audit]
+        SC --> IND[Standalone Vector Reader in independent.py]
+        AUG --> PX[OpenCV Pixel & ROI Contrast Check]
+        IND --> CMP{A1 == A2 and DOM and Pixel and Blind < 0.5?}
+        PX --> CMP
+        A1 --> CMP
+        CMP -->|Pass| REC[Save Task + Receipt + Pairs]
+        CMP -->|Fail| REJ[Log to rejected.jsonl]
     end
 
-    subgraph Evaluation_Harness [4. Multimodal Model Evaluation]
+    subgraph Evaluation_Harness [4. Evaluation & Export]
         REC --> VLM[Vision Mode: Raw Pixels]
-        REC --> LLM[Text Mode: Structured Text]
-        VLM --> GAP[Compute Perception Gap Δ]
-        LLM --> GAP
+        REC --> LLM[Text Mode: Scene Description]
+        VLM --> REP[Perception Gap, F1-F6, Failure Gallery]
+        LLM --> REP
+        REC --> EXP[sanket export --format rlvr / inspect]
     end
 ```
 
-### The 10-Option Invariant Answer Set
-Every task presents the same invariant 10-option set:
+### Invariant 10-Option Contract & 7 Wayfinding Skills
+All tasks share the fixed answer set in canonical order:
 `AHEAD, AHEAD_RIGHT, RIGHT, BACK_RIGHT, BACK, BACK_LEFT, LEFT, AHEAD_LEFT, CLOSED, NOT_INDICATED`
 
-### The 6 Diagnostic Question Types
-1. **`DIRECT`**: Evaluates fundamental directional arrow reading.
-2. **`BINDING`**: Evaluates symbol-text spatial association on dense grids and gantries with 4–8 stacked destinations.
-3. **`CLOSURE`**: Tests detection of physical barricades, red cross overlays, or maintenance tape (`CLOSED`).
-4. **`OVERRIDE`**: Evaluates hierarchical reasoning when a temporary paper notice overrides a conflicting permanent metal sign.
-5. **`EGOCENTRIC`**: Evaluates mental 3D spatial transformation after an observer turns 90° clockwise, counter-clockwise, or 180°.
-6. **`ABSENT`**: Evaluates hallucination resistance when a queried destination is not present on the signboard (`NOT_INDICATED`).
+1. **`DIRECT`** (`43` kept): Primary directional arrow reading.
+2. **`BINDING`** (`43` kept): Arrow-to-text spatial association across multi-column grids, gantries, and dense 6–8 entry lists.
+3. **`CLOSURE`** (`41` kept): Physical route barricade badges (`CLOSED`), including closure-toggle counterfactual minimal pairs (`CLOSED` <-> open bearing).
+4. **`OVERRIDE`** (`30` kept): Temporary amber paper notice superseding a conflicting permanent board direction.
+5. **`EGOCENTRIC`** (`43` kept): Mental spatial rotation (`+90°`, `+180°`, `+270°`) relative to viewer reorientation.
+6. **`ABSENT`** (`25` kept): Unlisted destination abstention (`NOT_INDICATED`), filtered against text-only guessing priors (`40` weak phrasings rejected).
+7. **`MULTI_HOP`** (`42` kept): Sequential 2-board routing (`Board 1` zone pointer -> `Board 2A/2B` final destination arrow).
 
 ---
 
-## 3. Validation Evidence & Measured Quality Invariants
+## Validation Metrics (`reports/validation_report.md`)
 
-Every generated task carries a machine-readable **Cryptographic Verification Receipt**:
-
-```json
-{
-  "solver_answer": "BACK_RIGHT",
-  "independent_answer": "BACK_RIGHT",
-  "agree": true,
-  "fidelity_ok": true,
-  "visibility_ok": true,
-  "evidence_visible_ratio": 1.0,
-  "blind_correct_rate": 0.0,
-  "blind_rejected": false,
-  "pair_verified": true,
-  "human_audit": "pass"
-}
-```
-
-### Measured Audit Metrics (from `reports/validation_report.md`)
-
-| Quality Invariant | Validation Gate | Measured Pass Rate | Benchmark Status |
-|---|---|:---:|:---:|
-| **Dual-Path Solver Agreement** | Dijkstra Graph Solver == Independent Direct Reader | **100.0%** (312/312) | **PASS** |
-| **DOM Render Fidelity** | Playwright Chromium bounding boxes == Scene spec | **100.0%** (312/312) | **PASS** |
-| **Target Evidence Visibility** | Occlusion $\le 0.05$ on evidence; boxes within viewport | **100.0%** (312/312) | **PASS** |
-| **Language Prior Rejection** | Text-only guessing prior below threshold (`blind_test_fail: 0`) | **100.0%** (312/312) | **PASS** |
-| **Team Spot-Check Audit** | Dual-reviewer spot-check across 23 sample tasks | **100.0%** (23/23) | **PASS** |
-| **Test Suite Coverage** | Unit and integration test suite (`pytest -q`) | **290 / 290 Passed** | **PASS** |
-| **Track 1 Integration** | `click.BEARING` integrated into `sanket eval --direction` | **0 lint findings** | **PASS** |
-
-### Baseline Evaluation Summary (from `reports/findings_report.md`)
-
-Evaluated **2,696** trials across **4** offline reference/baseline adapters (`oracle`, `random`, `always_ahead`, `always_not_indicated`) over all `312` synthetic tasks (`image` + `text`) and `50` real signage photos (`image`):
-- **`oracle`**: `100.0%` image (`362/362`) & text (`312/312`), `100.0%` (`72/72`) counterfactual pair consistency.
-- **`always_not_indicated`**: `12.2%` image (`44/362`), `0.0%` (`0/44`) ABSENT image hallucination, `0.0%` (`0/72`) pair consistency.
-- **`always_ahead`**: `10.8%` image (`39/362`), `100.0%` (`44/44`) ABSENT image hallucination, `0.0%` (`0/72`) pair consistency.
-- **`random`**: `9.7%` image (`35/362`), `72.7%` (`32/44`) ABSENT image hallucination, `1.4%` (`1/72`) pair consistency.
-- *Note:* Live external VLMs (`gemini_flash`, `or_vision`, `qwen_vl`) run automatically through the same cached harness once API keys are configured in `.env` and `model_id` in `config/models.yaml`.
+| Quality Gate | Invariant | Result |
+|---|---|---|
+| **Dual-Path Answer Agreement** | `solver.py` == standalone `independent.py` (0 `sanket.graph` imports) | **267 / 267 (100.0%)** |
+| **DOM Render Fidelity** | Arrow orientations & labels match DOM within 1° | **267 / 267 (100.0%)** |
+| **Post-Augmentation Pixel Check** | OpenCV metadata, ROI contrast, ink stroke, closure/notice color check | **267 / 267 (100.0%)** |
+| **Evidence Visibility** | Target occlusion $\le 0.10$ and inside viewport (`mean = 100.0%`) | **267 / 267 (100.0%)** |
+| **Live Blind Filter (`openai/gpt-4o-mini`)** | Zero-image score `< 0.5` across 3 samples | **267 / 345 passed (77.4%)** (`78` rejected) |
+| **Stratified Human Audit (`data/human_audit.csv`)** | Visually inspected stratified subset across all 7 skills & 4 venues | **21 / 21 passed** (`246` `full_dataset` rows `unaudited`) |
 
 ---
 
-## 4. Quick Start & Execution Instructions
+## Empirical Model Evaluation Summary (`reports/findings_report.md`)
 
-### A. Local Setup & Verification
+All **3,091** recorded trials come directly from `reports/results.jsonl` (`prompt_version=v2`, `0` failed API error rows retained). Coverage across live VLMs is uneven by provider tier: all 5 external model families completed the **50-photo real benchmark** (`0` API errors), whereas larger synthetic runs stopped at OpenRouter `$0.175` trial / `50 RPD` `:free` caps and Google's `500 RPD` limit (`gemini-2.5-flash` reached `266/267` synthetic image and `184/267` synthetic text; `gemini-3.1-flash-lite` reached `5/267` synthetic image before live evaluations halted).
+
+| Model ID | Real Photos (`image`) | Synthetic (`image`) | Synthetic (`text`) | Matched Synth Gap (`text - image`) | Notes |
+|---|:---:|:---:|:---:|:---:|---|
+| `oracle` | **100.0%** (50/50) | **100.0%** (267/267) | **100.0%** (267/267) | **+0.0%** (`n=267`) | Graph reference baseline |
+| `z-ai/glm-5.3-flash` | **92.0%** (46/50) | — | — | — | Real-only (OpenRouter trial cap) |
+| `qwen/qwen3.7-flash` | **90.0%** (45/50) | — | — | — | Real-only (OpenRouter trial cap; 1 unparseable) |
+| `gemini-3.1-flash-lite` | **84.0%** (42/50) | **80.0%** (4/5) | — | — | Full real; stopped at 5 synthetic image trials |
+| `nvidia/nemotron-3.5-super-vl:free` | **80.0%** (40/50) | — | — | — | Real-only (50 RPD `:free` limit) |
+| `gemini-2.5-flash` | **74.0%** (37/50) | **55.6%** (148/266) | **90.2%** (166/184) | **+37.5%** (`n=184`) | Hit Google 500 RPD cap; `27.4%` image pair consistency |
+| `amazon/nova-lite-v1` | **30.0%** (15/50) | — | — | — | Real-only (OpenRouter trial cap) |
+| `always_ahead` | **18.0%** (9/50) | **7.1%** (19/267) | **7.1%** (19/267) | **+0.0%** (`n=267`) | Deterministic heuristic baseline |
+| `always_not_indicated` | **8.0%** (4/50) | **9.4%** (25/267) | **9.4%** (25/267) | **+0.0%** (`n=267`) | Abstention heuristic baseline |
+| `random` | **6.0%** (3/50) | **9.0%** (24/267) | **11.6%** (31/267) | **+2.6%** (`n=267`) | Seeded 10-way random baseline |
+
+---
+
+## Quick Start & Reproducibility
 
 ```bash
-# 1. Clone repository
-git clone https://github.com/aarushgoel025/Sanket.git
-cd Sanket
-
-# 2. Install dependencies & headless Chromium
+# 1. Install dependencies & Chromium (Python 3.12+ recommended)
 make setup
 
-# 3. Run complete test suite (290 unit tests)
+# 2. Verify test suite & code checks
+make lint
 make test
 
-# 4. Run Harbor Task linter
-harbor lint tasks/click-octant-bearing
+# 3. Rebuild full benchmark dataset across all 4 venues & 7 skills
+python -m sanket.cli build --all-venues --multihop
 
-# 5. Launch full-stack application (FastAPI + React)
+# 4. Generate reports, F1-F6 charts, and RLVR / Inspect exports
+make report
+make export
+
+# 5. Launch full-stack web application (http://localhost:8501)
 make demo
-# Open http://localhost:8501 in your browser
 ```
 
-### B. Single-Command Docker Deployment
-
+Docker deployment:
 ```bash
 docker build -t sanket:latest .
 docker run -p 8501:8501 sanket:latest
 ```
-
-### C. Pipeline Command Reference (`Makefile`)
-
-| Target | Command | Description |
-|---|---|---|
-| `make test` | `pytest -q` | Runs all 290 unit and integration tests. |
-| `make lint` | `ruff check .` | Verifies zero lint or formatting violations. |
-| `make smoke` | `python scripts/smoke_test.py` | Generates 6 diverse tasks and validates with Oracle. |
-| `make pilot` | `python -m sanket.cli pilot` | Generates 20 tasks and evaluates baseline models. |
-| `make build` | `python -m sanket.cli build` | Generates full validated benchmark dataset into `data/full_dataset/`. |
-| `make eval` | `python -m sanket.cli eval` | Runs model evaluation harness across image and text modes. |
-| `make report` | `python -m sanket.cli report` | Re-generates `validation_report.md` and `findings_report.md`. |
-| `make demo` | `uvicorn sanket.api.main:app --port 8501` | Launches full-stack React UI on port 8501. |
-
----
-
-## 5. Walkthrough Demo & Video Presentation Guide
-
-### Live Demo Application (`http://localhost:8501`)
-The application consists of 4 views:
-1. **Task Playground:**
-   - Filter by question type (`DIRECT`, `BINDING`, `CLOSURE`, `OVERRIDE`, `EGOCENTRIC`, `ABSENT`).
-   - Inspect rendered signboards with **Target Highlighting**.
-   - Interactive **Venue Topology SVG / Matplotlib Route Map** displaying observer node, shortest path, and barricaded corridors.
-   - Live **Model Evaluation Harness** (query Oracle, Random Baseline, Always AHEAD, Always NOT_INDICATED, or live Gemini / OpenRouter VLMs when API keys are set in `.env`).
-   - Live **Procedural Signboard Synthesizer** (generate new signboards on the fly with custom tilt, clutter, blur, and entries).
-2. **Minimal Pairs View:** Side-by-side comparison showing how a single visual change flips the reference answer.
-3. **Findings & Figures:** Dynamic KPI summary and publication figures (F1–F6) detailing skill accuracy, density curves, perception gaps, hallucination rates, and synthetic-to-real transfer.
-4. **Failure Gallery:** Dynamic failure cases extracted from `reports/results.jsonl` categorized by error type with real-world consequence stories (missed trains, medical delays).
-
-### Suggested 3-Minute Video Demo Script
-- **0:00 - 0:30 (Problem Statement):** Introduce the real-world danger of vision models misreading signs for visually impaired or elderly travelers.
-- **0:30 - 1:15 (Track 1 & Track 2 Integration):** Highlight Track 1's automated Harbor task package (`click-octant-bearing` in `pallets/click`, also powering `sanket eval --direction`) and Track 2's graph-derived ground truth by construction across railway and hospital venues.
-- **1:15 - 1:50 (Live Generation & Receipt Verification):** Open the Synthesizer drawer on `http://localhost:8501`. Adjust perspective tilt and clutter sliders. Click *"Generate Task & Verify Receipts"*. Show Playwright rendering the new sign live and the dual-path verification receipt showing 100% agreement.
-- **1:50 - 2:30 (Model Evaluation & Failure Modes):** Query Oracle vs. Always AHEAD / Random Baseline (or live Gemini when `GEMINI_API_KEY` is set) on an `OVERRIDE` or `BINDING` task, showing exact failure mechanics and consequences.
-- **2:30 - 3:00 (Findings & Ecological Validity):** Switch to the *Findings & Figures* tab. Highlight Figures F1–F6 and synthetic-to-real transfer across the 50 Creative Commons / CC0 / Public Domain real signboard photos (`18` hospital + `20` railway + metro/airport/civic).
-
----
-
-## Conclusion & Compliance Declaration
-
-Sanket satisfies all technical, architectural, and evaluation standards of both tracks:
-- ✅ **Track 1 Fully Engineered:** Containerized Harbor v0.25.x task package for `pallets/click` @ `2d3a933f04a9803cd58a7f72ad47826d13cf9f3d` (`0` `harbor lint` findings) integrated directly into `sanket eval --direction`.
-- ✅ **Track 2 Fully Engineered:** Graph-derived gold references across `312` verified synthetic tasks (`2` venues) + `50` EXIF-stripped real photos, dual verification receipts, full test suite, and full-stack web UI.
-- ✅ **Deterministic & Reproducible:** Zero unseeded randomness, fully deterministic seeds, and Makefile automation.

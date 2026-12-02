@@ -1,90 +1,90 @@
 {
-  "scene_id": "scene_railway_station_j_platform_end_direct_45948",
-  "venue_id": "railway_station",
-  "junction_id": "j_platform_end",
-  "heading": 45,
+  "scene_id": "scene_airport_terminal_j_check_in_egocentric_45948",
+  "venue_id": "airport_terminal",
+  "junction_id": "j_check_in",
+  "heading": 90,
   "entries": [
     {
-      "dest_id": "d_lift",
+      "dest_id": "d_baggage",
       "label": {
-        "en": "Lift",
+        "en": "Baggage Claim",
         "hi": null,
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 135,
+      "arrow_angle": 90,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_toilets",
+      "dest_id": "d_gates_b6",
       "label": {
-        "en": "Toilets",
+        "en": "Gates B6-B10",
         "hi": null,
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 135,
+      "arrow_angle": 0,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_p2",
+      "dest_id": "d_gates_a1",
       "label": {
-        "en": "Platform 2",
+        "en": "Gates A1-A5",
         "hi": null,
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 225,
+      "arrow_angle": 270,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_p1",
+      "dest_id": "d_forex",
       "label": {
-        "en": "Platform 1",
+        "en": "Currency Exchange",
         "hi": null,
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 225,
+      "arrow_angle": 45,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_waiting",
+      "dest_id": "d_express",
       "label": {
-        "en": "Waiting Hall",
+        "en": "Airport Express",
         "hi": null,
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 135,
+      "arrow_angle": 180,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_ticket",
+      "dest_id": "d_lounge",
       "label": {
-        "en": "Ticket Counter",
+        "en": "Executive Lounge",
         "hi": null,
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 135,
+      "arrow_angle": 270,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_p5",
+      "dest_id": "d_gates_a6",
       "label": {
-        "en": "Platform 5",
+        "en": "Gates A6-A10",
         "hi": null,
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 315,
+      "arrow_angle": 270,
       "status": "open",
       "source": "permanent"
     }
@@ -95,8 +95,8 @@
       "kind": "number",
       "content": "Gate 18",
       "position": [
-        0.56,
-        0.04
+        0.6,
+        0.92
       ]
     },
     {
@@ -104,8 +104,8 @@
       "kind": "text",
       "content": "Beware of pickpockets",
       "position": [
-        0.32,
-        0.04
+        0.35,
+        0.92
       ]
     },
     {
@@ -113,8 +113,8 @@
       "kind": "icon",
       "content": "dustbin",
       "position": [
-        0.68,
-        0.04
+        0.72,
+        0.92
       ]
     }
   ],
@@ -123,14 +123,19 @@
     "scripts": [
       "en"
     ],
-    "perspective_deg": 11.72,
-    "blur": 0.18,
-    "noise": 0.0546,
-    "lighting": 0.27,
+    "perspective_deg": 1.77,
+    "blur": 2.27,
+    "noise": 0.0401,
+    "lighting": 0.28,
     "clutter": 3,
     "occlusion": 0.085,
-    "jpeg_quality": 85,
-    "template": "board_list"
+    "jpeg_quality": 92,
+    "template": "board_gantry"
   },
-  "closed_edges": []
+  "closed_edges": [],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

@@ -1,24 +1,22 @@
 task_id,status,notes
-task_0000,pass,Clear platform directional arrow and legible bilingual Hindi/English signage
-task_0000_b,pass,Counterfactual variant correctly points BACK after 45-deg rotation
-task_0001,pass,Legible text-arrow binding on multi-level stacked board
-task_0001_b,pass,Counterfactual variant arrow correctly binds to radiology
-task_0002,pass,Valid closure mark overlay clearly visible
-task_0003,pass,Accurate route closure symbol across destination row
-task_0004,pass,Verified hospital entrance landmark alignment
-task_0005,pass,Correct egocentric turn calculation matching observer orientation
-task_0006,pass,Unlisted destination verified absent from signboard entries
-task_0006_b,pass,Counterfactual variant unlisted destination verified absent
-task_0007,pass,Binding arrow unambiguous under perspective angle
-task_0007_b,pass,Counterfactual variant verified with flipped direction
-task_0008,pass,Lighting shadow does not obscure text or arrow glyphs
-task_0009,pass,Correct ahead-left indication on railway overhead gantry
-task_0010,pass,Temporary notice override clearly supersedes stale sign
-task_0011,pass,Bilingual Hindi/English emergency ward arrow clearly distinguishable
-task_0012,pass,Absent cafeteria entry verified absent from board
-task_0012_b,pass,Counterfactual absent entry verified absent from board
-task_0014,pass,Multi-script regional Kannada/Devanagari text clearly rendered
-task_0015,pass,Closure symbol distinct under synthetic blur perturbation
-task_0016,pass,Egocentric 180-degree turn verified matching physical layout
-task_0017,pass,Direct ahead arrow clearly centered in entry container
-task_0019,pass,Overhead terminal gantry orientation verified against layout graph
+task_0000,pass,Indira Terminal 3 DIRECT bilingual row Gates B1-B5 clearly shows AHEAD_RIGHT despite peripheral clutter
+task_0000_b,pass,Counterfactual variant of task_0000 cleanly flips Gates B1-B5 arrow to RIGHT
+task_0007,pass,City General Hospital compact 8-row trilingual board Reception arrow points unambiguously AHEAD
+task_0008,pass,Hospital directory grid in Hindi and Tamil only (English hidden) clearly points Pathology Lab BACK_LEFT
+task_0008_b,pass,Counterfactual variant of task_0008 rotates Hindi/Tamil Pathology Lab arrow to LEFT
+task_0015,pass,Metro grid board in Hindi only renders Blue Line Westbound clearly pointing LEFT
+task_0002,pass,Airport trilingual CLOSURE board displays red CLOSED overlay directly across Gates A6-A10
+task_0002_b,pass,Closure-toggle counterfactual variant removes CLOSED overlay and restores open RIGHT arrow for Gates A6-A10
+task_0009,pass,Hospital trilingual CLOSURE board marks Lift route cleanly with red CLOSED badge
+task_0003,pass,Airport OVERRIDE amber TEMPORARY NOTICE cleanly supersedes permanent Gates A1-A5 arrow to BACK_LEFT
+task_0010,pass,Hospital 8-row board with amber TEMPORARY NOTICE redirects Pathology Lab cleanly to BACK_LEFT
+task_0024,pass,Railway English-only board with amber TEMPORARY NOTICE overrides permanent Lift arrow to BACK_LEFT
+task_0004,pass,Blurred tilted airport board clearly shows Gates B1-B5 BACK_LEFT yielding AHEAD_RIGHT after 180-deg turn
+task_0004_b,pass,Counterfactual variant of task_0004 flips Gates B1-B5 to LEFT yielding RIGHT after 180-deg turn
+task_0011,pass,Hospital trilingual EGOCENTRIC board shows Reception BACK_LEFT plus 180-deg turn equals AHEAD_RIGHT
+task_0019,pass,Metro 8-row English board leaves Blue Line Eastbound genuinely absent (NOT_INDICATED)
+task_0040,pass,Hospital 5-row bilingual board omits Lift cleanly verifying NOT_INDICATED
+task_0068,pass,Hospital 5-row occluded bilingual board leaves all 5 rows readable confirming Canteen is ABSENT
+task_0006,pass,Airport Hindi-only MULTI_HOP routes via Board 1 Security Transfer Hub to Board 2B Immigration BACK_LEFT
+task_0006_b,pass,Counterfactual MULTI_HOP variant rotates Board 2B Immigration arrow cleanly to LEFT
+task_0013,pass,Hospital Hindi+Tamil MULTI_HOP routes via Board 1 Central Atrium to Board 2A Reception RIGHT

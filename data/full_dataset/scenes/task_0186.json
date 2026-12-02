@@ -1,78 +1,78 @@
 {
-  "scene_id": "scene_hospital_j_atrium_direct_66600",
-  "venue_id": "hospital",
-  "junction_id": "j_atrium",
-  "heading": 135,
+  "scene_id": "scene_metro_interchange_j_gate_hall_egocentric_23031",
+  "venue_id": "metro_interchange",
+  "junction_id": "j_gate_hall",
+  "heading": 0,
   "entries": [
     {
-      "dest_id": "d_canteen",
+      "dest_id": "d_elevator",
       "label": {
-        "en": "Canteen",
+        "en": "Station Lift",
         "hi": null,
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 315,
+      "arrow_angle": 0,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_exit",
+      "dest_id": "d_blue_west",
       "label": {
-        "en": "Main Exit",
+        "en": "Blue Line Westbound",
         "hi": null,
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 90,
+      "arrow_angle": 45,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_opd",
+      "dest_id": "d_gate1",
       "label": {
-        "en": "OPD",
+        "en": "Gate 1 City Exit",
         "hi": null,
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 135,
+      "arrow_angle": 180,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_lab",
+      "dest_id": "d_gate2",
       "label": {
-        "en": "Pathology Lab",
+        "en": "Gate 2 Bus Bay",
         "hi": null,
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 225,
+      "arrow_angle": 270,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_radiology",
+      "dest_id": "d_magenta_south",
       "label": {
-        "en": "Radiology",
+        "en": "Magenta Line Southbound",
         "hi": null,
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 225,
+      "arrow_angle": 0,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_emergency",
+      "dest_id": "d_blue_east",
       "label": {
-        "en": "Emergency",
+        "en": "Blue Line Eastbound",
         "hi": null,
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 135,
+      "arrow_angle": 45,
       "status": "open",
       "source": "permanent"
     }
@@ -83,14 +83,19 @@
     "scripts": [
       "en"
     ],
-    "perspective_deg": 1.21,
-    "blur": 0.32,
-    "noise": 0.0443,
-    "lighting": 0.36,
+    "perspective_deg": 3.24,
+    "blur": 1.84,
+    "noise": 0.0544,
+    "lighting": 0.32,
     "clutter": 0,
     "occlusion": 0.016,
-    "jpeg_quality": 88,
-    "template": "board_list"
+    "jpeg_quality": 62,
+    "template": "board_gantry"
   },
-  "closed_edges": []
+  "closed_edges": [],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

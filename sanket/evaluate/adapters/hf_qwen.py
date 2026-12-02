@@ -4,16 +4,22 @@ Supports either calling hosted Hugging Face Inference endpoints or importing
 offline evaluation predictions produced by scripts/colab_qwen.py.
 """
 
+import base64
 import json
 import logging
 import os
 import time
 from pathlib import Path
+from typing import Any
 
 import httpx
 from dotenv import load_dotenv
 
-from sanket.evaluate.adapters.base import BaseAdapter
+from sanket.evaluate.adapters.base import (
+    BaseAdapter,
+    detect_image_mime_type,
+    resolve_task_image_path,
+)
 from sanket.evaluate.prompts import build_prompt
 from sanket.schema import RawResponse, Task
 
@@ -27,12 +33,13 @@ class HFQwenAdapter(BaseAdapter):
 
     def __init__(
         self,
-        model_id: str = "Qwen/Qwen2-VL-7B-Instruct",
+        model_id: str = "Qwen/Qwen2.5-VL-7B-Instruct",
         rpm: int = 10,
         name: str = "qwen_vl",
         predictions_path: Path | str | None = None,
         hf_token: str | None = None,
         endpoint_url: str | None = None,
+        api_key_env: str | None = None,
     ) -> None:
         """Initialize Hugging Face Qwen-VL adapter.
 
@@ -42,11 +49,13 @@ class HFQwenAdapter(BaseAdapter):
             name: Model name.
             predictions_path: Optional path to imported predictions JSONL.
             hf_token: Optional Hugging Face access token.
-            endpoint_url: Optional dedicated HF Inference Endpoint URL.
+            endpoint_url: Optional dedicated HF Inference or Router endpoint URL.
+            api_key_env: Optional explicit env var name for token lookup.
         """
         super().__init__(model_id=model_id, rpm=rpm, name=name)
         load_dotenv()
-        self.hf_token = hf_token or os.environ.get("HF_TOKEN")
+        token_env = api_key_env or "HF_TOKEN"
+        self.hf_token = hf_token or os.environ.get(token_env) or os.environ.get("HF_TOKEN")
         self.endpoint_url = endpoint_url
         self.predictions_path = (
             Path(predictions_path)
@@ -98,12 +107,49 @@ class HFQwenAdapter(BaseAdapter):
             )
 
         prompt_text = build_prompt(task, mode=mode, version=prompt_version)
-        url = self.endpoint_url or f"https://api-inference.huggingface.co/models/{self.model_id}"
+        url = self.endpoint_url or "https://router.huggingface.co/v1/chat/completions"
         headers = {
             "Authorization": f"Bearer {self.hf_token}",
             "Content-Type": "application/json",
         }
-        payload = {"inputs": prompt_text}
+
+        payload: dict[str, Any]
+        if url.endswith("/chat/completions") or "router.huggingface.co" in url:
+            if mode == "image":
+                img_path = resolve_task_image_path(task.image_path)
+                if not img_path.exists():
+                    raise FileNotFoundError(f"Image not found at {task.image_path}")
+                mime_type = detect_image_mime_type(img_path)
+                b64_image = base64.b64encode(img_path.read_bytes()).decode("utf-8")
+                messages: list[dict[str, Any]] = [
+                    {
+                        "role": "user",
+                        "content": [
+                            {"type": "text", "text": prompt_text},
+                            {
+                                "type": "image_url",
+                                "image_url": {"url": f"data:{mime_type};base64,{b64_image}"},
+                            },
+                        ],
+                    }
+                ]
+            else:
+                messages = [{"role": "user", "content": prompt_text}]
+            payload = {"model": self.model_id, "messages": messages, "temperature": 0.0}
+        elif mode == "image":
+            img_path = resolve_task_image_path(task.image_path)
+            if not img_path.exists():
+                raise FileNotFoundError(f"Image not found at {task.image_path}")
+            mime_type = detect_image_mime_type(img_path)
+            b64_image = base64.b64encode(img_path.read_bytes()).decode("utf-8")
+            payload = {
+                "inputs": {
+                    "text": prompt_text,
+                    "image": f"data:{mime_type};base64,{b64_image}",
+                }
+            }
+        else:
+            payload = {"inputs": prompt_text}
 
         t0 = time.perf_counter()
         with httpx.Client(timeout=60.0) as client:
@@ -114,7 +160,9 @@ class HFQwenAdapter(BaseAdapter):
             resp.raise_for_status()
 
             data = resp.json()
-            if isinstance(data, list) and len(data) > 0 and "generated_text" in data[0]:
+            if isinstance(data, dict) and "choices" in data and data["choices"]:
+                reply_text = data["choices"][0]["message"]["content"] or ""
+            elif isinstance(data, list) and len(data) > 0 and "generated_text" in data[0]:
                 reply_text = data[0]["generated_text"]
             elif isinstance(data, dict) and "generated_text" in data:
                 reply_text = data["generated_text"]

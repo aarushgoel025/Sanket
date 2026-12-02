@@ -29,6 +29,11 @@ from sanket.generator.scene_builder import build_scene
 from sanket.graph.solver import gold_answer
 from sanket.questions.templates import make_task
 from sanket.schema import ANSWER_OPTIONS, Knobs, Task, Venue
+from sanket.verify.fidelity import fidelity_ok
+from sanket.verify.independent import independent_answer
+from sanket.verify.pixel_verify import pixel_ok
+from sanket.verify.receipt import build_receipt
+from sanket.verify.visibility import visibility_ok
 
 st.set_page_config(
     page_title="Sanket: Wayfinding Sign Benchmark",
@@ -156,10 +161,12 @@ else:
                 scene_json = tmp_dir / f"live_{seed_val}.json"
 
                 geo = render_scene(sb.scene, current_venue, raw_png)
-                augment(
+                fid_ok, fid_reason = fidelity_ok(sb.scene, geo)
+                trans_geo = augment(
                     raw_png, geo, sb.scene.knobs, np.random.default_rng(int(seed_val)), final_png
                 )
                 raw_png.unlink(missing_ok=True)
+                scene_json.write_text(sb.scene.model_dump_json(indent=2), encoding="utf-8")
 
                 task = make_task(
                     sb=sb,
@@ -167,8 +174,8 @@ else:
                     rng=np.random.default_rng(int(seed_val)),
                     task_id=f"live_{seed_val}",
                     seed=int(seed_val),
-                    image_path=str(final_png),
-                    scene_path=str(scene_json),
+                    image_path=final_png.as_posix(),
+                    scene_path=scene_json.as_posix(),
                 )
                 gold_ans = gold_answer(
                     venue=current_venue,
@@ -180,6 +187,18 @@ else:
                     listed=(qtype_choice != "ABSENT"),
                 )
                 task.gold = gold_ans
+                indep_ans = independent_answer(sb.scene, task)
+                vis_ok, vis_ratio = visibility_ok(sb.scene, task, trans_geo)
+                pix_ok, pix_contrast, pix_reason = pixel_ok(final_png, sb.scene, task, trans_geo)
+                task.receipt = build_receipt(
+                    task=task,
+                    scene=sb.scene,
+                    solver_answer=gold_ans,
+                    independent_answer=indep_ans,
+                    fidelity=(fid_ok, fid_reason),
+                    visibility=(vis_ok, vis_ratio),
+                    pixel=(pix_ok, pix_contrast, pix_reason),
+                )
 
                 st.session_state["live_task"] = task
                 st.session_state["live_scene"] = sb.scene
@@ -346,12 +365,12 @@ with st.expander("📜 View Cryptographic Verification Receipt", expanded=False)
                 "Status": f"✅ PASSED ({receipt.evidence_visible_ratio * 100:.1f}%)"
                 if receipt.visibility_ok
                 else "❌ FAILED",
-                "Condition": "Evidence occlusion <= 5%",
+                "Condition": "Evidence occlusion <= 10%",
             },
             {
                 "Verification Gate": "Blind Prior Filter",
                 "Status": "✅ PASSED (No leakage)" if not receipt.blind_rejected else "❌ FAILED",
-                "Condition": "Zero-image guessing accuracy <= 25%",
+                "Condition": "Zero-image accuracy < blind threshold",
             },
             {
                 "Verification Gate": "Counterfactual Pair Verified",
@@ -494,10 +513,12 @@ else:
                 scene_json = tmp_dir / f"live_{seed_val}.json"
 
                 geo = render_scene(sb.scene, current_venue, raw_png)
-                augment(
+                fid_ok, fid_reason = fidelity_ok(sb.scene, geo)
+                trans_geo = augment(
                     raw_png, geo, sb.scene.knobs, np.random.default_rng(int(seed_val)), final_png
                 )
                 raw_png.unlink(missing_ok=True)
+                scene_json.write_text(sb.scene.model_dump_json(indent=2), encoding="utf-8")
 
                 task = make_task(
                     sb=sb,
@@ -505,8 +526,8 @@ else:
                     rng=np.random.default_rng(int(seed_val)),
                     task_id=f"live_{seed_val}",
                     seed=int(seed_val),
-                    image_path=str(final_png),
-                    scene_path=str(scene_json),
+                    image_path=final_png.as_posix(),
+                    scene_path=scene_json.as_posix(),
                 )
                 gold_ans = gold_answer(
                     venue=current_venue,
@@ -518,6 +539,18 @@ else:
                     listed=(qtype_choice != "ABSENT"),
                 )
                 task.gold = gold_ans
+                indep_ans = independent_answer(sb.scene, task)
+                vis_ok, vis_ratio = visibility_ok(sb.scene, task, trans_geo)
+                pix_ok, pix_contrast, pix_reason = pixel_ok(final_png, sb.scene, task, trans_geo)
+                task.receipt = build_receipt(
+                    task=task,
+                    scene=sb.scene,
+                    solver_answer=gold_ans,
+                    independent_answer=indep_ans,
+                    fidelity=(fid_ok, fid_reason),
+                    visibility=(vis_ok, vis_ratio),
+                    pixel=(pix_ok, pix_contrast, pix_reason),
+                )
 
                 st.session_state["live_task"] = task
                 st.session_state["live_scene"] = sb.scene
@@ -684,12 +717,12 @@ with st.expander("📜 View Cryptographic Verification Receipt", expanded=False)
                 "Status": f"✅ PASSED ({receipt.evidence_visible_ratio * 100:.1f}%)"
                 if receipt.visibility_ok
                 else "❌ FAILED",
-                "Condition": "Evidence occlusion <= 5%",
+                "Condition": "Evidence occlusion <= 10%",
             },
             {
                 "Verification Gate": "Blind Prior Filter",
                 "Status": "✅ PASSED (No leakage)" if not receipt.blind_rejected else "❌ FAILED",
-                "Condition": "Zero-image guessing accuracy <= 25%",
+                "Condition": "Zero-image accuracy < blind threshold",
             },
             {
                 "Verification Gate": "Counterfactual Pair Verified",

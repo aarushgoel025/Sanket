@@ -7,12 +7,11 @@ Keys read strictly from environment via python-dotenv.
 import logging
 import os
 import time
-from pathlib import Path
 
 from dotenv import load_dotenv
 from PIL import Image
 
-from sanket.evaluate.adapters.base import BaseAdapter
+from sanket.evaluate.adapters.base import BaseAdapter, resolve_task_image_path
 from sanket.evaluate.prompts import build_prompt
 from sanket.schema import RawResponse, Task
 
@@ -28,6 +27,7 @@ class GeminiAdapter(BaseAdapter):
         rpm: int = 10,
         name: str = "gemini_flash",
         api_key: str | None = None,
+        api_key_env: str | None = None,
     ) -> None:
         """Initialize Gemini adapter.
 
@@ -36,19 +36,21 @@ class GeminiAdapter(BaseAdapter):
             rpm: Requests per minute throttle limit.
             name: Model name.
             api_key: Optional explicit API key (defaults to GEMINI_API_KEY from environment).
+            api_key_env: Optional explicit environment variable name for API key lookup.
         """
         super().__init__(model_id=model_id, rpm=rpm, name=name)
+        self.api_key_env = api_key_env or "GEMINI_API_KEY"
         load_dotenv()
-        self._api_key = api_key or os.environ.get("GEMINI_API_KEY")
+        self._api_key = api_key or os.environ.get(self.api_key_env)
 
     def _get_client(self):
         """Lazy initialization of google-genai Client."""
         if not self._api_key:
             load_dotenv()
-            self._api_key = os.environ.get("GEMINI_API_KEY")
+            self._api_key = os.environ.get(self.api_key_env)
         if not self._api_key:
             raise ValueError(
-                "GEMINI_API_KEY environment variable not set. Add it to .env or environment."
+                f"{self.api_key_env} environment variable not set. Add it to .env or environment."
             )
         from google import genai
 
@@ -70,15 +72,7 @@ class GeminiAdapter(BaseAdapter):
 
         contents = []
         if mode == "image":
-            img_path = Path(task.image_path)
-            if not img_path.exists():
-                candidate = Path("data/real_photos") / img_path
-                if candidate.exists():
-                    img_path = candidate
-                else:
-                    candidate2 = Path("data/real_photos/images") / img_path.name
-                    if candidate2.exists():
-                        img_path = candidate2
+            img_path = resolve_task_image_path(task.image_path)
             if not img_path.exists():
                 raise FileNotFoundError(f"Image not found at {task.image_path}")
             img = Image.open(img_path)

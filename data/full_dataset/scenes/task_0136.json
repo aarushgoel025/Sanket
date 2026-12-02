@@ -1,86 +1,72 @@
 {
-  "scene_id": "scene_railway_station_j_platform_end_egocentric_45134",
+  "scene_id": "scene_railway_station_j_exit_hall_override_38724",
   "venue_id": "railway_station",
-  "junction_id": "j_platform_end",
+  "junction_id": "j_exit_hall",
   "heading": 270,
   "entries": [
-    {
-      "dest_id": "d_lift",
-      "label": {
-        "en": "Lift",
-        "hi": "लिफ्ट",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 270,
-      "status": "open",
-      "source": "permanent"
-    },
     {
       "dest_id": "d_p2",
       "label": {
         "en": "Platform 2",
         "hi": "प्लेटफ़ॉर्म 2",
-        "regional": null,
-        "regional_script": null
+        "regional": "நடைமேடை 2",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 90,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_ticket",
+      "label": {
+        "en": "Ticket Counter",
+        "hi": "टिकट खिड़की",
+        "regional": "பயணச்சீட்டு முகப்பு",
+        "regional_script": "Tamil"
       },
       "arrow_angle": 0,
       "status": "open",
       "source": "permanent"
+    },
+    {
+      "dest_id": "d_ticket",
+      "label": {
+        "en": "Ticket Counter",
+        "hi": "टिकट खिड़की",
+        "regional": "பயணச்சீட்டு முகப்பு",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 90,
+      "status": "open",
+      "source": "temporary_notice"
     }
   ],
-  "distractors": [
-    {
-      "id": "distractor_1",
-      "kind": "ad",
-      "content": "City Health Checkup - 20% Off",
-      "position": [
-        0.94,
-        0.92
-      ]
-    },
-    {
-      "id": "distractor_2",
-      "kind": "icon",
-      "content": "dustbin",
-      "position": [
-        0.1,
-        0.92
-      ]
-    },
-    {
-      "id": "distractor_3",
-      "kind": "icon",
-      "content": "fire_extinguisher",
-      "position": [
-        0.22,
-        0.92
-      ]
-    },
-    {
-      "id": "distractor_4",
-      "kind": "icon",
-      "content": "dustbin",
-      "position": [
-        0.72,
-        0.92
-      ]
-    }
-  ],
+  "distractors": [],
   "knobs": {
     "n_entries": 2,
     "scripts": [
       "en",
-      "hi"
+      "hi",
+      "regional"
     ],
-    "perspective_deg": 17.94,
-    "blur": 0.71,
-    "noise": 0.0157,
-    "lighting": 0.03,
-    "clutter": 4,
+    "perspective_deg": 17.23,
+    "blur": 1.79,
+    "noise": 0.0171,
+    "lighting": 0.1,
+    "clutter": 0,
     "occlusion": 0.123,
-    "jpeg_quality": 76,
-    "template": "board_gantry"
+    "jpeg_quality": 62,
+    "template": "board_list"
   },
-  "closed_edges": []
+  "closed_edges": [
+    [
+      "j_exit_hall",
+      "j_concourse"
+    ]
+  ],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

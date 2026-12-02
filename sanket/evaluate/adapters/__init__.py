@@ -32,17 +32,34 @@ def create_adapter(profile: ModelProfile) -> BaseAdapter:
     """
     adapter_type = profile.adapter.strip().lower()
     if adapter_type == "gemini":
-        return GeminiAdapter(model_id=profile.model_id, rpm=profile.rpm, name=profile.name)
-    if adapter_type in ("openai_compat", "openai"):
-        base_url = profile.base_url or "https://openrouter.ai/api/v1"
+        return GeminiAdapter(
+            model_id=profile.model_id,
+            rpm=profile.rpm,
+            name=profile.name,
+            api_key_env=profile.api_key_env,
+        )
+    if adapter_type in ("openai_compat", "openai", "mistral"):
+        default_url = (
+            "https://api.mistral.ai/v1"
+            if adapter_type == "mistral"
+            else "https://openrouter.ai/api/v1"
+        )
+        base_url = profile.base_url or default_url
         return OpenAICompatAdapter(
             model_id=profile.model_id,
             base_url=base_url,
             rpm=profile.rpm,
             name=profile.name,
+            api_key_env=profile.api_key_env,
         )
     if adapter_type in ("hf_qwen", "hf", "qwen"):
-        return HFQwenAdapter(model_id=profile.model_id, rpm=profile.rpm, name=profile.name)
+        return HFQwenAdapter(
+            model_id=profile.model_id,
+            rpm=profile.rpm,
+            name=profile.name,
+            endpoint_url=profile.base_url,
+            api_key_env=profile.api_key_env,
+        )
     if adapter_type == "oracle":
         return OracleAdapter(rpm=profile.rpm)
     if adapter_type == "random":

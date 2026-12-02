@@ -1,14 +1,14 @@
 {
-  "scene_id": "scene_hospital_j_atrium_closure_28614",
-  "venue_id": "hospital",
-  "junction_id": "j_atrium",
+  "scene_id": "scene_airport_terminal_j_check_in_direct_28614",
+  "venue_id": "airport_terminal",
+  "junction_id": "j_check_in",
   "heading": 90,
   "entries": [
     {
-      "dest_id": "d_lab",
+      "dest_id": "d_gates_a1",
       "label": {
-        "en": "Pathology Lab",
-        "hi": "जांच प्रयोगशाला",
+        "en": "Gates A1-A5",
+        "hi": "गेट A1-A5",
         "regional": null,
         "regional_script": null
       },
@@ -17,38 +17,38 @@
       "source": "permanent"
     },
     {
-      "dest_id": "d_opd",
+      "dest_id": "d_gates_b1",
       "label": {
-        "en": "OPD",
-        "hi": "बाह्य रोगी विभाग",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 180,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_pharmacy",
-      "label": {
-        "en": "Pharmacy",
-        "hi": "दवाखाना",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 45,
-      "status": "closed",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_canteen",
-      "label": {
-        "en": "Canteen",
-        "hi": "कैंटीन",
+        "en": "Gates B1-B5",
+        "hi": "गेट B1-B5",
         "regional": null,
         "regional_script": null
       },
       "arrow_angle": 0,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_gates_b6",
+      "label": {
+        "en": "Gates B6-B10",
+        "hi": "गेट B6-B10",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 0,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_baggage",
+      "label": {
+        "en": "Baggage Claim",
+        "hi": "सामान प्राप्ति",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 90,
       "status": "open",
       "source": "permanent"
     }
@@ -94,9 +94,7 @@
   "knobs": {
     "n_entries": 4,
     "scripts": [
-      "en",
-      "hi",
-      "regional"
+      "hi"
     ],
     "perspective_deg": 3.92,
     "blur": 2.38,
@@ -107,10 +105,10 @@
     "jpeg_quality": 78,
     "template": "board_list"
   },
-  "closed_edges": [
-    [
-      "j_atrium",
-      "d_pharmacy"
-    ]
-  ]
+  "closed_edges": [],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

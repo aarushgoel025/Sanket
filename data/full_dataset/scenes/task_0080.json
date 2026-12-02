@@ -1,66 +1,42 @@
 {
-  "scene_id": "scene_hospital_j_corridor_east_closure_81772",
-  "venue_id": "hospital",
-  "junction_id": "j_corridor_east",
+  "scene_id": "scene_railway_station_j_exit_hall_override_81772",
+  "venue_id": "railway_station",
+  "junction_id": "j_exit_hall",
   "heading": 90,
   "entries": [
     {
-      "dest_id": "d_opd",
+      "dest_id": "d_p6",
       "label": {
-        "en": "OPD",
-        "hi": null,
+        "en": "Platform 6",
+        "hi": "प्लेटफ़ॉर्म 6",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 180,
+      "arrow_angle": 270,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_pharmacy",
+      "dest_id": "d_ticket",
       "label": {
-        "en": "Pharmacy",
-        "hi": null,
+        "en": "Ticket Counter",
+        "hi": "टिकट खिड़की",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 180,
+      "arrow_angle": 270,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_emergency",
+      "dest_id": "d_p2",
       "label": {
-        "en": "Emergency",
-        "hi": null,
+        "en": "Platform 2",
+        "hi": "प्लेटफ़ॉर्म 2",
         "regional": null,
         "regional_script": null
       },
       "arrow_angle": 180,
-      "status": "closed",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_radiology",
-      "label": {
-        "en": "Radiology",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 225,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_canteen",
-      "label": {
-        "en": "Canteen",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 0,
       "status": "open",
       "source": "permanent"
     },
@@ -68,11 +44,11 @@
       "dest_id": "d_exit",
       "label": {
         "en": "Main Exit",
-        "hi": null,
+        "hi": "निकास",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 180,
+      "arrow_angle": 45,
       "status": "open",
       "source": "permanent"
     },
@@ -80,25 +56,61 @@
       "dest_id": "d_lift",
       "label": {
         "en": "Lift",
-        "hi": null,
+        "hi": "लिफ्ट",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 315,
+      "arrow_angle": 270,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_lab",
+      "dest_id": "d_p1",
       "label": {
-        "en": "Pathology Lab",
-        "hi": null,
+        "en": "Platform 1",
+        "hi": "प्लेटफ़ॉर्म 1",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 225,
+      "arrow_angle": 270,
       "status": "open",
       "source": "permanent"
+    },
+    {
+      "dest_id": "d_p5",
+      "label": {
+        "en": "Platform 5",
+        "hi": "प्लेटफ़ॉर्म 5",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 270,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_p4",
+      "label": {
+        "en": "Platform 4",
+        "hi": "प्लेटफ़ॉर्म 4",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 270,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_p2",
+      "label": {
+        "en": "Platform 2",
+        "hi": "प्लेटफ़ॉर्म 2",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 270,
+      "status": "open",
+      "source": "temporary_notice"
     }
   ],
   "distractors": [
@@ -142,7 +154,8 @@
   "knobs": {
     "n_entries": 8,
     "scripts": [
-      "en"
+      "en",
+      "hi"
     ],
     "perspective_deg": 24.85,
     "blur": 0.07,
@@ -155,8 +168,13 @@
   },
   "closed_edges": [
     [
-      "j_corridor_west",
-      "d_emergency"
+      "j_exit_hall",
+      "j_concourse"
     ]
-  ]
+  ],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

@@ -1,54 +1,30 @@
 {
-  "scene_id": "scene_railway_station_j_fob_absent_13941",
+  "scene_id": "scene_railway_station_j_fob_direct_77827",
   "venue_id": "railway_station",
   "junction_id": "j_fob",
   "heading": 270,
   "entries": [
     {
-      "dest_id": "d_exit",
+      "dest_id": "d_p2",
       "label": {
-        "en": "Main Exit",
-        "hi": "निकास",
-        "regional": null,
-        "regional_script": null
+        "en": "Platform 2",
+        "hi": "प्लेटफ़ॉर्म 2",
+        "regional": "நடைமேடை 2",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 270,
+      "arrow_angle": 45,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_p3",
+      "dest_id": "d_p1",
       "label": {
-        "en": "Platform 3",
-        "hi": "प्लेटफ़ॉर्म 3",
-        "regional": null,
-        "regional_script": null
+        "en": "Platform 1",
+        "hi": "प्लेटफ़ॉर्म 1",
+        "regional": "நடைமேடை 1",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 90,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_p6",
-      "label": {
-        "en": "Platform 6",
-        "hi": "प्लेटफ़ॉर्म 6",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 180,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_toilets",
-      "label": {
-        "en": "Toilets",
-        "hi": "शौचालय",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 270,
+      "arrow_angle": 0,
       "status": "open",
       "source": "permanent"
     },
@@ -57,8 +33,20 @@
       "label": {
         "en": "Waiting Hall",
         "hi": "प्रतीक्षालय",
-        "regional": null,
-        "regional_script": null
+        "regional": "காத்திருப்பு அறை",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 270,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_lift",
+      "label": {
+        "en": "Lift",
+        "hi": "लिफ्ट",
+        "regional": "மின்தூக்கி",
+        "regional_script": "Tamil"
       },
       "arrow_angle": 270,
       "status": "open",
@@ -69,34 +57,46 @@
       "label": {
         "en": "Platform 4",
         "hi": "प्लेटफ़ॉर्म 4",
-        "regional": null,
-        "regional_script": null
+        "regional": "நடைமேடை 4",
+        "regional_script": "Tamil"
       },
       "arrow_angle": 135,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_p1",
+      "dest_id": "d_ticket",
       "label": {
-        "en": "Platform 1",
-        "hi": "प्लेटफ़ॉर्म 1",
-        "regional": null,
-        "regional_script": null
+        "en": "Ticket Counter",
+        "hi": "टिकट खिड़की",
+        "regional": "பயணச்சீட்டு முகப்பு",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 0,
+      "arrow_angle": 270,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_p2",
+      "dest_id": "d_p5",
       "label": {
-        "en": "Platform 2",
-        "hi": "प्लेटफ़ॉर्म 2",
-        "regional": null,
-        "regional_script": null
+        "en": "Platform 5",
+        "hi": "प्लेटफ़ॉर्म 5",
+        "regional": "நடைமேடை 5",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 45,
+      "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_exit",
+      "label": {
+        "en": "Main Exit",
+        "hi": "निकास",
+        "regional": "முதன்மை வெளியேற்றம்",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 270,
       "status": "open",
       "source": "permanent"
     }
@@ -105,18 +105,18 @@
     {
       "id": "distractor_1",
       "kind": "icon",
-      "content": "drinking_water",
+      "content": "dustbin",
       "position": [
-        0.8,
+        0.68,
         0.04
       ]
     },
     {
       "id": "distractor_2",
-      "kind": "number",
-      "content": "Zone 4B",
+      "kind": "icon",
+      "content": "drinking_water",
       "position": [
-        0.32,
+        0.08,
         0.04
       ]
     }
@@ -125,7 +125,8 @@
     "n_entries": 8,
     "scripts": [
       "en",
-      "hi"
+      "hi",
+      "regional"
     ],
     "perspective_deg": 11.53,
     "blur": 1.35,
@@ -136,5 +137,10 @@
     "jpeg_quality": 67,
     "template": "board_list"
   },
-  "closed_edges": []
+  "closed_edges": [],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

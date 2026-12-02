@@ -1,73 +1,49 @@
 {
-  "scene_id": "scene_hospital_j_atrium_closure_94320",
-  "venue_id": "hospital",
-  "junction_id": "j_atrium",
-  "heading": 135,
+  "scene_id": "scene_metro_interchange_j_magenta_concourse_multi_hop_94320",
+  "venue_id": "metro_interchange",
+  "junction_id": "j_magenta_concourse",
+  "heading": 270,
   "entries": [
     {
-      "dest_id": "d_pharmacy",
+      "dest_id": "d_restroom",
       "label": {
-        "en": "Pharmacy",
+        "en": "Restrooms",
         "hi": null,
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 0,
+      "arrow_angle": 225,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_canteen",
+      "dest_id": "d_blue_west",
       "label": {
-        "en": "Canteen",
+        "en": "Blue Line Westbound",
         "hi": null,
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 315,
+      "arrow_angle": 180,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_reception",
+      "dest_id": "d_magenta_north",
       "label": {
-        "en": "Reception",
+        "en": "Magenta Line Northbound",
         "hi": null,
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 45,
-      "status": "closed",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_lift",
-      "label": {
-        "en": "Lift",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 315,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_emergency",
-      "label": {
-        "en": "Emergency",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 135,
+      "arrow_angle": 90,
       "status": "open",
       "source": "permanent"
     }
   ],
   "distractors": [],
   "knobs": {
-    "n_entries": 5,
+    "n_entries": 3,
     "scripts": [
       "en"
     ],
@@ -78,12 +54,74 @@
     "clutter": 0,
     "occlusion": 0.116,
     "jpeg_quality": 88,
-    "template": "board_list"
+    "template": "board_multihop"
   },
-  "closed_edges": [
-    [
-      "j_atrium",
-      "d_reception"
-    ]
-  ]
+  "closed_edges": [],
+  "board1_entries": [
+    {
+      "dest_id": "j_magenta_concourse",
+      "label": {
+        "en": "Magenta Line Level (To Magenta Line Northbound)",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 135,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "j_interchange_hub",
+      "label": {
+        "en": "Transfer Plaza (To Ticket Vending)",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 135,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "branch_entries": [
+    {
+      "dest_id": "d_tvm",
+      "label": {
+        "en": "Ticket Vending",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 270,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_elevator",
+      "label": {
+        "en": "Station Lift",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 315,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_blue_west",
+      "label": {
+        "en": "Blue Line Westbound",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "hop1_junction_name": "Blue Line Platform Hall",
+  "active_board_name": "Magenta Line Level",
+  "branch_board_name": "Transfer Plaza"
 }

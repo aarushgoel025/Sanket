@@ -1,30 +1,18 @@
 {
-  "scene_id": "scene_railway_station_j_exit_hall_binding_55083",
+  "scene_id": "scene_railway_station_j_exit_hall_egocentric_60292",
   "venue_id": "railway_station",
   "junction_id": "j_exit_hall",
   "heading": 180,
   "entries": [
     {
-      "dest_id": "d_p5",
+      "dest_id": "d_waiting",
       "label": {
-        "en": "Platform 5",
-        "hi": null,
+        "en": "Waiting Hall",
+        "hi": "प्रतीक्षालय",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 180,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_p6",
-      "label": {
-        "en": "Platform 6",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 180,
+      "arrow_angle": 90,
       "status": "open",
       "source": "permanent"
     },
@@ -32,7 +20,7 @@
       "dest_id": "d_p2",
       "label": {
         "en": "Platform 2",
-        "hi": null,
+        "hi": "प्लेटफ़ॉर्म 2",
         "regional": null,
         "regional_script": null
       },
@@ -44,7 +32,7 @@
       "dest_id": "d_p1",
       "label": {
         "en": "Platform 1",
-        "hi": null,
+        "hi": "प्लेटफ़ॉर्म 1",
         "regional": null,
         "regional_script": null
       },
@@ -56,31 +44,7 @@
       "dest_id": "d_p3",
       "label": {
         "en": "Platform 3",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 90,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_p4",
-      "label": {
-        "en": "Platform 4",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 90,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_lift",
-      "label": {
-        "en": "Lift",
-        "hi": null,
+        "hi": "प्लेटफ़ॉर्म 3",
         "regional": null,
         "regional_script": null
       },
@@ -92,20 +56,45 @@
       "dest_id": "d_exit",
       "label": {
         "en": "Main Exit",
-        "hi": null,
+        "hi": "निकास",
         "regional": null,
         "regional_script": null
       },
       "arrow_angle": 315,
       "status": "open",
       "source": "permanent"
+    },
+    {
+      "dest_id": "d_p6",
+      "label": {
+        "en": "Platform 6",
+        "hi": "प्लेटफ़ॉर्म 6",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_lift",
+      "label": {
+        "en": "Lift",
+        "hi": "लिफ्ट",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 90,
+      "status": "open",
+      "source": "permanent"
     }
   ],
   "distractors": [],
   "knobs": {
-    "n_entries": 8,
+    "n_entries": 7,
     "scripts": [
-      "en"
+      "en",
+      "hi"
     ],
     "perspective_deg": 21.17,
     "blur": 2.09,
@@ -114,7 +103,12 @@
     "clutter": 0,
     "occlusion": 0.073,
     "jpeg_quality": 88,
-    "template": "board_grid"
+    "template": "board_gantry"
   },
-  "closed_edges": []
+  "closed_edges": [],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

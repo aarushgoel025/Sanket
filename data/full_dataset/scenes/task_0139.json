@@ -1,119 +1,128 @@
 {
-  "scene_id": "scene_hospital_j_corridor_west_binding_63491",
-  "venue_id": "hospital",
-  "junction_id": "j_corridor_west",
-  "heading": 180,
+  "scene_id": "scene_railway_station_j_platform_end_multi_hop_24700",
+  "venue_id": "railway_station",
+  "junction_id": "j_platform_end",
+  "heading": 90,
   "entries": [
     {
-      "dest_id": "d_reception",
+      "dest_id": "d_p3",
       "label": {
-        "en": "Reception",
-        "hi": "स्वागत कक्ष",
+        "en": "Platform 3",
+        "hi": "प्लेटफ़ॉर्म 3",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_waiting",
+      "label": {
+        "en": "Waiting Hall",
+        "hi": "प्रतीक्षालय",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 90,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_p5",
+      "label": {
+        "en": "Platform 5",
+        "hi": "प्लेटफ़ॉर्म 5",
         "regional": null,
         "regional_script": null
       },
       "arrow_angle": 270,
       "status": "open",
       "source": "permanent"
-    },
-    {
-      "dest_id": "d_exit",
-      "label": {
-        "en": "Main Exit",
-        "hi": "निकास",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 270,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_radiology",
-      "label": {
-        "en": "Radiology",
-        "hi": "रेडियोलॉजी",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 225,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_lab",
-      "label": {
-        "en": "Pathology Lab",
-        "hi": "जांच प्रयोगशाला",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 225,
-      "status": "open",
-      "source": "permanent"
     }
   ],
-  "distractors": [
-    {
-      "id": "distractor_1",
-      "kind": "icon",
-      "content": "escalator",
-      "position": [
-        0.68,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_2",
-      "kind": "number",
-      "content": "Helpline: 139",
-      "position": [
-        0.32,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_3",
-      "kind": "number",
-      "content": "Sign ID: #402",
-      "position": [
-        0.44,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_4",
-      "kind": "number",
-      "content": "Helpline: 139",
-      "position": [
-        0.08,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_5",
-      "kind": "text",
-      "content": "Queue here",
-      "position": [
-        0.2,
-        0.04
-      ]
-    }
-  ],
+  "distractors": [],
   "knobs": {
-    "n_entries": 4,
+    "n_entries": 3,
     "scripts": [
       "en",
       "hi"
     ],
-    "perspective_deg": 4.78,
-    "blur": 0.7,
-    "noise": 0.025,
-    "lighting": 0.24,
+    "perspective_deg": 20.6,
+    "blur": 0.48,
+    "noise": 0.0167,
+    "lighting": 0.17,
     "clutter": 5,
     "occlusion": 0.079,
-    "jpeg_quality": 86,
-    "template": "board_grid"
+    "jpeg_quality": 81,
+    "template": "board_multihop"
   },
-  "closed_edges": []
+  "closed_edges": [],
+  "board1_entries": [
+    {
+      "dest_id": "j_concourse",
+      "label": {
+        "en": "Main Concourse (To Platform 1)",
+        "hi": "मुख्य कॉनकोर्स (प्लेटफ़ॉर्म 1 हेतु)",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 315,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "j_platform_end",
+      "label": {
+        "en": "Platform End Hall (To Platform 5)",
+        "hi": "प्लेटफ़ॉर्म छोर हॉल (प्लेटफ़ॉर्म 5 हेतु)",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 225,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "branch_entries": [
+    {
+      "dest_id": "d_p1",
+      "label": {
+        "en": "Platform 1",
+        "hi": "प्लेटफ़ॉर्म 1",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_p4",
+      "label": {
+        "en": "Platform 4",
+        "hi": "प्लेटफ़ॉर्म 4",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_toilets",
+      "label": {
+        "en": "Toilets",
+        "hi": "शौचालय",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 45,
+      "status": "open",
+      "source": "permanent"
+    }
+  ],
+  "hop1_junction_name": "Foot Over Bridge",
+  "active_board_name": "Platform End Hall",
+  "branch_board_name": "Main Concourse"
 }

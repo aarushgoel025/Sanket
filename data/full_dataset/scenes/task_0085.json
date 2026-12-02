@@ -1,74 +1,38 @@
 {
-  "scene_id": "scene_railway_station_j_platform_end_binding_59352",
-  "venue_id": "railway_station",
-  "junction_id": "j_platform_end",
+  "scene_id": "scene_airport_terminal_j_security_hub_binding_12845",
+  "venue_id": "airport_terminal",
+  "junction_id": "j_security_hub",
   "heading": 135,
   "entries": [
     {
-      "dest_id": "d_p6",
+      "dest_id": "d_gates_a1",
       "label": {
-        "en": "Platform 6",
-        "hi": null,
+        "en": "Gates A1-A5",
+        "hi": "गेट A1-A5",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 315,
+      "arrow_angle": 180,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_p3",
+      "dest_id": "d_immigration",
       "label": {
-        "en": "Platform 3",
-        "hi": null,
+        "en": "Immigration",
+        "hi": "आव्रजन कक्ष",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 135,
+      "arrow_angle": 225,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_p1",
+      "dest_id": "d_customs_exit",
       "label": {
-        "en": "Platform 1",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 135,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_p2",
-      "label": {
-        "en": "Platform 2",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 135,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_p4",
-      "label": {
-        "en": "Platform 4",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 135,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_ticket",
-      "label": {
-        "en": "Ticket Counter",
-        "hi": null,
+        "en": "Customs Exit",
+        "hi": "कस्टम निकास",
         "regional": null,
         "regional_script": null
       },
@@ -77,14 +41,50 @@
       "source": "permanent"
     },
     {
-      "dest_id": "d_p5",
+      "dest_id": "d_lounge",
       "label": {
-        "en": "Platform 5",
-        "hi": null,
+        "en": "Executive Lounge",
+        "hi": "विश्राम लाउंज",
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 225,
+      "arrow_angle": 90,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_gates_a6",
+      "label": {
+        "en": "Gates A6-A10",
+        "hi": "गेट A6-A10",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_gates_b1",
+      "label": {
+        "en": "Gates B1-B5",
+        "hi": "गेट B1-B5",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 270,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_gates_b6",
+      "label": {
+        "en": "Gates B6-B10",
+        "hi": "गेट B6-B10",
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 270,
       "status": "open",
       "source": "permanent"
     }
@@ -95,7 +95,7 @@
       "kind": "ad",
       "content": "Chai & Snacks - Platform 1",
       "position": [
-        0.92,
+        0.44,
         0.04
       ]
     }
@@ -103,7 +103,8 @@
   "knobs": {
     "n_entries": 7,
     "scripts": [
-      "en"
+      "en",
+      "hi"
     ],
     "perspective_deg": 14.68,
     "blur": 1.84,
@@ -114,5 +115,10 @@
     "jpeg_quality": 78,
     "template": "board_grid"
   },
-  "closed_edges": []
+  "closed_edges": [],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

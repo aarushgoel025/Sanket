@@ -1,80 +1,68 @@
 {
-  "scene_id": "scene_railway_station_j_concourse_override_16556",
-  "venue_id": "railway_station",
-  "junction_id": "j_concourse",
-  "heading": 45,
+  "scene_id": "scene_hospital_j_atrium_egocentric_16556",
+  "venue_id": "hospital",
+  "junction_id": "j_atrium",
+  "heading": 270,
   "entries": [
-    {
-      "dest_id": "d_p5",
-      "label": {
-        "en": "Platform 5",
-        "hi": "प्लेटफ़ॉर्म 5",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 315,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_p6",
-      "label": {
-        "en": "Platform 6",
-        "hi": "प्लेटफ़ॉर्म 6",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 45,
-      "status": "open",
-      "source": "permanent"
-    },
     {
       "dest_id": "d_lift",
       "label": {
         "en": "Lift",
         "hi": "लिफ्ट",
-        "regional": null,
-        "regional_script": null
+        "regional": "மின்தூக்கி",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_reception",
+      "label": {
+        "en": "Reception",
+        "hi": "स्वागत कक्ष",
+        "regional": "வரவேற்பு",
+        "regional_script": "Tamil"
       },
       "arrow_angle": 270,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_exit",
+      "dest_id": "d_lab",
       "label": {
-        "en": "Main Exit",
-        "hi": "निकास",
-        "regional": null,
-        "regional_script": null
+        "en": "Pathology Lab",
+        "hi": "जांच प्रयोगशाला",
+        "regional": "ஆய்வகம்",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 315,
+      "arrow_angle": 90,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_ticket",
+      "dest_id": "d_canteen",
       "label": {
-        "en": "Ticket Counter",
-        "hi": "टिकट खिड़की",
-        "regional": null,
-        "regional_script": null
+        "en": "Canteen",
+        "hi": "कैंटीन",
+        "regional": "உணவகம்",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 135,
+      "arrow_angle": 180,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_p6",
+      "dest_id": "d_pharmacy",
       "label": {
-        "en": "Platform 6",
-        "hi": "प्लेटफ़ॉर्म 6",
-        "regional": null,
-        "regional_script": null
+        "en": "Pharmacy",
+        "hi": "दवाखाना",
+        "regional": "மருந்தகம்",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 315,
+      "arrow_angle": 225,
       "status": "open",
-      "source": "temporary_notice"
+      "source": "permanent"
     }
   ],
   "distractors": [
@@ -95,19 +83,19 @@
       "hi",
       "regional"
     ],
-    "perspective_deg": 4.12,
-    "blur": 1.19,
-    "noise": 0.0532,
-    "lighting": 0.02,
+    "perspective_deg": 11.91,
+    "blur": 2.22,
+    "noise": 0.0035,
+    "lighting": 0.22,
     "clutter": 1,
     "occlusion": 0.028,
-    "jpeg_quality": 79,
+    "jpeg_quality": 61,
     "template": "board_list"
   },
-  "closed_edges": [
-    [
-      "j_concourse",
-      "j_exit_hall"
-    ]
-  ]
+  "closed_edges": [],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

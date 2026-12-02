@@ -1,90 +1,90 @@
 {
-  "scene_id": "scene_hospital_j_atrium_override_85871",
-  "venue_id": "hospital",
-  "junction_id": "j_atrium",
+  "scene_id": "scene_metro_interchange_j_blue_concourse_override_85871",
+  "venue_id": "metro_interchange",
+  "junction_id": "j_blue_concourse",
   "heading": 45,
   "entries": [
     {
-      "dest_id": "d_pharmacy",
+      "dest_id": "d_magenta_south",
       "label": {
-        "en": "Pharmacy",
-        "hi": "दवाखाना",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 90,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_lift",
-      "label": {
-        "en": "Lift",
-        "hi": "लिफ्ट",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 45,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_reception",
-      "label": {
-        "en": "Reception",
-        "hi": "स्वागत कक्ष",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 135,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_canteen",
-      "label": {
-        "en": "Canteen",
-        "hi": "कैंटीन",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 315,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_exit",
-      "label": {
-        "en": "Main Exit",
-        "hi": "निकास",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 180,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_opd",
-      "label": {
-        "en": "OPD",
-        "hi": "बाह्य रोगी विभाग",
-        "regional": null,
-        "regional_script": null
+        "en": "Magenta Line Southbound",
+        "hi": "मैजेंटा लाइन दक्षिण दिशा",
+        "regional": "மெஜந்தா வழித்தடம் தெற்கு",
+        "regional_script": "Tamil"
       },
       "arrow_angle": 225,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_lift",
+      "dest_id": "d_helpdesk",
       "label": {
-        "en": "Lift",
-        "hi": "लिफ्ट",
-        "regional": null,
-        "regional_script": null
+        "en": "Customer Care",
+        "hi": "ग्राहक सेवा केंद्र",
+        "regional": "பயணிகள் உதவி மையம்",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 315,
+      "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_tvm",
+      "label": {
+        "en": "Ticket Vending",
+        "hi": "टिकट मशीन",
+        "regional": "பயணச்சீட்டு இயந்திரம்",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 225,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_blue_east",
+      "label": {
+        "en": "Blue Line Eastbound",
+        "hi": "ब्लू लाइन पूर्व दिशा",
+        "regional": "நீல வழித்தடம் கிழக்கு",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 45,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_gate1",
+      "label": {
+        "en": "Gate 1 City Exit",
+        "hi": "गेट 1 शहर निकास",
+        "regional": "வாயில் 1 நகர வெளியேற்றம்",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 225,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_magenta_north",
+      "label": {
+        "en": "Magenta Line Northbound",
+        "hi": "मैजेंटा लाइन उत्तर दिशा",
+        "regional": "மெஜந்தா வழித்தடம் வடக்கு",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 225,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_helpdesk",
+      "label": {
+        "en": "Customer Care",
+        "hi": "ग्राहक सेवा केंद्र",
+        "regional": "பயணிகள் உதவி மையம்",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 225,
       "status": "open",
       "source": "temporary_notice"
     }
@@ -113,7 +113,8 @@
     "n_entries": 6,
     "scripts": [
       "en",
-      "hi"
+      "hi",
+      "regional"
     ],
     "perspective_deg": 2.34,
     "blur": 0.78,
@@ -126,8 +127,13 @@
   },
   "closed_edges": [
     [
-      "j_atrium",
-      "j_corridor_east"
+      "j_blue_concourse",
+      "j_gate_hall"
     ]
-  ]
+  ],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

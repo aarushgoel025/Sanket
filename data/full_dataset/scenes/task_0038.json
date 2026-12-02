@@ -1,13 +1,37 @@
 {
-  "scene_id": "scene_railway_station_j_exit_hall_closure_53297",
-  "venue_id": "railway_station",
-  "junction_id": "j_exit_hall",
+  "scene_id": "scene_hospital_j_corridor_east_override_53297",
+  "venue_id": "hospital",
+  "junction_id": "j_corridor_east",
   "heading": 45,
   "entries": [
     {
-      "dest_id": "d_lift",
+      "dest_id": "d_emergency",
       "label": {
-        "en": "Lift",
+        "en": "Emergency",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 270,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_canteen",
+      "label": {
+        "en": "Canteen",
+        "hi": null,
+        "regional": null,
+        "regional_script": null
+      },
+      "arrow_angle": 45,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_pharmacy",
+      "label": {
+        "en": "Pharmacy",
         "hi": null,
         "regional": null,
         "regional_script": null
@@ -17,52 +41,40 @@
       "source": "permanent"
     },
     {
-      "dest_id": "d_toilets",
+      "dest_id": "d_reception",
       "label": {
-        "en": "Toilets",
+        "en": "Reception",
         "hi": null,
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 225,
+      "arrow_angle": 270,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_ticket",
+      "dest_id": "d_lab",
       "label": {
-        "en": "Ticket Counter",
+        "en": "Pathology Lab",
         "hi": null,
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 225,
-      "status": "closed",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_p2",
-      "label": {
-        "en": "Platform 2",
-        "hi": null,
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 225,
+      "arrow_angle": 270,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_p3",
+      "dest_id": "d_pharmacy",
       "label": {
-        "en": "Platform 3",
+        "en": "Pharmacy",
         "hi": null,
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 225,
+      "arrow_angle": 270,
       "status": "open",
-      "source": "permanent"
+      "source": "temporary_notice"
     }
   ],
   "distractors": [
@@ -137,8 +149,13 @@
   },
   "closed_edges": [
     [
-      "j_concourse",
-      "d_ticket"
+      "j_corridor_east",
+      "j_atrium"
     ]
-  ]
+  ],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

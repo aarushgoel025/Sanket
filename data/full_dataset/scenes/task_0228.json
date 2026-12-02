@@ -1,30 +1,30 @@
 {
-  "scene_id": "scene_railway_station_j_exit_hall_direct_54108",
-  "venue_id": "railway_station",
-  "junction_id": "j_exit_hall",
-  "heading": 225,
+  "scene_id": "scene_airport_terminal_j_pier_south_egocentric_76783",
+  "venue_id": "airport_terminal",
+  "junction_id": "j_pier_south",
+  "heading": 0,
   "entries": [
     {
-      "dest_id": "d_exit",
+      "dest_id": "d_gates_a1",
       "label": {
-        "en": "Main Exit",
-        "hi": "निकास",
-        "regional": null,
-        "regional_script": null
+        "en": "Gates A1-A5",
+        "hi": "गेट A1-A5",
+        "regional": "வாயில்கள் A1-A5",
+        "regional_script": "Tamil"
       },
       "arrow_angle": 270,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_p4",
+      "dest_id": "d_immigration",
       "label": {
-        "en": "Platform 4",
-        "hi": "प्लेटफ़ॉर्म 4",
-        "regional": null,
-        "regional_script": null
+        "en": "Immigration",
+        "hi": "आव्रजन कक्ष",
+        "regional": "குடியேற்றப் பிரிவு",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 45,
+      "arrow_angle": 225,
       "status": "open",
       "source": "permanent"
     }
@@ -32,17 +32,17 @@
   "distractors": [
     {
       "id": "distractor_1",
-      "kind": "text",
-      "content": "Authorized personnel only",
+      "kind": "number",
+      "content": "Gate 18",
       "position": [
-        0.32,
+        0.2,
         0.04
       ]
     },
     {
       "id": "distractor_2",
       "kind": "number",
-      "content": "Helpline: 139",
+      "content": "Bay 07",
       "position": [
         0.8,
         0.04
@@ -51,27 +51,18 @@
     {
       "id": "distractor_3",
       "kind": "ad",
-      "content": "Kashi Souvenirs & Book Depot",
-      "position": [
-        0.08,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_4",
-      "kind": "ad",
-      "content": "Kashi Souvenirs & Book Depot",
+      "content": "Sanket Water - 100% Pure & Safe",
       "position": [
         0.44,
         0.04
       ]
     },
     {
-      "id": "distractor_5",
-      "kind": "ad",
-      "content": "Sanket Water - 100% Pure & Safe",
+      "id": "distractor_4",
+      "kind": "number",
+      "content": "Emergency: 112",
       "position": [
-        0.2,
+        0.08,
         0.04
       ]
     }
@@ -79,18 +70,22 @@
   "knobs": {
     "n_entries": 2,
     "scripts": [
-      "en",
       "hi",
       "regional"
     ],
-    "perspective_deg": 17.26,
-    "blur": 1.1,
-    "noise": 0.0284,
-    "lighting": 0.18,
-    "clutter": 5,
+    "perspective_deg": 11.0,
+    "blur": 1.19,
+    "noise": 0.0265,
+    "lighting": 0.25,
+    "clutter": 4,
     "occlusion": 0.047,
-    "jpeg_quality": 82,
+    "jpeg_quality": 72,
     "template": "board_list"
   },
-  "closed_edges": []
+  "closed_edges": [],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

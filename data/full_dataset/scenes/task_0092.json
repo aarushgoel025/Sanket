@@ -1,54 +1,18 @@
 {
-  "scene_id": "scene_hospital_j_corridor_west_closure_66705",
+  "scene_id": "scene_hospital_j_corridor_east_binding_19487",
   "venue_id": "hospital",
-  "junction_id": "j_corridor_west",
-  "heading": 135,
+  "junction_id": "j_corridor_east",
+  "heading": 90,
   "entries": [
-    {
-      "dest_id": "d_lab",
-      "label": {
-        "en": "Pathology Lab",
-        "hi": "जांच प्रयोगशाला",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 270,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_exit",
-      "label": {
-        "en": "Main Exit",
-        "hi": "निकास",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 315,
-      "status": "closed",
-      "source": "permanent"
-    },
     {
       "dest_id": "d_canteen",
       "label": {
         "en": "Canteen",
         "hi": "कैंटीन",
-        "regional": null,
-        "regional_script": null
+        "regional": "உணவகம்",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 315,
-      "status": "open",
-      "source": "permanent"
-    },
-    {
-      "dest_id": "d_lift",
-      "label": {
-        "en": "Lift",
-        "hi": "लिफ्ट",
-        "regional": null,
-        "regional_script": null
-      },
-      "arrow_angle": 315,
+      "arrow_angle": 0,
       "status": "open",
       "source": "permanent"
     },
@@ -57,22 +21,46 @@
       "label": {
         "en": "Radiology",
         "hi": "रेडियोलॉजी",
-        "regional": null,
-        "regional_script": null
+        "regional": "கதிரியக்கவியல்",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 270,
+      "arrow_angle": 225,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_opd",
+      "dest_id": "d_reception",
       "label": {
-        "en": "OPD",
-        "hi": "बाह्य रोगी विभाग",
-        "regional": null,
-        "regional_script": null
+        "en": "Reception",
+        "hi": "स्वागत कक्ष",
+        "regional": "வரவேற்பு",
+        "regional_script": "Tamil"
       },
       "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_exit",
+      "label": {
+        "en": "Main Exit",
+        "hi": "निकास",
+        "regional": "முதன்மை வெளியேற்றம்",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_lift",
+      "label": {
+        "en": "Lift",
+        "hi": "लिफ्ट",
+        "regional": "மின்தூக்கி",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 315,
       "status": "open",
       "source": "permanent"
     },
@@ -81,10 +69,34 @@
       "label": {
         "en": "Pharmacy",
         "hi": "दवाखाना",
-        "regional": null,
-        "regional_script": null
+        "regional": "மருந்தகம்",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 315,
+      "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_opd",
+      "label": {
+        "en": "OPD",
+        "hi": "बाह्य रोगी विभाग",
+        "regional": "புறநோயாளி பிரிவு",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 180,
+      "status": "open",
+      "source": "permanent"
+    },
+    {
+      "dest_id": "d_lab",
+      "label": {
+        "en": "Pathology Lab",
+        "hi": "जांच प्रयोगशाला",
+        "regional": "ஆய்வகம்",
+        "regional_script": "Tamil"
+      },
+      "arrow_angle": 225,
       "status": "open",
       "source": "permanent"
     }
@@ -92,79 +104,34 @@
   "distractors": [
     {
       "id": "distractor_1",
-      "kind": "text",
-      "content": "Luggage inspection mandatory",
+      "kind": "number",
+      "content": "Pillar 14",
       "position": [
-        0.2,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_2",
-      "kind": "icon",
-      "content": "escalator",
-      "position": [
-        0.68,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_3",
-      "kind": "ad",
-      "content": "Express Luggage Cloakroom",
-      "position": [
-        0.56,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_4",
-      "kind": "text",
-      "content": "Authorized personnel only",
-      "position": [
-        0.32,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_5",
-      "kind": "text",
-      "content": "Queue here",
-      "position": [
-        0.08,
-        0.04
-      ]
-    },
-    {
-      "id": "distractor_6",
-      "kind": "ad",
-      "content": "Kashi Souvenirs & Book Depot",
-      "position": [
-        0.8,
-        0.04
+        0.72,
+        0.92
       ]
     }
   ],
   "knobs": {
-    "n_entries": 7,
+    "n_entries": 8,
     "scripts": [
       "en",
       "hi",
       "regional"
     ],
-    "perspective_deg": 6.67,
-    "blur": 0.33,
-    "noise": 0.0454,
-    "lighting": 0.28,
-    "clutter": 6,
+    "perspective_deg": 3.31,
+    "blur": 1.89,
+    "noise": 0.0422,
+    "lighting": 0.16,
+    "clutter": 1,
     "occlusion": 0.037,
-    "jpeg_quality": 74,
-    "template": "board_list"
+    "jpeg_quality": 82,
+    "template": "board_gantry"
   },
-  "closed_edges": [
-    [
-      "j_atrium",
-      "d_exit"
-    ]
-  ]
+  "closed_edges": [],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

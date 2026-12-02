@@ -1,42 +1,42 @@
 {
-  "scene_id": "scene_railway_station_j_exit_hall_direct_45855",
-  "venue_id": "railway_station",
-  "junction_id": "j_exit_hall",
+  "scene_id": "scene_airport_terminal_j_pier_north_direct_45855",
+  "venue_id": "airport_terminal",
+  "junction_id": "j_pier_north",
   "heading": 45,
   "entries": [
     {
-      "dest_id": "d_p1",
+      "dest_id": "d_express",
       "label": {
-        "en": "Platform 1",
+        "en": "Airport Express",
         "hi": null,
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 225,
+      "arrow_angle": 90,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_waiting",
+      "dest_id": "d_lounge",
       "label": {
-        "en": "Waiting Hall",
+        "en": "Executive Lounge",
         "hi": null,
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 225,
+      "arrow_angle": 90,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_ticket",
+      "dest_id": "d_immigration",
       "label": {
-        "en": "Ticket Counter",
+        "en": "Immigration",
         "hi": null,
         "regional": null,
         "regional_script": null
       },
-      "arrow_angle": 225,
+      "arrow_angle": 90,
       "status": "open",
       "source": "permanent"
     }
@@ -66,5 +66,10 @@
     "jpeg_quality": 75,
     "template": "board_list"
   },
-  "closed_edges": []
+  "closed_edges": [],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }

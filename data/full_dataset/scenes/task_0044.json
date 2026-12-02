@@ -1,42 +1,42 @@
 {
-  "scene_id": "scene_hospital_j_corridor_east_closure_90978",
-  "venue_id": "hospital",
-  "junction_id": "j_corridor_east",
+  "scene_id": "scene_metro_interchange_j_gate_hall_closure_90978",
+  "venue_id": "metro_interchange",
+  "junction_id": "j_gate_hall",
   "heading": 180,
   "entries": [
     {
-      "dest_id": "d_pharmacy",
+      "dest_id": "d_magenta_south",
       "label": {
-        "en": "Pharmacy",
-        "hi": "दवाखाना",
-        "regional": null,
-        "regional_script": null
+        "en": "Magenta Line Southbound",
+        "hi": "मैजेंटा लाइन दक्षिण दिशा",
+        "regional": "மெஜந்தா வழித்தடம் தெற்கு",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 90,
+      "arrow_angle": 180,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_exit",
+      "dest_id": "d_elevator",
       "label": {
-        "en": "Main Exit",
-        "hi": "निकास",
-        "regional": null,
-        "regional_script": null
+        "en": "Station Lift",
+        "hi": "स्टेशन लिफ्ट",
+        "regional": "நிலைய மின்தூக்கி",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 90,
+      "arrow_angle": 180,
       "status": "open",
       "source": "permanent"
     },
     {
-      "dest_id": "d_reception",
+      "dest_id": "d_tvm",
       "label": {
-        "en": "Reception",
-        "hi": "स्वागत कक्ष",
-        "regional": null,
-        "regional_script": null
+        "en": "Ticket Vending",
+        "hi": "टिकट मशीन",
+        "regional": "பயணச்சீட்டு இயந்திரம்",
+        "regional_script": "Tamil"
       },
-      "arrow_angle": 90,
+      "arrow_angle": 45,
       "status": "closed",
       "source": "permanent"
     }
@@ -46,7 +46,8 @@
     "n_entries": 3,
     "scripts": [
       "en",
-      "hi"
+      "hi",
+      "regional"
     ],
     "perspective_deg": 6.83,
     "blur": 2.02,
@@ -59,8 +60,13 @@
   },
   "closed_edges": [
     [
-      "j_atrium",
-      "d_reception"
+      "j_gate_hall",
+      "d_tvm"
     ]
-  ]
+  ],
+  "board1_entries": [],
+  "branch_entries": [],
+  "hop1_junction_name": null,
+  "active_board_name": null,
+  "branch_board_name": null
 }
