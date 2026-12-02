@@ -73,6 +73,9 @@ make report
 # Export verified dataset into RLVR or Inspect JSONL
 make export
 
+# Build React frontend bundle (required once on a fresh clone before `make demo`)
+make build-ui
+
 # Launch FastAPI + React web app on http://localhost:8501
 make demo
 ```
@@ -115,6 +118,7 @@ AHEAD, AHEAD_RIGHT, RIGHT, BACK_RIGHT, BACK, BACK_LEFT, LEFT, AHEAD_LEFT, CLOSED
 
 Generated from [`data/full_dataset/tasks.jsonl`](data/full_dataset/tasks.jsonl), [`data/full_dataset/build_stats.json`](data/full_dataset/build_stats.json), [`data/full_dataset/rejected.jsonl`](data/full_dataset/rejected.jsonl), [`data/human_audit.csv`](data/human_audit.csv), and [`data/real_photos/real_tasks.jsonl`](data/real_photos/real_tasks.jsonl):
 
+<!-- stats:start VALIDATION_SUMMARY -->
 | Verification Gate | Required Invariant | Measured Result | Pass Rate |
 |---|---|---|:---:|
 | **Independent Vector Agreement** | `solver.py` == standalone cosine reader (`independent.py`, 0 `sanket.graph` imports) | 267 / 267 | **100.0%** |
@@ -122,11 +126,12 @@ Generated from [`data/full_dataset/tasks.jsonl`](data/full_dataset/tasks.jsonl),
 | **Post-Augmentation Pixel Check** | OpenCV metadata strip, ROI contrast, ink stroke ratio, closure/notice pixel cues | 267 / 267 | **100.0%** |
 | **Evidence Visibility** | Target occlusion $\le 0.10$ inside viewport (`100.0%` mean visible) | 267 / 267 | **100.0%** |
 | **Live Blind Filter (`openai/gpt-4o-mini`)** | Zero-image accuracy `< 0.5` across 3 draws | 267 / 345 base (`78` rejected) | **77.4%** |
-| **Stratified Human Audit** | Visual check across all 7 skills & 4 venues (`21` audited in `data/human_audit.csv`; `246` `unaudited`) | 21 / 21 CSV pass | **100.0% (Sample)** |
-| **Venue & Script Balance** | `metro_interchange` (73), `airport_terminal` (70), `hospital` (67), `railway_station` (57); `94` English-hidden Hindi/Tamil scenes | 4 venues / 5 script mixes | **PASS** |
+| **Stratified Human Audit** | Visual check across all 7 skills & 4 venues (`21` audited in `data/human_audit.csv`; `267` `unaudited`) | 21 / 21 CSV pass | **100.0% (Sample)** |
+| **Venue & Script Balance** | `airport_terminal` (70), `hospital` (67), `metro_interchange` (73), `railway_station` (57); `94` English-hidden Hindi/Tamil scenes | 4 venues / 5 script mixes | **PASS** |
 | **Option Balance & Real Privacy** | All 10 options $\le 25\%$ ceiling (`7.1%`–`14.2%`); `50` CC/CC0/PD real photos EXIF-stripped | 10/10 options; 0 EXIF chunks | **100.0%** |
 
 - **Factory Throughput:** `455` raw candidates -> `267` kept verified tasks (`58.7%` yield, **`6.62` tasks/min** over `2421.63s` with live LLM blind filtering).
+<!-- stats:end VALIDATION_SUMMARY -->
 
 ---
 
@@ -139,18 +144,20 @@ Empirical findings compiled from [`reports/results.jsonl`](reports/results.jsonl
 > [!NOTE]
 > Live model coverage is uneven across splits due to external provider quotas rather than dataset omissions: all 6 live VLMs completed the full **50-photo real benchmark (`0` errors)**, whereas on the 267-task synthetic benchmark (`534` image+text trials), OpenRouter trial credits (`$0.175`) hit `402 Payment Required`, `:free` models hit their `50 RPD` cap, and Google `gemini-2.5-flash` hit its `500 RPD` cap after completing `50` real, `266/267` synthetic image, and `184/267` synthetic text trials (`gemini-3.1-flash-lite` stopped after `5` synthetic image trials when live calls were halted).
 
+<!-- stats:start FINDINGS_TABLE -->
 | Model ID | Real Photos (`image`) | Synthetic (`image`) | Synthetic (`text`) | Matched Synth Gap (`text - image`) | Coverage Status |
 |---|:---:|:---:|:---:|:---:|---|
 | `oracle` | **100.0%** (50/50) | **100.0%** (267/267) | **100.0%** (267/267) | **+0.0%** (`n=267`) | Full baseline reference |
 | `z-ai/glm-5.3-flash` | **92.0%** (46/50) | — | — | — | Full real; OpenRouter cap before synthetic |
 | `qwen/qwen3.7-flash` | **90.0%** (45/50) | — | — | — | Full real (`1` unparseable); OpenRouter cap |
-| `gemini-3.1-flash-lite` | **84.0%** (42/50) | **80.0%** (4/5) | — | — | Full real; partial synthetic (`5/267`) |
+| `gemini-3.1-flash-lite` | **84.0%** (42/50) | **80.0%** (4/5) | — | — | Full real; partial synthetic |
 | `nvidia/nemotron-3.5-super-vl:free` | **80.0%** (40/50) | — | — | — | Full real; `50 RPD` `:free` limit |
 | `gemini-2.5-flash` | **74.0%** (37/50) | **55.6%** (148/266) | **90.2%** (166/184) | **+37.5%** (`n=184`) | Full real; Google `500 RPD` cap |
 | `amazon/nova-lite-v1` | **30.0%** (15/50) | — | — | — | Full real; OpenRouter cap before synthetic |
 | `always_ahead` | **18.0%** (9/50) | **7.1%** (19/267) | **7.1%** (19/267) | **+0.0%** (`n=267`) | Full baseline reference |
 | `always_not_indicated` | **8.0%** (4/50) | **9.4%** (25/267) | **9.4%** (25/267) | **+0.0%** (`n=267`) | Full baseline reference |
 | `random` | **6.0%** (3/50) | **9.0%** (24/267) | **11.6%** (31/267) | **+2.6%** (`n=267`) | Full baseline reference |
+<!-- stats:end FINDINGS_TABLE -->
 
 ### Key Empirical Findings
 

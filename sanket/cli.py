@@ -119,11 +119,20 @@ def eval(
             help="Prompt template version for cache key isolation (defaults to default.yaml).",
         ),
     ] = None,
+    subset: Annotated[
+        Path | None,
+        typer.Option(
+            "--subset",
+            help="Optional JSON file containing a list of task_ids to evaluate.",
+        ),
+    ] = None,
 ) -> None:
     """Evaluate multimodal models in image and text modes with caching and rate limiting."""
+    import json
+
     from dotenv import load_dotenv
 
-    from sanket.config import load_default_config
+    from sanket.config import load_default_config, resolve_data_path
     from sanket.evaluate.runner import run_evaluation
     from sanket.schema import Task
 
@@ -151,39 +160,51 @@ def eval(
         )
         raise typer.Exit(code=1)
 
+    subset_ids: set[str] | None = None
+    if subset is not None:
+        if not subset.exists():
+            typer.echo(f"Error: Subset file not found at '{subset}'.", err=True)
+            raise typer.Exit(code=1)
+        raw_ids = json.loads(subset.read_text(encoding="utf-8"))
+        subset_ids = {str(x) for x in raw_ids}
+
     eval_tasks_input: Path | list[Task] = resolved_tasks
-    if direction is not None:
-        target_octant = OCTANTS[direction // 45]
+    if direction is not None or subset_ids is not None:
+        target_octant = OCTANTS[direction // 45] if direction is not None else None
         filtered_list: list[Task] = []
         for line in resolved_tasks.read_text(encoding="utf-8").splitlines():
             if not line.strip():
                 continue
             task_obj = Task.model_validate_json(line)
-            if task_obj.gold == target_octant:
-                from sanket.config import resolve_data_path
-
-                if task_obj.image_path:
-                    resolved_img = resolve_data_path(
-                        task_obj.image_path,
-                        extra_bases=(resolved_tasks.parent,),
-                        subdir="images",
-                    )
-                    if resolved_img.exists():
-                        task_obj.image_path = resolved_img.as_posix()
-                if task_obj.scene_path:
-                    resolved_sc = resolve_data_path(
-                        task_obj.scene_path,
-                        extra_bases=(resolved_tasks.parent,),
-                        subdir="scenes",
-                    )
-                    if resolved_sc.exists():
-                        task_obj.scene_path = resolved_sc.as_posix()
-                filtered_list.append(task_obj)
-        typer.echo(
-            f"Direction filter active: {target_octant} ({direction}°) -> {len(filtered_list)} matching tasks"
-        )
+            if subset_ids is not None and task_obj.task_id not in subset_ids:
+                continue
+            if target_octant is not None and task_obj.gold != target_octant:
+                continue
+            if task_obj.image_path:
+                resolved_img = resolve_data_path(
+                    task_obj.image_path,
+                    extra_bases=(resolved_tasks.parent,),
+                    subdir="images",
+                )
+                if resolved_img.exists():
+                    task_obj.image_path = resolved_img.as_posix()
+            if task_obj.scene_path:
+                resolved_sc = resolve_data_path(
+                    task_obj.scene_path,
+                    extra_bases=(resolved_tasks.parent,),
+                    subdir="scenes",
+                )
+                if resolved_sc.exists():
+                    task_obj.scene_path = resolved_sc.as_posix()
+            filtered_list.append(task_obj)
+        if subset_ids is not None:
+            typer.echo(f"Subset filter active: {len(filtered_list)} matching tasks from '{subset}'")
+        if target_octant is not None:
+            typer.echo(
+                f"Direction filter active: {target_octant} ({direction}°) -> {len(filtered_list)} matching tasks"
+            )
         if not filtered_list:
-            typer.echo(f"No tasks found matching direction '{target_octant}'.")
+            typer.echo("No tasks matched the requested filters.")
             return
         eval_tasks_input = filtered_list
 

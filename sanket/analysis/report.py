@@ -26,6 +26,10 @@ from sanket.analysis.metrics import (
     load_dataset_and_results,
     load_tasks_map,
 )
+from sanket.analysis.subset_leaderboard import (
+    build_fixed_subset_leaderboard_markdown,
+    load_eval_subset_ids,
+)
 
 
 def load_jsonl_records(path: Path | str) -> list[dict[str, Any]]:
@@ -604,7 +608,12 @@ def generate_findings_report(
     else:
         lines.append("| *N/A* | *image* | 0 | 0 | 0.0% |")
 
-    # 6. Qualitative Failure Gallery
+    # 6. Fixed-subset leaderboard (when data/eval_subset.json is present)
+    subset_ids = load_eval_subset_ids()
+    if subset_ids:
+        lines.append(build_fixed_subset_leaderboard_markdown(df, subset_ids))
+
+    # 7. Qualitative Failure Gallery
     gallery_md = generate_failure_gallery_markdown(
         df, tasks_map=tasks_map, reports_dir=out_file.parent
     )

@@ -90,14 +90,22 @@ All tasks share the fixed answer set in canonical order:
 
 ## Validation Metrics (`reports/validation_report.md`)
 
-| Quality Gate | Invariant | Result |
-|---|---|---|
-| **Dual-Path Answer Agreement** | `solver.py` == standalone `independent.py` (0 `sanket.graph` imports) | **267 / 267 (100.0%)** |
-| **DOM Render Fidelity** | Arrow orientations & labels match DOM within 1° | **267 / 267 (100.0%)** |
-| **Post-Augmentation Pixel Check** | OpenCV metadata, ROI contrast, ink stroke, closure/notice color check | **267 / 267 (100.0%)** |
-| **Evidence Visibility** | Target occlusion $\le 0.10$ and inside viewport (`mean = 100.0%`) | **267 / 267 (100.0%)** |
-| **Live Blind Filter (`openai/gpt-4o-mini`)** | Zero-image score `< 0.5` across 3 samples | **267 / 345 passed (77.4%)** (`78` rejected) |
-| **Stratified Human Audit (`data/human_audit.csv`)** | Visually inspected stratified subset across all 7 skills & 4 venues | **21 / 21 passed** (`246` `full_dataset` rows `unaudited`) |
+<!-- stats:start VALIDATION_SUMMARY -->
+<!-- stats:start VALIDATION_SUMMARY -->
+| Verification Gate | Required Invariant | Measured Result | Pass Rate |
+|---|---|---|:---:|
+| **Independent Vector Agreement** | `solver.py` == standalone cosine reader (`independent.py`, 0 `sanket.graph` imports) | 267 / 267 | **100.0%** |
+| **DOM Render Fidelity** | Arrow orientations & labels match rendered DOM within 1° | 267 / 267 | **100.0%** |
+| **Post-Augmentation Pixel Check** | OpenCV metadata strip, ROI contrast, ink stroke ratio, closure/notice pixel cues | 267 / 267 | **100.0%** |
+| **Evidence Visibility** | Target occlusion $\le 0.10$ inside viewport (`100.0%` mean visible) | 267 / 267 | **100.0%** |
+| **Live Blind Filter (`openai/gpt-4o-mini`)** | Zero-image accuracy `< 0.5` across 3 draws | 267 / 345 base (`78` rejected) | **77.4%** |
+| **Stratified Human Audit** | Visual check across all 7 skills & 4 venues (`21` audited in `data/human_audit.csv`; `267` `unaudited`) | 21 / 21 CSV pass | **100.0% (Sample)** |
+| **Venue & Script Balance** | `airport_terminal` (70), `hospital` (67), `metro_interchange` (73), `railway_station` (57); `94` English-hidden Hindi/Tamil scenes | 4 venues / 5 script mixes | **PASS** |
+| **Option Balance & Real Privacy** | All 10 options $\le 25\%$ ceiling (`7.1%`–`14.2%`); `50` CC/CC0/PD real photos EXIF-stripped | 10/10 options; 0 EXIF chunks | **100.0%** |
+<!-- stats:end VALIDATION_SUMMARY -->
+
+- **Factory Throughput:** `455` raw candidates -> `267` kept verified tasks (`58.7%` yield, **`6.62` tasks/min** over `2421.63s` with live LLM blind filtering).
+<!-- stats:end VALIDATION_SUMMARY -->
 
 ---
 
@@ -105,18 +113,22 @@ All tasks share the fixed answer set in canonical order:
 
 All **3,091** recorded trials come directly from `reports/results.jsonl` (`prompt_version=v2`, `0` failed API error rows retained). Coverage across live VLMs is uneven by provider tier: all 5 external model families completed the **50-photo real benchmark** (`0` API errors), whereas larger synthetic runs stopped at OpenRouter `$0.175` trial / `50 RPD` `:free` caps and Google's `500 RPD` limit (`gemini-2.5-flash` reached `266/267` synthetic image and `184/267` synthetic text; `gemini-3.1-flash-lite` reached `5/267` synthetic image before live evaluations halted).
 
-| Model ID | Real Photos (`image`) | Synthetic (`image`) | Synthetic (`text`) | Matched Synth Gap (`text - image`) | Notes |
+<!-- stats:start FINDINGS_TABLE -->
+<!-- stats:start FINDINGS_TABLE -->
+| Model ID | Real Photos (`image`) | Synthetic (`image`) | Synthetic (`text`) | Matched Synth Gap (`text - image`) | Coverage Status |
 |---|:---:|:---:|:---:|:---:|---|
-| `oracle` | **100.0%** (50/50) | **100.0%** (267/267) | **100.0%** (267/267) | **+0.0%** (`n=267`) | Graph reference baseline |
-| `z-ai/glm-5.3-flash` | **92.0%** (46/50) | — | — | — | Real-only (OpenRouter trial cap) |
-| `qwen/qwen3.7-flash` | **90.0%** (45/50) | — | — | — | Real-only (OpenRouter trial cap; 1 unparseable) |
-| `gemini-3.1-flash-lite` | **84.0%** (42/50) | **80.0%** (4/5) | — | — | Full real; stopped at 5 synthetic image trials |
-| `nvidia/nemotron-3.5-super-vl:free` | **80.0%** (40/50) | — | — | — | Real-only (50 RPD `:free` limit) |
-| `gemini-2.5-flash` | **74.0%** (37/50) | **55.6%** (148/266) | **90.2%** (166/184) | **+37.5%** (`n=184`) | Hit Google 500 RPD cap; `27.4%` image pair consistency |
-| `amazon/nova-lite-v1` | **30.0%** (15/50) | — | — | — | Real-only (OpenRouter trial cap) |
-| `always_ahead` | **18.0%** (9/50) | **7.1%** (19/267) | **7.1%** (19/267) | **+0.0%** (`n=267`) | Deterministic heuristic baseline |
-| `always_not_indicated` | **8.0%** (4/50) | **9.4%** (25/267) | **9.4%** (25/267) | **+0.0%** (`n=267`) | Abstention heuristic baseline |
-| `random` | **6.0%** (3/50) | **9.0%** (24/267) | **11.6%** (31/267) | **+2.6%** (`n=267`) | Seeded 10-way random baseline |
+| `oracle` | **100.0%** (50/50) | **100.0%** (267/267) | **100.0%** (267/267) | **+0.0%** (`n=267`) | Full baseline reference |
+| `z-ai/glm-5.3-flash` | **92.0%** (46/50) | — | — | — | Full real; OpenRouter cap before synthetic |
+| `qwen/qwen3.7-flash` | **90.0%** (45/50) | — | — | — | Full real (`1` unparseable); OpenRouter cap |
+| `gemini-3.1-flash-lite` | **84.0%** (42/50) | **80.0%** (4/5) | — | — | Full real; partial synthetic |
+| `nvidia/nemotron-3.5-super-vl:free` | **80.0%** (40/50) | — | — | — | Full real; `50 RPD` `:free` limit |
+| `gemini-2.5-flash` | **74.0%** (37/50) | **55.6%** (148/266) | **90.2%** (166/184) | **+37.5%** (`n=184`) | Full real; Google `500 RPD` cap |
+| `amazon/nova-lite-v1` | **30.0%** (15/50) | — | — | — | Full real; OpenRouter cap before synthetic |
+| `always_ahead` | **18.0%** (9/50) | **7.1%** (19/267) | **7.1%** (19/267) | **+0.0%** (`n=267`) | Full baseline reference |
+| `always_not_indicated` | **8.0%** (4/50) | **9.4%** (25/267) | **9.4%** (25/267) | **+0.0%** (`n=267`) | Full baseline reference |
+| `random` | **6.0%** (3/50) | **9.0%** (24/267) | **11.6%** (31/267) | **+2.6%** (`n=267`) | Full baseline reference |
+<!-- stats:end FINDINGS_TABLE -->
+<!-- stats:end FINDINGS_TABLE -->
 
 ---
 

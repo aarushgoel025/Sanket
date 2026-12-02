@@ -1,8 +1,7 @@
 """Independent ground-truth answer resolution [HUMAN-OWNED].
 
-Derives an independent answer directly from the Scene entries and Task parameters
-using self-contained trigonometric vector projection without importing graph/solver.py
-or graph/orientation.py.
+Re-derives the answer from the rendered scene specification using separate
+trigonometry; shares the Scene schema with the renderer.
 """
 
 import math

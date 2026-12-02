@@ -1,4 +1,4 @@
-.PHONY: setup test lint smoke pilot build eval eval-real report demo demo-streamlit dev-ui dev-api build-ui verify-all
+.PHONY: setup test lint smoke pilot build eval eval-real eval-subset report stats audit-prep audit-score demo demo-streamlit dev-ui dev-api build-ui verify-all
 
 setup:
 	pip install -r requirements.txt && playwright install --with-deps chromium
@@ -27,8 +27,20 @@ eval:
 eval-real:
 	python -m sanket.cli eval --set real
 
+eval-subset:
+	python -m sanket.cli eval --subset data/eval_subset.json
+
 report:
 	python -m sanket.cli report
+
+stats:
+	python scripts/gen_stats.py && python scripts/update_readme.py
+
+audit-prep:
+	python scripts/audit_make.py
+
+audit-score:
+	python scripts/audit_score.py
 
 build-ui:
 	cd frontend && npm install && npm run build
@@ -40,6 +52,7 @@ dev-api:
 	python -m uvicorn sanket.api.main:app --reload --port 8000
 
 demo:
+	@if [ ! -f frontend/dist/index.html ]; then $(MAKE) build-ui; fi
 	python -m uvicorn sanket.api.main:app --host 0.0.0.0 --port 8501
 
 demo-streamlit:

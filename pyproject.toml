@@ -30,6 +30,7 @@ dependencies = [
     "httpx",
     "python-dotenv",
     "typer",
+    "click",
     "imagehash",
     "google-genai",
 ]

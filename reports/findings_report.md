@@ -236,6 +236,63 @@ Evaluates whether models provide arbitrary directional instructions when a queri
 | `random` | **text** | 25 | 19 | **76.0%** |
 | `z-ai/glm-5.3-flash` | **image** | 4 | 0 | **0.0%** |
 
+## Fixed-subset leaderboard (98 tasks)
+
+Evaluates all recorded models on the identical stratified fixed subset (`data/eval_subset.json`). Text-mode accuracy and perception gap are computed strictly over tasks with both `image` and `text` results.
+
+| Model ID | Image n | Image Accuracy | 95% Wilson CI | Matched Text n | Text Acc (Matched) | Perception Gap (text - image) | Status |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|---|
+| `always_ahead` | 98 | **8.2%** (8/98) | [4.2%, 15.3%] | 98 | **8.2%** | **+0.0%** | complete |
+| `always_not_indicated` | 98 | **14.3%** (14/98) | [8.7%, 22.6%] | 98 | **14.3%** | **+0.0%** | complete |
+| `gemini-2.5-flash` | 98 | **61.2%** (60/98) | [51.3%, 70.3%] | 91 | **92.3%** | **+34.1%** | complete |
+| `gemini-3.1-flash-lite` | 3 | **66.7%** (2/3) | [20.8%, 93.8%] | 0 | — | — | partial (n=3/98) |
+| `oracle` | 98 | **100.0%** (98/98) | [96.2%, 100.0%] | 98 | **100.0%** | **+0.0%** | complete |
+| `random` | 98 | **8.2%** (8/98) | [4.2%, 15.3%] | 98 | **18.4%** | **+10.2%** | complete |
+
+### Fixed-Subset Per-Skill Breakdown (Image Mode)
+
+| Model ID | Question Type | n | Correct | Accuracy | 95% Wilson CI | Status |
+|---|---|:---:|:---:|:---:|:---:|---|
+| `always_ahead` | **ABSENT** | 14 | 0 | **0.0%** | [0.0%, 21.5%] | complete |
+| `always_ahead` | **BINDING** | 14 | 2 | **14.3%** | [4.0%, 39.9%] | complete |
+| `always_ahead` | **CLOSURE** | 14 | 0 | **0.0%** | [0.0%, 21.5%] | complete |
+| `always_ahead` | **DIRECT** | 14 | 1 | **7.1%** | [1.3%, 31.5%] | complete |
+| `always_ahead` | **EGOCENTRIC** | 14 | 2 | **14.3%** | [4.0%, 39.9%] | complete |
+| `always_ahead` | **MULTI_HOP** | 14 | 3 | **21.4%** | [7.6%, 47.6%] | complete |
+| `always_ahead` | **OVERRIDE** | 14 | 0 | **0.0%** | [0.0%, 21.5%] | complete |
+| `always_not_indicated` | **ABSENT** | 14 | 14 | **100.0%** | [78.5%, 100.0%] | complete |
+| `always_not_indicated` | **BINDING** | 14 | 0 | **0.0%** | [0.0%, 21.5%] | complete |
+| `always_not_indicated` | **CLOSURE** | 14 | 0 | **0.0%** | [0.0%, 21.5%] | complete |
+| `always_not_indicated` | **DIRECT** | 14 | 0 | **0.0%** | [0.0%, 21.5%] | complete |
+| `always_not_indicated` | **EGOCENTRIC** | 14 | 0 | **0.0%** | [0.0%, 21.5%] | complete |
+| `always_not_indicated` | **MULTI_HOP** | 14 | 0 | **0.0%** | [0.0%, 21.5%] | complete |
+| `always_not_indicated` | **OVERRIDE** | 14 | 0 | **0.0%** | [0.0%, 21.5%] | complete |
+| `gemini-2.5-flash` | **ABSENT** | 14 | 14 | **100.0%** | [78.5%, 100.0%] | complete |
+| `gemini-2.5-flash` | **BINDING** | 14 | 9 | **64.3%** | [38.8%, 83.7%] | complete |
+| `gemini-2.5-flash` | **CLOSURE** | 14 | 11 | **78.6%** | [52.4%, 92.4%] | complete |
+| `gemini-2.5-flash` | **DIRECT** | 14 | 8 | **57.1%** | [32.6%, 78.6%] | complete |
+| `gemini-2.5-flash` | **EGOCENTRIC** | 14 | 6 | **42.9%** | [21.4%, 67.4%] | complete |
+| `gemini-2.5-flash` | **MULTI_HOP** | 14 | 8 | **57.1%** | [32.6%, 78.6%] | complete |
+| `gemini-2.5-flash` | **OVERRIDE** | 14 | 4 | **28.6%** | [11.7%, 54.6%] | complete |
+| `gemini-3.1-flash-lite` | **CLOSURE** | 1 | 1 | **100.0%** | [20.6%, 100.0%] | partial (n=1) |
+| `gemini-3.1-flash-lite` | **DIRECT** | 1 | 1 | **100.0%** | [20.6%, 100.0%] | partial (n=1) |
+| `gemini-3.1-flash-lite` | **OVERRIDE** | 1 | 0 | **0.0%** | [0.0%, 79.3%] | partial (n=1) |
+| `oracle` | **ABSENT** | 14 | 14 | **100.0%** | [78.5%, 100.0%] | complete |
+| `oracle` | **BINDING** | 14 | 14 | **100.0%** | [78.5%, 100.0%] | complete |
+| `oracle` | **CLOSURE** | 14 | 14 | **100.0%** | [78.5%, 100.0%] | complete |
+| `oracle` | **DIRECT** | 14 | 14 | **100.0%** | [78.5%, 100.0%] | complete |
+| `oracle` | **EGOCENTRIC** | 14 | 14 | **100.0%** | [78.5%, 100.0%] | complete |
+| `oracle` | **MULTI_HOP** | 14 | 14 | **100.0%** | [78.5%, 100.0%] | complete |
+| `oracle` | **OVERRIDE** | 14 | 14 | **100.0%** | [78.5%, 100.0%] | complete |
+| `random` | **ABSENT** | 14 | 3 | **21.4%** | [7.6%, 47.6%] | complete |
+| `random` | **BINDING** | 14 | 1 | **7.1%** | [1.3%, 31.5%] | complete |
+| `random` | **CLOSURE** | 14 | 1 | **7.1%** | [1.3%, 31.5%] | complete |
+| `random` | **DIRECT** | 14 | 0 | **0.0%** | [0.0%, 21.5%] | complete |
+| `random` | **EGOCENTRIC** | 14 | 0 | **0.0%** | [0.0%, 21.5%] | complete |
+| `random` | **MULTI_HOP** | 14 | 1 | **7.1%** | [1.3%, 31.5%] | complete |
+| `random` | **OVERRIDE** | 14 | 2 | **14.3%** | [4.0%, 39.9%] | complete |
+
+
 
 ## Qualitative Failure Gallery
 
