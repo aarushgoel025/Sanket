@@ -1,4 +1,3 @@
-
 """Build a self-contained, keyboard-driven audit UI for Sanket.
 
 Usage (from the repo root, standard library only):
