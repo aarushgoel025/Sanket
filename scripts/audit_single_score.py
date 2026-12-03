@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+
 """Score ONE annotator's audit CSV against the key (no kappa: that needs two annotators).
 
 Usage (repo root, standard library only):
