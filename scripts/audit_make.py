@@ -64,12 +64,23 @@ def generate_audit_packet(
 
     rng = np.random.default_rng(seed)
     sampled: list[dict[str, Any]] = []
+    seen_bases: set[str] = set()
     for qt in sorted(by_qtype.keys()):
         pool = sorted(by_qtype[qt], key=lambda x: str(x.get("task_id", "")))
         k = min(per_qtype, len(pool))
         if k > 0:
-            idxs = rng.choice(len(pool), size=k, replace=False)
-            for idx in sorted(int(i) for i in idxs):
+            idxs = rng.permutation(len(pool))
+            chosen_idxs: list[int] = []
+            for idx in idxs:
+                tid = str(pool[int(idx)].get("task_id", ""))
+                base = tid.removesuffix("_b")
+                if base in seen_bases:
+                    continue
+                seen_bases.add(base)
+                chosen_idxs.append(int(idx))
+                if len(chosen_idxs) == k:
+                    break
+            for idx in sorted(chosen_idxs):
                 sampled.append(pool[idx])
 
     sampled.sort(key=lambda x: str(x.get("task_id", "")))

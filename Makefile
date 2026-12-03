@@ -1,4 +1,4 @@
-.PHONY: setup test lint smoke pilot build eval eval-real eval-subset report stats audit-prep audit-score demo demo-streamlit dev-ui dev-api build-ui verify-all
+.PHONY: setup test lint smoke pilot build eval eval-real eval-subset report stats audit-prep audit-ui audit-single audit-score demo demo-streamlit dev-ui dev-api build-ui verify-all
 
 setup:
 	pip install -r requirements.txt && playwright install --with-deps chromium
@@ -38,6 +38,12 @@ stats:
 
 audit-prep:
 	python scripts/audit_make.py
+
+audit-ui:
+	python scripts/make_audit_ui.py
+
+audit-single:
+	python scripts/audit_single_score.py data/audit/auditor_A.csv
 
 audit-score:
 	python scripts/audit_score.py

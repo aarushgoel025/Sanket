@@ -1,7 +1,8 @@
-# Sanket Blind Human Audit Instructions
+# Human Audit Flow
 
-1. Open `audit_sheet.html` in your browser and inspect each signboard independently.
-2. Do not discuss tasks or compare answers with the other auditor until both CSVs are submitted.
-3. Record one of the 10 canonical options in `answer` (`auditor_A.csv` or `auditor_B.csv`).
-4. Set `ambiguous` to `1` (or `yes`) if the sign is unreadable or genuinely ambiguous; leave `0` otherwise.
-5. Never open `audit_key.json` while labelling; run `make audit-score` only after both auditors finish.
+1. `make audit-prep` — sample blind audit tasks into `data/audit/auditor_A.csv` (and `audit_key.json`).
+2. `make audit-ui` — build `data/audit/audit_ui.html`; open it in your browser.
+3. Label each task in the UI and click **Download CSV** to save as `data/audit/auditor_A.csv`.
+4. `make audit-single` — score `auditor_A.csv` (or `make audit-score` for multi-annotator).
+
+**Do not open `data/audit/audit_key.json` before completing your labelling.**
